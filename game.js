@@ -2,6 +2,7 @@ import { WORDS,RIDDLES } from './words.js';
 import { COLS,ROWS,CELLS,MODES,letterValue,adjacent,swap,findWords,findMove,makeBoard,collapse,scoreMatches,feedback,newGame,validSave,upgradeGame,applyClear,swapGame,refreshBoard,bestMove,goalComplete,objectiveSummary,objectiveLabel,objectiveValue,objectivePercent } from './gameplay.js';
 import { prepareJourney, completeQuest, activateNavigation, runeBalance, chapterFor, shipProgress, SHIP_UPGRADES, OUTFITS, availableOutfits, equippedOutfit, equipOutfit, questsCompleted, outfitProgress } from './journey.js';
 import {LEVEL_COUNT,levelDefinition} from './campaign.js';
+import {minimumWordLength,wordsFor} from './gameplay.js';
 import {wordWave,raidSummary} from './word-feedback.js';
 import {runStats,starGoals,earnedStars,recordStars,comboEffect,forgeOptions,lossAdvice,nextReward,finaleFor,LESSONS} from './achievements.js';
 import {dayKey,newExpedition,runRandom,completeExpedition,expeditionProgress,expeditionShare} from './expedition.js';
@@ -28,13 +29,14 @@ function tone(kind='tap'){
 function dialog(id){document.querySelectorAll('dialog[open]').forEach(d=>d.close());$(id).showModal();}
 function settingsUI(){document.querySelectorAll('[data-mode]').forEach(b=>{b.classList.toggle('active',b.dataset.mode===stored.mode);b.setAttribute('aria-pressed',String(b.dataset.mode===stored.mode));});$('#sound-button').setAttribute('aria-pressed',String(!!stored.sound));$('#sound-button').setAttribute('aria-label',stored.sound?'Turn sound off':'Turn sound on');applyAppearance();}
 function updateHud(){
+  $('#board').setAttribute('aria-label',`Rune stones. Swap neighbouring letters to make words of ${minimumWordLength(game)} or more letters across or down.`);
   $('#score').textContent=game.score.toLocaleString();$('#target').textContent=game.target.toLocaleString();$('#moves').textContent=game.moves;
   $('#goal-label').textContent='QUEST PROGRESS';
   $('#objective-list').innerHTML=game.objectives.map(goal=>`<div class="quest-goal ${objectiveValue(game,goal)>=goal.goal?'done':''}"><span>${{score:'★',ice:'❄',runes:'ᚱ',relics:'◆',long:'ABC'}[goal.kind]}</span><div><b>${objectiveLabel(goal)}</b><small>${Math.min(goal.goal,objectiveValue(game,goal))} / ${goal.goal}</small></div>${objectiveValue(game,goal)>=goal.goal?'<strong>✓</strong>':''}</div>`).join('');
   $('#target').parentElement.hidden=!game.objectives.some(goal=>goal.kind==='score');
   $('#quest-title').textContent=game.daily?game.daily.title:levelDefinition(game.level).title;
   $('#level-title').textContent=game.daily?'DAILY EXPEDITION':`LEVEL ${game.level}`;$('#level-number').textContent=game.daily?'ᛟ':game.level;
-  $('#level-world').textContent=game.daily?game.daily.date:chapterFor(game.level).name.toUpperCase();
+  $('#level-world').textContent=`${minimumWordLength(game)}+ LETTER WORDS · ${game.daily?game.daily.date:chapterFor(game.level).name.toUpperCase()}`;
   const progress=objectivePercent(game);$('#score-progress').style.width=progress+'%';
   document.querySelectorAll('.score-track>span').forEach((star,i)=>star.classList.toggle('lit',earnedStars(game)>i));
   $('#mastery-button').textContent=`★ ${earnedStars(game)} / 3 · GOALS`;
@@ -66,7 +68,7 @@ function paintSelection(){const options=planning&&selected!==null&&!busy?forgeOp
 function mapUI(){
   const p=profile(),nav=prepareJourney(p),currentChapter=chapterFor(p.unlocked);
   const chapter=chapterFor(((viewedChapter??currentChapter.number)-1)*7+1);mapFirst=chapter.first;
-  $('#trail-nodes').innerHTML=trailLocations.map(([x,y],i)=>{const level=mapFirst+i;if(level>LEVEL_COUNT)return '';const done=!!p.completed[level],current=level===p.unlocked,pending=nav.pending?.to===level,stars=Math.max(0,Math.min(3,p.stars?.[level]||0));return `<button class="trail-node ${done?'complete':current?'current':pending?'awaiting-rune':'locked'}" data-level="${level}" style="left:${x}%;top:${y}%" ${level>p.unlocked&&!pending?'disabled':''} aria-label="${pending?'Activate rune for':done?'Replay':current?'Play':'Locked'} level ${level}${done?`, ${stars?`${stars} stars`:'cleared'}`:''}"><span>${level}</span>${pending?'<small>ᚱ RUNE</small>':done?`<small>${stars?'★'.repeat(stars)+'☆'.repeat(3-stars):'CLEARED'}</small>`:current?'<small>PLAY</small>':''}</button>`;}).join('');
+  $('#trail-nodes').innerHTML=trailLocations.map(([x,y],i)=>{const level=mapFirst+i;if(level>LEVEL_COUNT)return '';const done=!!p.completed[level],current=level===p.unlocked,pending=nav.pending?.to===level,stars=Math.max(0,Math.min(3,p.stars?.[level]||0));return `<button class="trail-node ${done?'complete':current?'current':pending?'awaiting-rune':'locked'}" data-level="${level}" style="left:calc(var(--trail-left,0%) + ${x}% * var(--trail-scale,1));top:${y}%" ${level>p.unlocked&&!pending?'disabled':''} aria-label="${pending?'Activate rune for':done?'Replay':current?'Play':'Locked'} level ${level}${done?`, ${stars?`${stars} stars`:'cleared'}`:''}"><span>${level}</span>${pending?'<small>ᚱ RUNE</small>':done?`<small>${stars?'★'.repeat(stars)+'☆'.repeat(3-stars):'CLEARED'}</small>`:current?'<small>PLAY</small>':''}</button>`;}).join('');
   $('#next-quest').textContent=nav.pending?`Rune ready · sail to level ${nav.pending.to}`:p.campaignComplete?'200 QUESTS · SAGA COMPLETE':`Level ${p.unlocked} · ${levelDefinition(p.unlocked).title}`;
   $('#play-button').innerHTML=nav.pending?'SET SAIL <span>ᚱ</span>':'PLAY <span>▶</span>';
   $('#campaign-count').textContent=`${Math.min(LEVEL_COUNT,questsCompleted(p))} / ${LEVEL_COUNT} QUESTS CONQUERED`;
@@ -76,6 +78,7 @@ function mapUI(){
   document.querySelectorAll('.trail-path path').forEach(path=>path.setAttribute('d',chapter.first+6>LEVEL_COUNT?'M295 458C540 525 600 352 427 335S140 360 217 292':'M295 458C540 525 600 352 380 370S105 302 255 245 572 208 488 120 365 86 342 38'));
   paintRegion(chapter);renderLongship();positionShip(p.unlocked);
   const bonus=Math.floor((p.unlocked-1)/3);$('#bonus-stop').classList.toggle('unlocked',bonus>=1);
+  $('#mobile-bonus-stop').disabled=bonus<1;$('#mobile-bonus-stop').setAttribute('aria-label',bonus<1?'Rune riddle · unlock after level 3':'Play bonus rune riddle');$('#mobile-bonus-status').textContent=bonus<1?'AFTER LEVEL 3':p.bonuses[bonus]?.solved?'SOLVED':'BONUS READY';
   $('#bonus-label').textContent=bonus<1?'Unlock after level 3':p.bonuses[bonus]?.solved?'Ancient word discovered':'Bonus · +1 Viking Smash';
   renderRewardPreview();settingsUI();
 }
@@ -90,9 +93,9 @@ function playLevel(level=profile().unlocked){
   paintRegion(chapterFor(level));
   clearTimeout(calloutTimer);$('#combo-callout').classList.remove('show');
   $('#map-screen').hidden=true;$('#play-screen').hidden=false;selected=null;hinted=[];smashArmed=false;focusIndex=0;updateHud();renderBoard();save();
-  if(level===1&&game.found.length===0){const hint=bestMove(game);hinted=hint?[hint.a,hint.b]:[];paintSelection();message('First raid: swap the two glowing stones to complete a word.');}
+  if(level===1&&game.found.length===0){const hint=bestMove(game);hinted=hint?[hint.a,hint.b]:[];paintSelection();message(`First raid: swap the glowing stones to make a ${minimumWordLength(game)}+ letter word.`);}
   else message(game.campaignVersion===0?'Your saved quest is preserved. New campaign goals begin with your next quest.':objectiveSummary(game));
-  if(level<=10&&game.found.length===0)message(LESSONS[level-1]);
+  if(level<=10&&game.found.length===0)message(`${minimumWordLength(game)}+ letters to make a word. ${LESSONS[level-1]}`);
   window.scrollTo({top:0});
 }
 function callout(title,subtitle=''){
@@ -145,8 +148,8 @@ async function clearMatches(matches,chain,options={}){
 async function settle(matches,firstOptions={},openingWaves=[]){
   lastRaid=[...openingWaves];$('#combo-recap-button').hidden=true;
   let chain=1,options=firstOptions;
-  while((matches.length||options.forced?.length)&&chain<=8){await clearMatches(matches,chain,options);options={};chain++;matches=findWords(game.board);}
-  if((matches.length||!findMove(game.board,3,game.specials))&&!goalComplete(game)){
+  while((matches.length||options.forced?.length)&&chain<=8){await clearMatches(matches,chain,options);options={};chain++;matches=wordsFor(game);}
+  if((matches.length||!findMove(game.board,minimumWordLength(game),game.specials))&&!goalComplete(game)){
     game=refreshBoard(game,runRandom(game));renderBoard(Array.from({length:CELLS},(_,to)=>({to,distance:ROWS,isNew:true})));message('Fresh runes tumble in. No move or booster used.');await pause(430);
   }
   if(lastRaid.length){
@@ -163,8 +166,8 @@ async function attemptSwap(a,b){
   const first=document.querySelector(`[data-cell="${a}"]`),second=document.querySelector(`[data-cell="${b}"]`);
   const dx=(b%COLS-a%COLS)*100,dy=(Math.floor(b/COLS)-Math.floor(a/COLS))*100;
   first.style.transform=`translate(${dx}%,${dy}%)`;second.style.transform=`translate(${-dx}%,${-dy}%)`;first.classList.add('swapping');second.classList.add('swapping');tone();await pause(180);
-  const combo=comboEffect(game,a,b),next=swapGame(game,a,b),matches=findWords(next.board).filter(m=>m.indices.includes(a)||m.indices.includes(b));
-  if(!matches.length&&!combo){first.style.transform='';second.style.transform='';tone('bad');message('No word yet. That swap goes back — no move lost.');await pause(180);busy=false;renderBoard();updateHud();return;}
+  const combo=comboEffect(game,a,b),next=swapGame(game,a,b),matches=findWords(next.board,minimumWordLength(game)).filter(m=>m.indices.includes(a)||m.indices.includes(b));
+  if(!matches.length&&!combo){first.style.transform='';second.style.transform='';tone('bad');message(`Make a word of ${minimumWordLength(game)}+ letters. That swap goes back — no move lost.`);await pause(180);busy=false;renderBoard();updateHud();return;}
   game=next;game.moves--;game.stats={...runStats(game),movesUsed:runStats(game).movesUsed+1,powerCombos:runStats(game).powerCombos+Number(!!combo)};renderBoard();save();await settle(matches,{...combo,anchors:[b,a],deliberate:true});
 }
 function choose(index){
@@ -183,7 +186,7 @@ async function performSmash(index){
   updateHud();paintSelection();$('#smash-overlay').classList.add('active');tone('smash');await pause(520);
   $('.board-frame').classList.add('impact');result.removed.forEach(i=>document.querySelector(`[data-cell="${i}"]`).classList.add('word-glow'));await pause(180);
   result.removed.forEach(i=>document.querySelector(`[data-cell="${i}"]`).classList.add('shattering'));particles(result.removed);game=result.game;callout('VIKING SMASH!',`+${result.points} · ROW + COLUMN`);save();await pause(240);
-  renderBoard(result.drops);await pause(450);$('#smash-overlay').classList.remove('active');$('.board-frame').classList.remove('impact');message('Skadi smashed a row AND column! Ice cracks and treasure falls. No move used.','success');await settle(findWords(game.board),{},[wordWave([],1,result.points,'VIKING SMASH')]);
+  renderBoard(result.drops);await pause(450);$('#smash-overlay').classList.remove('active');$('.board-frame').classList.remove('impact');message('Skadi smashed a row AND column! Ice cracks and treasure falls. No move used.','success');await settle(wordsFor(game),{},[wordWave([],1,result.points,'VIKING SMASH')]);
 }
 function celebrate(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;$('#confetti').innerHTML=Array.from({length:65},()=>`<i style="--left:${Math.random()*100}%;--delay:${Math.random()*.5}s;--colour:${['#ffe156','#26e6e5','#f77d33','#cf5dfa'][Math.floor(Math.random()*4)]}"></i>`).join('');setTimeout(()=>$('#confetti').replaceChildren(),3500);}
 function checkResult(){
@@ -247,7 +250,7 @@ function showExpedition(){
 }
 function startExpedition(date=dayKey(),fresh=false){
   if(busy)return;save();const run=profile().expeditions?.run;
-  game=!fresh&&validSave(run)&&run.daily?.date===date&&run.mode===stored.mode&&run.status==='playing'?run:newExpedition(date,stored.mode);
+  game=!fresh&&validSave(run)&&run.daily?.date===date&&run.mode===stored.mode&&run.status==='playing'?upgradeGame(run):newExpedition(date,stored.mode);
   resetRecap();selected=null;hinted=[];smashArmed=false;focusIndex=0;document.querySelectorAll('dialog[open]').forEach(d=>d.close());
   $('#map-screen').hidden=true;$('#play-screen').hidden=false;paintRegion(chapterFor(1));clearTimeout(calloutTimer);$('#combo-callout').classList.remove('show');updateHud();renderBoard();save();message('Today’s voyage: '+objectiveSummary(game)+'. Optional: make two 4+ letter words with your swaps.');window.scrollTo({top:0});
 }
@@ -260,7 +263,7 @@ let wordReturn=null;
 function showWord(word){
   const text=word.trim().toUpperCase();if(!/^[A-Z]{3,16}$/.test(text))return;
   $('#word-name').textContent=text;$('#word-meaning').textContent=WORDS.has(text)?wordMeaning(text)||'Accepted in our growing English wordbook. A definition has not been added for this entry yet.':'This word is not in the game’s wordbook yet. Our curated list is still growing.';
-  $('#word-values').textContent=WORDS.has(text)?`${text.length} letters · ${scoreMatches([{word:text}])} base points before cascade bonuses`:'';
+  $('#word-values').textContent=WORDS.has(text)?text.length<minimumWordLength(game)?`${text.length} letters · playable in Little Explorers. Your current mode needs ${minimumWordLength(game)}+ letters.`:`${text.length} letters · ${scoreMatches([{word:text}])} base points before cascade bonuses`:'';
 }
 document.addEventListener('click',event=>{const button=event.target.closest('[data-word]');if(!button||busy)return;wordReturn=document.querySelector('dialog[open]')?.id||null;showWord(button.dataset.word);$('#word-search').value=button.dataset.word;dialog('#word-dialog');});
 $('#word-form').addEventListener('submit',event=>{event.preventDefault();showWord($('#word-search').value);});
@@ -283,7 +286,7 @@ function paintRegion(region){
 function positionShip(level){
   const location=trailLocations[level-mapFirst],ship=$('#trail-vessel');
   ship.hidden=!location;if(!location)return;
-  ship.style.left=location[0]+'%';ship.style.top=(location[1]-7)+'%';
+  ship.style.left=`calc(var(--trail-left,0%) + ${location[0]}% * var(--trail-scale,1))`;ship.style.top=(location[1]-7)+'%';
 }
 function renderLongship(){
   const p=profile(),ship=shipProgress(p),nav=prepareJourney(p);
@@ -391,6 +394,7 @@ $('#restart-button').addEventListener('click',retryQuest);
 let bonusID=0;
 function bonusState(){return profile().bonuses[bonusID]??=( {guesses:[],solved:false} );}
 function renderRiddle(){const state=bonusState(),[secret,clue]=RIDDLES[(bonusID-1)%RIDDLES.length];$('#riddle-clue').textContent=clue;const symbols={correct:'✓',present:'↔',absent:'×'};$('#guess-grid').innerHTML=Array.from({length:6},(_,row)=>{const guess=state.guesses[row],clues=guess?feedback(guess,secret):[];return Array.from({length:5},(_,col)=>`<span class="guess-tile ${clues[col]||''}" aria-label="${guess?`${guess[col]}, ${clues[col]}`:'Empty'}">${guess?`${guess[col]}<small>${symbols[clues[col]]}</small>`:''}</span>`).join('');}).join('');$('#guess-form').hidden=state.solved||state.guesses.length>=6;$('#guess-status').textContent=state.solved?'RUNE UNLOCKED! +1 Viking Smash for your next quest.':state.guesses.length>=6?`The word was ${secret}. Another riddle unlocks after three more quests.`:'Six guesses. Discover the ancient word for +1 Viking Smash.';}
+$('#mobile-bonus-stop').addEventListener('click',()=>$('#bonus-stop').click());
 $('#bonus-stop').addEventListener('click',()=>{bonusID=Math.floor((profile().unlocked-1)/3);if(bonusID<1){bonusID=0;$('#bonus-label').textContent='Conquer 3 quests to unlock this stop!';return;}renderRiddle();dialog('#riddle-dialog');});
 $('#guess-form').addEventListener('submit',e=>{e.preventDefault();const state=bonusState(),guess=$('#guess-input').value.trim().toUpperCase();if(state.solved||state.guesses.length>=6)return;if(!/^[A-Z]{5}$/.test(guess)||!WORDS.has(guess)){$('#guess-status').textContent='Try a five-letter word from our wordbook.';return;}if(state.guesses.includes(guess)){$('#guess-status').textContent='You’ve already tried that word.';return;}state.guesses.push(guess);$('#guess-input').value='';if(guess===RIDDLES[(bonusID-1)%RIDDLES.length][0]){state.solved=true;profile().reward++;tone('win');celebrate();}save();renderRiddle();mapUI();});
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('#install-button').hidden=false;});$('#install-button').addEventListener('click',async()=>{if(installPrompt){await installPrompt.prompt();const choice=await installPrompt.userChoice;if(choice.outcome==='accepted')$('#install-button').hidden=true;installPrompt=null;}});

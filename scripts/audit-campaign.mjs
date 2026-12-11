@@ -1,6 +1,7 @@
 import {writeFile,mkdir} from 'node:fs/promises';
 import {newGame,bestMove,findWords,applyClear,swapGame,refreshBoard,goalComplete,objectiveSummary,COLS,CELLS} from '../gameplay.js';
 import {seededRandom,LEVEL_COUNT} from '../campaign.js';
+import {wordsFor} from '../gameplay.js';
 import {comboEffect,runStats} from '../achievements.js';
 const results=[];
 function hammerTarget(g){
@@ -13,7 +14,7 @@ function hammerTarget(g){
   return best;
 }
 function settle(g,matches,random,options={}){
-  let chain=1;while((matches.length||options.forced?.length)&&chain<=8){g=applyClear(g,matches,chain,random,options).game;options={};matches=findWords(g.board);chain++;}
+  let chain=1;while((matches.length||options.forced?.length)&&chain<=8){g=applyClear(g,matches,chain,random,options).game;options={};matches=wordsFor(g);chain++;}
   if(matches.length&&!goalComplete(g))g=refreshBoard(g,random);
   return g;
 }
@@ -24,7 +25,7 @@ for(const mode of ['gentle','family','challenge']){
     try{
       while(!goalComplete(g)&&g.moves>0&&steps++<60){
         if(g.objectives.some(o=>o.kind==='long')){stale=g.progress.long===lastLong?stale+1:0;lastLong=g.progress.long;if(stale>=3&&g.shuffles>0){g=refreshBoard({...g,shuffles:g.shuffles-1},random);stale=0;}}
-        if(g.charge>=5){g={...g,charge:0};const index=hammerTarget(g),forced=Array.from({length:CELLS},(_,i)=>i).filter(i=>Math.floor(i/COLS)===Math.floor(index/COLS)||i%COLS===index%COLS);g=applyClear(g,[],1,random,{forced,bonus:400,createSpecials:false}).game;g=settle(g,findWords(g.board),random);continue;}
+        if(g.charge>=5){g={...g,charge:0};const index=hammerTarget(g),forced=Array.from({length:CELLS},(_,i)=>i).filter(i=>Math.floor(i/COLS)===Math.floor(index/COLS)||i%COLS===index%COLS);g=applyClear(g,[],1,random,{forced,bonus:400,createSpecials:false}).game;g=settle(g,wordsFor(g),random);continue;}
         const move=bestMove(g);
         if(!move){g=refreshBoard(g,random);refreshes++;continue;}
         const combo=comboEffect(g,move.a,move.b);g=swapGame(g,move.a,move.b);g.moves--;g.stats={...runStats(g),movesUsed:runStats(g).movesUsed+1,powerCombos:runStats(g).powerCombos+Number(!!combo)};g=settle(g,move.matches,random,{...combo,anchors:[move.b,move.a],deliberate:true});

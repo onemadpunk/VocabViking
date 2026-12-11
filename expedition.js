@@ -1,4 +1,4 @@
-import {newGame,makeBoard,validSave,goalComplete} from './gameplay.js';
+import {newGame,makeBoard,validSave,goalComplete,minimumWordLength} from './gameplay.js';
 import {seededRandom} from './campaign.js';
 import {earnedStars,runStats} from './achievements.js';
 
@@ -7,7 +7,7 @@ export function validDay(day){return typeof day==='string'&&/^\d{4}-\d{2}-\d{2}$
 export function daySeed(day){if(!validDay(day))throw new Error('Invalid expedition date');return [...day].reduce((seed,char)=>(Math.imul(seed,31)+char.charCodeAt(0))>>>0,52631);}
 export function newExpedition(day=dayKey(),mode='family'){
   const seed=daySeed(day),slot=seed%3,game=newGame(5,mode),random=seededRandom(seed);
-  game.board=makeBoard(5,random);game.ice.fill(0);game.runes.fill(false);game.specials={};
+  game.board=makeBoard(5,random,{minWordLength:minimumWordLength(game)});game.ice.fill(0);game.runes.fill(false);game.specials={};
   const cells=[8,10,12,22,24,26,36,38];
   if(slot===0){game.objectives=[{kind:'score',goal:mode==='gentle'?700:1000}];game.target=game.objectives[0].goal;}
   if(slot===1){cells.forEach(i=>game.ice[i]=1);game.objectives=[{kind:'ice',goal:cells.length}];game.target=900;}

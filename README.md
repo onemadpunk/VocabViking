@@ -17,7 +17,7 @@ Open http://localhost:4173. Use a local web server rather than opening the HTML 
 ## Rules
 
 - Swap orthogonal neighbours by tapping two stones or swiping between them.
-- Words of 3+ letters read left-to-right or top-to-bottom. The game finds them automatically. Contained shorter words do not double-count.
+- **Little Explorers accepts 3+ letters. Rune Raiders and Viking Legends require 4+ letters**, for both the player’s swap and every automatic cascade. Words read left-to-right or top-to-bottom. The game finds them automatically. Contained shorter words do not double-count.
 - Invalid swaps reverse without spending a move. Valid swaps use one move, even if they start several cascades.
 - Letters glow before their stones break. Remaining stones fall within their columns and new letters enter from the top.
 - Longer words and valuable letters earn more. Follow-on cascades multiply points, capped at ×5.
@@ -39,9 +39,11 @@ Open http://localhost:4173. Use a local web server rather than opening the HTML 
 - A riddle stop unlocks after each three levels, and solving it awards one extra smash for the next quest.
 - Outfits are earned cosmetics, separate from navigation runes. Three unique quest wins unlock **Stormguard**; ten unlock **Ember Raider**. Open Skadi's wardrobe on the trail, beside her in the puzzle, or from settings to preview and equip looks. The selected outfit is used on the map, in play, while boarding and in the smash animation. Each difficulty keeps its own wardrobe progress.
 - Regional looks unlock when you activate the rune and arrive: **Winter Huntress** reindeer-pelt clothing at **Stormbreak Ridge (level 15)**, light **Ashrunner** summer gear at volcanic **Emberhold Ruins (level 22)**, and the **Lagoon Wanderer** swimming costume at **Blue Lagoon thermal pools (level 36)**. Once earned they can be equipped in any area. The wardrobe's **Regional looks** tab previews each outfit and its destination; chapter arrivals announce newly earned looks.
-- The campaign contains **200 fixed, seeded opening boards across 29 chapters**, with at least three legal word-producing swaps at every start. Seven lesson slots vary by chapter, objective, terrain pattern and word length. Difficulty rises in waves, with easier recovery quests between harder puzzles. The first five ship restoration milestones are followed by Voyager ranks.
+- The campaign contains **200 levels across 29 chapters, with 400 fixed, seeded openings for the two word-length rules**, with at least three legal word-producing swaps at every start. Seven lesson slots vary by chapter, objective, terrain pattern and word length. Difficulty rises in waves, with easier recovery quests between harder puzzles. The first five ship restoration milestones are followed by Voyager ranks.
 - Three difficulty profiles have separate device-local progress. Gentle mode has more moves, lower score goals and shorter long-word requirements. The final quest completes the saga; it does not reveal an unreachable level 201.
 - Use the chapter selector to inspect the whole campaign. Future levels remain locked until reached. A saved classic quest continues with its original score goal; new campaign objectives begin on the next quest, or after an explicit restart in settings.
+
+On phones, the trail has its own viewport-fitting scene, with a smaller section label, a prominent VocabViking brand and Play/Set Sail at the bottom of the screen. Rewards, daily expeditions and rune riddles share a compact row. Skadi and the ship dock occupy the left side, clear of the level nodes. The puzzle board adapts to the usable screen height, including space taken by browser controls.
 
 Keyboard: arrows move between stones; Space/Enter selects; Escape cancels selection or an armed smash. Sound has a header toggle. Reduced-motion preferences disable movement effects.
 
@@ -55,7 +57,7 @@ The repository is [onemadpunk/VocabViking](https://github.com/onemadpunk/VocabVi
 
 Publishing is a separate, manual action. In **Settings → Pages**, select **GitHub Actions** as the publishing source. Then run **Deploy VocabViking to GitHub Pages** from the repository's **Actions** tab. This tests the game and publishes only the runtime files, assets and icons. All asset URLs are relative, so a project subdirectory works. No backend, secrets or build step are needed.
 
-The repository is public and the game is live at **https://onemadpunk.github.io/VocabViking/**. GitHub Pages uses the Actions source with HTTPS enabled. The initial deployment passed all 52 tests; a live word swap, scoring and artwork loading were also checked. Future game releases use the same manual publishing action. See [GitHub's workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+The repository is public and the game is live at **https://onemadpunk.github.io/VocabViking/**. GitHub Pages uses the Actions source with HTTPS enabled. The release checks cover the game engine and all offline assets; a live word swap, scoring and artwork loading were also checked. Future game releases use the same manual publishing action. See [GitHub's workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
 ## Verification
 
@@ -74,17 +76,19 @@ Campaign source and checks:
 - `node scripts/build-campaign.mjs`: regenerates and validates all 200 openings.
 - `node scripts/audit-campaign.mjs`: runs one seeded heuristic playthrough per level/difficulty and writes `audits/campaign-simulation.json`.
 
-The recorded automated sample completed without runtime errors: 200/200 gentle wins, 198/200 family wins and 199/200 challenge wins. The bot uses full board knowledge and free/earned powers. This is a regression and feasibility sample, not proof of human difficulty or guaranteed wins under every random refill.
+The recorded automated sample completed without runtime errors: 200/200 gentle wins, 200/200 family wins and 200/200 challenge wins. The bot uses full board knowledge and free/earned powers. This is a regression and feasibility sample, not proof of human difficulty or guaranteed wins under every random refill.
 
 Adventure tests cover star thresholds, deliberate-swap accounting, combo geometry, the first ten teaching boards, daily seed/refill reproducibility, saved collections, campaign separation, rewards and offline cosmetic assets.
 
 The longship is an original SVG illustration with six restoration stages and 54 sail/shield combinations. After editing `assets/longship.svg`, regenerate the stage assets with `node scripts/build-longships.mjs`.
+
+The bundled Lilita One display font is by Juan Montoreano, distributed under the SIL Open Font License in `assets/fonts/OFL.txt`. It is self-hosted and cached offline so Android does not depend on Windows display fonts. Source: [Google Fonts](https://github.com/google/fonts/tree/main/ofl/lilitaone).
 
 ## Prototype scope
 
 - A curated wordbook of about 4,300 entries with over 150 original short definitions rather than a comprehensive dictionary. Some legitimate words and inflections are not accepted yet. It uses British spelling with some common alternative forms.
 - Original generated background, rune-stone and heroine art are included in `assets/`. User reference images are not bundled.
 - The smash is a composited character animation with impact effects; it is not a rigged skeletal character animation.
-- The 200-level campaign uses authored lesson recipes and seeded layouts, with fixed generated opening boards. The first ten openings each offer both a short-word move and a power-making move, with contextual coaching. Region art themes repeat after the first six chapters. Human playtesting is still needed to tune difficulty and pacing; the catalogue is not 200 individually hand-designed puzzles.
+- The 200-level campaign uses authored lesson recipes and seeded layouts, with fixed generated opening boards. The first ten Explorer openings offer both a short-word move and a power-making move; all standard openings provide at least three legal 4+ letter swaps. Contextual coaching explains the word-length rule. Region art themes repeat after the first six chapters. Human playtesting is still needed to tune difficulty and pacing; the catalogue is not 200 individually hand-designed puzzles.
 - Maximum eight automatic cascade rounds prevent an endless chain. The board visibly refreshes if it cannot settle or has no valid move.
 - No purchases, advertising, accounts, analytics or external runtime dependencies.

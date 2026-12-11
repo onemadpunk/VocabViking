@@ -1,4 +1,4 @@
-import {goalComplete,objectiveValue,adjacent,findMoves,swapGame,specialArea,COLS,CELLS} from './gameplay.js';
+import {goalComplete,objectiveValue,adjacent,findMoves,swapGame,specialArea,minimumWordLength,COLS,CELLS} from './gameplay.js';
 import {levelDefinition} from './campaign.js';
 import {OUTFITS,outfitProgress,shipProgress,questsCompleted,chapterFor} from './journey.js';
 
@@ -39,7 +39,7 @@ export function comboEffect(game,a,b){
   return {forced:[...new Set([a,b,...cells])],bonus,label};
 }
 export function forgeOptions(game,index){
-  return findMoves(game.board,Infinity,game.specials).filter(move=>move.a===index||move.b===index).map(move=>{
+  return findMoves(game.board,Infinity,game.specials,minimumWordLength(game)).filter(move=>move.a===index||move.b===index).map(move=>{
     const neighbour=move.a===index?move.b:move.a,combo=comboEffect(game,index,neighbour);
     const longest=Math.max(0,...move.matches.map(m=>m.word.length));
     return {index:neighbour,label:combo?combo.label:longest>=6?'FURY':longest===5?'BLAST':longest===4?(game.forgeDirection==='column'?'COLUMN':'ROW'):'WORD',power:!!combo||longest>=4};

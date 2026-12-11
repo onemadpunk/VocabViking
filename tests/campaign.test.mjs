@@ -1,12 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {LEVELS,LEVEL_COUNT,seededRandom} from '../campaign.js';
-import {CAMPAIGN_BOARDS} from '../campaign-boards.js';
+import {CAMPAIGN_BOARDS,EXPLORER_BOARDS} from '../campaign-boards.js';
 import {newGame,validSave,upgradeGame,findWords,findMoves,applyClear,swapGame,goalComplete,refreshBoard,COLS,CELLS,specialArea} from '../gameplay.js';
+import {minimumWordLength,wordsFor} from '../gameplay.js';
 import {completeQuest,activateNavigation} from '../journey.js';
 test('all 200 fixed campaign openings are distinct, quiet and offer three choices',()=>{
   assert.equal(LEVEL_COUNT,200);assert.equal(LEVELS.length,200);assert.equal(CAMPAIGN_BOARDS.length,200);assert.equal(new Set(CAMPAIGN_BOARDS).size,200);
-  for(const def of LEVELS){const g=newGame(def.id);assert.equal(g.board.length,CELLS);assert.equal(findWords(g.board).length,0,`quiet ${def.id}`);assert.ok(findMoves(g.board,3).length>=3,`choices ${def.id}`);}
+  for(const mode of ['gentle','family','challenge'])for(const def of LEVELS){const g=newGame(def.id),min=minimumWordLength(g);assert.equal(g.board.length,CELLS);assert.equal(wordsFor(g).length,0,`quiet ${mode} ${def.id}`);assert.ok(findMoves(g.board,3,{},min).length>=3,`choices ${mode} ${def.id}`);}
+  assert.equal(EXPLORER_BOARDS.length,200);assert.equal(new Set(EXPLORER_BOARDS).size,200);
   assert.equal(new Set(LEVELS.map(l=>l.kind)).size,6);assert.ok(LEVELS.some(l=>l.recovery));assert.ok(LEVELS.some(l=>l.finale));
 });
 test('all 600 level/difficulty combinations have valid goals and matching terrain',()=>{
@@ -31,12 +33,12 @@ test('special combinations chain through other charged stones and do not spend o
   const result=applyClear(g,[],1,()=>.1,{forced:[8,9],bonus:200});assert.ok(result.triggered.length>=3);assert.ok(result.removed.length>12);assert.ok(result.game.progress.ice>0);assert.equal(new Set(result.triggered).size,result.triggered.length);
 });
 test('ice layers crack once per resolution, with words on or beside the ice',()=>{
-  const g=newGame(2);g.ice.fill(0);g.ice[1]=2;g.objectives=[{kind:'ice',goal:2}];g.board=Array(CELLS).fill('Q');
+  const g=newGame(2,'gentle');g.ice.fill(0);g.ice[1]=2;g.objectives=[{kind:'ice',goal:2}];g.board=Array(CELLS).fill('Q');
   const first=applyClear(g,[{word:'CAT',indices:[7,8,9],direction:'across'}]);assert.equal(first.game.ice[1],1);assert.equal(first.game.progress.ice,1);assert.equal(goalComplete(first.game),false);
   const second=applyClear(first.game,[{word:'CAT',indices:[0,1,2],direction:'across'}]);assert.equal(second.game.ice[1],0);assert.equal(goalComplete(second.game),true);
 });
 test('buried runes are collected by matched letters and blasts, with mixed goals requiring both parts',()=>{
-  const g=newGame(8);g.ice.fill(0);g.runes.fill(false);g.runes[1]=true;g.ice[40]=1;g.objectives=[{kind:'runes',goal:1},{kind:'ice',goal:1}];
+  const g=newGame(8,'gentle');g.ice.fill(0);g.runes.fill(false);g.runes[1]=true;g.ice[40]=1;g.objectives=[{kind:'runes',goal:1},{kind:'ice',goal:1}];
   const first=applyClear(g,[{word:'CAT',indices:[0,1,2],direction:'across'}]);assert.equal(first.game.progress.runes,1);assert.equal(goalComplete(first.game),false);
   const second=applyClear(first.game,[],1,()=>.1,{forced:[40]});assert.equal(goalComplete(second.game),true);
 });

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {newGame,findMoves,findWords,swapGame,applyClear,validSave,upgradeGame,refreshBoard,CELLS,COLS} from '../gameplay.js';
+import {minimumWordLength,wordsFor,newGame,findMoves,findWords,swapGame,applyClear,validSave,upgradeGame,refreshBoard,CELLS,COLS} from '../gameplay.js';
 import {earnedStars,starGoals,recordStars,runStats,comboEffect,forgeOptions,lossAdvice,nextReward,finaleFor} from '../achievements.js';
 import {dayKey,daySeed,newExpedition,runRandom,completeExpedition,expeditionProgress,expeditionShare} from '../expedition.js';
 import {SAILS,SHIELDS,equipShipStyle,shipImage,styleUnlocked} from '../ship-style.js';
@@ -45,7 +45,7 @@ test('power combinations have distinct geometry, valid cells and edge clipping',
 
 test('all ten teaching openings offer both short words and forgeable powers',()=>{
   for(let level=1;level<=10;level++){
-    const game=newGame(level),moves=findMoves(game.board);
+    const game=newGame(level,'gentle'),moves=findMoves(game.board);
     assert.ok(moves.some(move=>move.matches.some(m=>m.word.length===3)),`short choice ${level}`);
     const power=moves.find(move=>move.matches.some(m=>m.word.length>=4));assert.ok(power,`power choice ${level}`);
     assert.ok(forgeOptions(game,power.a).some(option=>option.index===power.b&&option.power));
@@ -62,13 +62,13 @@ test('daily openings are shared, quiet, playable and valid across dates and diff
   assert.equal(dayKey(new Date('2026-12-11T23:59:59Z')),'2026-12-11');assert.throws(()=>daySeed('2026-02-30'));
   for(let day=1;day<=31;day++)for(const mode of ['gentle','family','challenge']){
     const date=`2026-12-${String(day).padStart(2,'0')}`,a=newExpedition(date,mode),b=newExpedition(date,mode);
-    assert.deepEqual(a,b);assert.ok(validSave(a));assert.equal(findWords(a.board).length,0);assert.ok(findMoves(a.board).length>=3);
+    assert.deepEqual(a,b);assert.ok(validSave(a));assert.equal(wordsFor(a).length,0);assert.ok(findMoves(a.board,3,{},minimumWordLength(a)).length>=3);
   }
   assert.notDeepEqual(newExpedition('2026-12-11').board,newExpedition('2026-12-12').board);
 });
 
 test('daily refill sequence survives reload, including fresh-board generation',()=>{
-  const a=newExpedition('2026-12-11'),b=JSON.parse(JSON.stringify(a)),move=findMoves(a.board)[0];
+  const a=newExpedition('2026-12-11'),b=JSON.parse(JSON.stringify(a)),move=findMoves(a.board,1,{},minimumWordLength(a))[0];
   const first=applyClear(swapGame(a,move.a,move.b),move.matches,1,runRandom(a)).game;
   const second=applyClear(swapGame(b,move.a,move.b),move.matches,1,runRandom(b)).game;
   assert.deepEqual(first,second);

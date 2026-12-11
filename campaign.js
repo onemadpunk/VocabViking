@@ -1,5 +1,5 @@
 export const LEVEL_COUNT = 200;
-export const CAMPAIGN_VERSION = 1;
+export const CAMPAIGN_VERSION = 2;
 const TITLES = ['First Light','Frozen Footsteps','Rune Gatherer','Sunken Treasure','A Longer Spell','Two Paths','The Chapter Gate'];
 const PATTERNS = ['diagonal','islands','cross','river','corners','stairs','ring','scatter'];
 // Seven authored lesson slots, varied by chapter, layout and seeded opening.
