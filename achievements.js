@@ -1,0 +1,79 @@
+import {goalComplete,objectiveValue,adjacent,findMoves,swapGame,specialArea,COLS,CELLS} from './gameplay.js';
+import {levelDefinition} from './campaign.js';
+import {OUTFITS,outfitProgress,shipProgress,questsCompleted,chapterFor} from './journey.js';
+
+export function runStats(game){
+  return {directLong:0,directFive:0,deliberateWords:0,powerCombos:0,forged:0,movesUsed:0,...game.stats};
+}
+export function starGoals(game){
+  const early=game.level<=10,kind=game.mode==='gentle'||game.level<=3?'directLong':
+    ['directLong','directFive','powerCombos','deliberateWords'][(game.level-4)%4];
+  const goal={directLong:early?1:2,directFive:1,powerCombos:1,deliberateWords:3}[kind];
+  const label={directLong:`Make ${goal} four-letter-or-longer word${goal===1?'':'s'} with your swaps`,directFive:'Make a five-letter word with your swap',powerCombos:'Swap two charged runes together',deliberateWords:'Make 3 words with your swaps'}[kind];
+  return {score:Math.max(600,Math.round(game.target*1.5/50)*50),kind,goal,label};
+}
+export function earnedStars(game){
+  if(!goalComplete(game))return 0;
+  const target=starGoals(game),scored=game.score>=target.score;
+  return 1+Number(scored)+Number(scored&&runStats(game)[target.kind]>=target.goal);
+}
+export function recordStars(profile,game){
+  const stars=earnedStars(game);if(!stars)return 0;
+  profile.stars??={};profile.stars[game.level]=Math.max(profile.stars[game.level]||0,stars);
+  return profile.stars[game.level];
+}
+export function comboEffect(game,a,b){
+  if(!adjacent(a,b)||!game.specials[a]||!game.specials[b])return null;
+  const x=game.specials[a],y=game.specials[b];let cells,label,bonus;
+  if(x==='blast'&&y==='blast'){
+    const row=Math.floor(b/COLS),col=b%COLS;
+    cells=Array.from({length:CELLS},(_,i)=>i).filter(i=>Math.abs(Math.floor(i/COLS)-row)<=2&&Math.abs(i%COLS-col)<=2);
+    label='TWIN BLAST · 5 × 5';bonus=500;
+  }else if(x==='blast'||y==='blast'){
+    const line=x==='blast'?y:x,row=Math.floor(b/COLS),col=b%COLS;
+    cells=Array.from({length:CELLS},(_,i)=>i).filter(i=>line==='row'?Math.abs(Math.floor(i/COLS)-row)<=1:Math.abs(i%COLS-col)<=1);
+    label=line==='row'?'THREE-ROW THUNDER':'THREE-COLUMN THUNDER';bonus=350;
+  }else{
+    cells=[...specialArea(b,'row'),...specialArea(b,'column')];label='CROSS OF THUNDER';bonus=250;
+  }
+  return {forced:[...new Set([a,b,...cells])],bonus,label};
+}
+export function forgeOptions(game,index){
+  return findMoves(game.board,Infinity,game.specials).filter(move=>move.a===index||move.b===index).map(move=>{
+    const neighbour=move.a===index?move.b:move.a,combo=comboEffect(game,index,neighbour);
+    const longest=Math.max(0,...move.matches.map(m=>m.word.length));
+    return {index:neighbour,label:combo?combo.label:longest>=6?'FURY':longest===5?'BLAST':longest===4?(game.forgeDirection==='column'?'COLUMN':'ROW'):'WORD',power:!!combo||longest>=4};
+  });
+}
+export function lossAdvice(game){
+  const remaining=game.objectives.filter(goal=>objectiveValue(game,goal)<goal.goal).map(goal=>({...goal,left:goal.goal-objectiveValue(game,goal)}));
+  const goal=remaining.find(g=>g.kind==='relics')||remaining[0];if(!goal)return 'Quest complete!';
+  return {relics:`${goal.left} treasure chest${goal.left===1?'':'s'} left. Clear words beneath the treasure to drop it; a blast cannot destroy a chest.`,ice:`${goal.left} ice layer${goal.left===1?'':'s'} left. Make words on or beside the ice; line runes can reach distant patches.`,runes:`${goal.left} buried rune${goal.left===1?'':'s'} left. Match the marked letter itself, or hit it with a power rune.`,long:`${goal.left} longer word${goal.left===1?'':'s'} left. Look for ${goal.minLength}-letter words; Rune Sight favours your quest goal.`,score:`${goal.left.toLocaleString()} points short. Longer words and combining charged runes can help on your next attempt.`}[goal.kind];
+}
+export function nextReward(profile){
+  if(profile.campaignComplete)return {name:'Saga complete',image:'./assets/longship-5.svg',caption:'200 quests conquered · replay for stars'};
+  const options=OUTFITS.map(outfit=>({outfit,...outfitProgress(profile,outfit)})).filter(item=>!item.unlocked).sort((a,b)=>a.remaining-b.remaining);
+  if(options.length){const item=options[0];return {...item,name:item.outfit.name,image:item.outfit.image,caption:item.regional?`Sail ${item.remaining} more stop${item.remaining===1?'':'s'}`:`${item.remaining} more quest win${item.remaining===1?'':'s'}`};}
+  const ship=shipProgress(profile);return {name:ship.next?.name||'Your next voyage',image:`./assets/longship-${Math.min(5,ship.stage+1)}.svg`,caption:`${ship.questsRemaining} quests to the next chapter`};
+}
+const FINALES={
+  fjord:{kind:'gate',name:'THE FROZEN HARBOUR',intro:'Break the ice seals. Skadi will open the harbour!',finish:'THE HARBOUR IS OPEN!'},
+  crystal:{kind:'serpent',name:'THE CRYSTAL SERPENT',intro:'Light the ancient runes to guide the serpent home.',finish:'THE SERPENT RETURNS TO THE DEEP!'},
+  snow:{kind:'gate',name:'THE FROSTBOUND PASS',intro:'Crack the frozen seals to open the mountain pass.',finish:'THE MOUNTAIN PASS IS CLEAR!'},
+  volcano:{kind:'volcano',name:'THE EMBER GATE',intro:'Charge the cooling runes to cross the lava passage.',finish:'THE LAVA PASSAGE IS SAFE!'},
+  aurora:{kind:'serpent',name:'GUARDIAN OF THE LIGHTS',intro:'Restore the sky runes and earn the guardian’s blessing.',finish:'THE NORTHERN SKY AWAKENS!'},
+  lagoon:{kind:'volcano',name:'THE STEAMING STRAITS',intro:'Wake the water runes to clear a path through the steam.',finish:'THE STRAITS ARE CLEAR!'}
+};
+export function finaleFor(game){return !game.daily&&levelDefinition(game.level).finale?FINALES[chapterFor(game.level).theme]:null;}
+export const LESSONS=[
+  'Swap to make a word. Four letters forge a line rune; one star opens the next stop.',
+  'Ice cracks when you make words on it or beside it. Plan a line rune to reach more ice.',
+  'Try choosing your line rune’s direction before you make a four-letter word.',
+  'Clear below treasure to make it fall. A five-letter word forges a blast rune.',
+  'Longer words are the goal. Turn on Plan to spot neighbours that can forge powers.',
+  'Save a charged stone until another is nearby. Swap two together for a bigger effect.',
+  'A chapter finale! Complete the quest to charge Skadi’s finishing smash.',
+  'Buried runes need a direct hit on their marked letters. Powers count too.',
+  'Choose a row or column rune to reach the remaining ice.',
+  'Every star is earned. Replay for a better score or an optional skill challenge.'
+];

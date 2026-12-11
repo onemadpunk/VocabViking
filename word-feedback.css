@@ -1,0 +1,28 @@
+/* Readable word rewards, shared by the board flash and the lasting recap. */
+#combo-callout.word-callout{width:92%;max-width:440px;white-space:normal;top:46%;padding:16px 12px;border:2px solid #ffe38c;border-radius:22px;background:linear-gradient(145deg,#17365af5,#32235bf5);box-shadow:0 0 0 4px #41274399,0 12px 35px #07162bd9,0 0 35px #ffc34066}
+.word-callout .wave-title{font:400 clamp(18px,5vw,26px) var(--title);letter-spacing:1px;color:#ffe36e;text-shadow:0 2px #874329}
+.flash-words{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin:10px 0}
+.flash-word{display:flex;align-items:center;gap:8px;padding:5px 10px;border-radius:10px;background:linear-gradient(#ffe475,#ffb52f);border:2px solid #fff2bd;box-shadow:0 3px #a65a1b;color:#48251a;font:400 clamp(20px,6vw,32px) var(--title);text-shadow:0 1px #fff3bc}
+.flash-word small{font:800 12px 'Trebuchet MS',system-ui,sans-serif;color:#66391d;text-shadow:none}
+#combo-callout.word-callout>span{font-size:21px;margin-top:8px}
+#combo-callout.word-callout.show{animation:word-reward 1.55s ease-out forwards}
+@keyframes word-reward{0%{opacity:0;transform:translate(-50%,-45%) scale(.65)}12%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}22%,86%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-57%) scale(.97)}}
+.game-feedback{display:flex;align-items:center;gap:6px;min-width:0}
+.game-feedback .game-message{flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.combo-recap-button{flex:0 0 auto;align-self:center;padding:6px 8px;border:1px solid #ecc46c;border-radius:9px;color:#ffdf85;background:#19344d;box-shadow:0 2px #081728;cursor:pointer;font:800 10px 'Trebuchet MS',system-ui,sans-serif;line-height:1.3}
+.combo-recap-button span{display:block;color:#fff1c8;font-size:11px}
+.combo-recap-button:hover{background:#305576}.combo-recap-button:focus-visible{outline:3px solid #61e8ff;outline-offset:2px}
+.recap-total{display:block;color:#ffdf73;font:400 38px var(--title);margin:12px 0}
+.recap-waves{text-align:left;max-height:48vh;overflow:auto;padding:2px 5px}
+.recap-wave{padding:12px 0;border-top:1px solid #b6c7d52e}
+.recap-wave h3{margin:0 0 9px;font-size:12px;color:#a6eaff;letter-spacing:1px;display:flex;justify-content:space-between;gap:8px}
+.recap-word-list{display:flex;flex-wrap:wrap;gap:7px}
+.recap-word-list span{padding:6px 9px;border:1px solid #dcad59;border-radius:8px;background:#182e45;color:#ffe6a7;font-size:16px;font-weight:900}
+.recap-word-list small{margin-left:7px;color:#fff;font-size:11px}
+.recap-wave p{font-size:12px;margin:8px 0 0;color:#c5d6df}
+#result-combo-recap{margin:0 0 18px;text-align:left;border:1px solid #8da2b344;border-radius:12px;padding:10px 12px}
+#result-combo-recap summary{font-size:13px;font-weight:800;color:#ffe299;cursor:pointer}
+#result-combo-recap .recap-waves{max-height:30vh}
+#result-dialog .primary-button{white-space:normal;overflow-wrap:anywhere;font-size:clamp(18px,5.8vw,26px)}
+@media(max-width:600px){#combo-callout.word-callout{padding:12px 8px;border-radius:17px}.flash-words{gap:6px;margin:8px 0}.flash-word{font-size:23px;gap:6px;padding:4px 8px}.flash-word small{font-size:10px}.combo-recap-button{font-size:9px;padding:5px 6px}.combo-recap-button span{font-size:10px}}
+@media(prefers-reduced-motion:reduce){#combo-callout.word-callout.show{animation:none;opacity:1;transform:translate(-50%,-50%)}}

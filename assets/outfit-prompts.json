@@ -1,0 +1,14 @@
+{
+  "tool": "Built-in image_gen",
+  "edit_target": "assets/heroine.png",
+  "prompts": [
+    {
+      "asset": "assets/outfit-stormguard.png",
+      "prompt": "Use case: identity-preserve. Asset type: transparent full-body alternate costume for the EXISTING VocabViking heroine. Input image 1 is the edit target. Change ONLY her clothing and armour into an unlockable STORMGUARD outfit: dark navy fitted leather cuirass with silver Nordic knotwork trim, a deep saturated teal shoulder cloak flowing behind her left side, modest steel shoulder plate over the existing fur mantle, silver belt details, matching navy leather battle skirt panels and steel-accented boots. Keep her rugged adult face EXACTLY the same, keep ash-blonde braids, tattoo, skin tone, anatomy, facial expression, hammer, hands, relaxed standing pose, silhouette scale, body proportions, framing and lighting unchanged. Attractive battle-experienced warrior, not a glamorous model. Same realistic stylised high-quality game rendering. Preserve truly transparent background. Entire figure and hammer inside frame. No scenery, no text, no logos. Make this a visibly different sophisticated dark teal and silver armour set, with the same person underneath."
+    },
+    {
+      "asset": "assets/outfit-ember.png",
+      "prompt": "Use case: identity-preserve. Asset type: transparent full-body alternate costume for the EXISTING VocabViking heroine. Input image 1 is the edit target. Change ONLY her clothing and armour into an unlockable EMBER RAIDER outfit: rich rust-red leather cuirass with hammered bronze edging and restrained Nordic knotwork, a burnt orange half-cape draped from one shoulder, charcoal fur mantle, bronze belt hardware, layered red-brown leather battle skirt panels and bronze-accented sturdy boots. Keep her rugged adult face EXACTLY the same, keep ash-blonde braids, tattoo, skin tone, anatomy, facial expression, hammer, hands, relaxed standing pose, silhouette scale, body proportions, framing and lighting unchanged. Attractive battle-experienced warrior, not a glamorous model. Same realistic stylised high-quality game rendering. Preserve truly transparent background. Entire figure and hammer inside frame. No scenery, no text, no logos. Make this a visibly different rich warm red and bronze armour set, with the same person underneath."
+    }
+  ]
+}

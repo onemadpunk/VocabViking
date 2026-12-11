@@ -1,0 +1,398 @@
+import { WORDS,RIDDLES } from './words.js';
+import { COLS,ROWS,CELLS,MODES,letterValue,adjacent,swap,findWords,findMove,makeBoard,collapse,scoreMatches,feedback,newGame,validSave,upgradeGame,applyClear,swapGame,refreshBoard,bestMove,goalComplete,objectiveSummary,objectiveLabel,objectiveValue,objectivePercent } from './gameplay.js';
+import { prepareJourney, completeQuest, activateNavigation, runeBalance, chapterFor, shipProgress, SHIP_UPGRADES, OUTFITS, availableOutfits, equippedOutfit, equipOutfit, questsCompleted, outfitProgress } from './journey.js';
+import {LEVEL_COUNT,levelDefinition} from './campaign.js';
+import {wordWave,raidSummary} from './word-feedback.js';
+import {runStats,starGoals,earnedStars,recordStars,comboEffect,forgeOptions,lossAdvice,nextReward,finaleFor,LESSONS} from './achievements.js';
+import {dayKey,newExpedition,runRandom,completeExpedition,expeditionProgress,expeditionShare} from './expedition.js';
+import {SAILS,SHIELDS,styleUnlocked,equippedShipStyle,equipShipStyle,shipImage} from './ship-style.js';
+import {wordMeaning} from './wordbook.js';
+import {finaleArt} from './finale-art.js';
+const $=s=>document.querySelector(s), KEY='vocabviking-saga-v2', pause=ms=>new Promise(r=>setTimeout(r,ms));
+let stored={mode:'family',sound:true,profiles:{}}, storageOK=true;
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v==='object')stored={...stored,...v};}catch{storageOK=false;}
+if(!MODES[stored.mode])stored.mode='family';if(!stored.profiles||typeof stored.profiles!=='object')stored.profiles={};
+function profile(){const mode=stored.mode;let p=stored.profiles[mode];if(!p||!Number.isInteger(p.unlocked)||p.unlocked<1)p=stored.profiles[mode]={unlocked:1,completed:{},bonuses:{},reward:0};p.completed??={};p.bonuses??={};p.reward??=0;prepareJourney(p);return p;}
+let game=validSave(profile().run)?upgradeGame(profile().run):newGame(1,stored.mode),selected=null,hinted=[],busy=false,smashArmed=false,pointerStart=null,focusIndex=0,audio,installPrompt,mapFirst=1,calloutTimer;
+let viewedChapter=null;
+let lastRaid=[],recapLevel=null,planning=false,finaleKey='';
+const trailLocations=[[42,84],[70,77],[61,62],[31,54],[39,37],[70,28],[49,9]];
+const palette=['amethyst','emerald','sapphire','amber','ruby'];
+function save(){const p=profile();if(game.daily){p.expeditions??={};p.expeditions.run=game;}else p.run=game;try{localStorage.setItem(KEY,JSON.stringify(stored));storageOK=true;}catch{storageOK=false;}$('#save-status').textContent=storageOK?'◆ Adventure saved on this device':'◆ Progress lasts for this visit · storage unavailable';}
+function restoreCampaign(){if(game.daily){save();game=validSave(profile().run)?upgradeGame(profile().run):newGame(profile().unlocked,stored.mode);resetRecap();}}
+function message(text,type=''){$('#game-message').textContent=text;$('#game-message').className=`game-message ${type}`;}
+function tone(kind='tap'){
+  if(!stored.sound)return;
+  try{audio??=new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();const notes=kind==='smash'?[100,160,220,330]:kind==='match'?[440,554,659]:kind==='win'?[523,659,784,1047]:kind==='bad'?[200,170]:[480];notes.forEach((f,i)=>{const o=audio.createOscillator(),g=audio.createGain(),at=audio.currentTime+i*.065;o.type=kind==='smash'?'triangle':'sine';o.frequency.value=f;g.gain.setValueAtTime(.001,at);g.gain.exponentialRampToValueAtTime(.08,at+.015);g.gain.exponentialRampToValueAtTime(.001,at+.2);o.connect(g);g.connect(audio.destination);o.start(at);o.stop(at+.21);});}catch{}
+}
+function dialog(id){document.querySelectorAll('dialog[open]').forEach(d=>d.close());$(id).showModal();}
+function settingsUI(){document.querySelectorAll('[data-mode]').forEach(b=>{b.classList.toggle('active',b.dataset.mode===stored.mode);b.setAttribute('aria-pressed',String(b.dataset.mode===stored.mode));});$('#sound-button').setAttribute('aria-pressed',String(!!stored.sound));$('#sound-button').setAttribute('aria-label',stored.sound?'Turn sound off':'Turn sound on');applyAppearance();}
+function updateHud(){
+  $('#score').textContent=game.score.toLocaleString();$('#target').textContent=game.target.toLocaleString();$('#moves').textContent=game.moves;
+  $('#goal-label').textContent='QUEST PROGRESS';
+  $('#objective-list').innerHTML=game.objectives.map(goal=>`<div class="quest-goal ${objectiveValue(game,goal)>=goal.goal?'done':''}"><span>${{score:'★',ice:'❄',runes:'ᚱ',relics:'◆',long:'ABC'}[goal.kind]}</span><div><b>${objectiveLabel(goal)}</b><small>${Math.min(goal.goal,objectiveValue(game,goal))} / ${goal.goal}</small></div>${objectiveValue(game,goal)>=goal.goal?'<strong>✓</strong>':''}</div>`).join('');
+  $('#target').parentElement.hidden=!game.objectives.some(goal=>goal.kind==='score');
+  $('#quest-title').textContent=game.daily?game.daily.title:levelDefinition(game.level).title;
+  $('#level-title').textContent=game.daily?'DAILY EXPEDITION':`LEVEL ${game.level}`;$('#level-number').textContent=game.daily?'ᛟ':game.level;
+  $('#level-world').textContent=game.daily?game.daily.date:chapterFor(game.level).name.toUpperCase();
+  const progress=objectivePercent(game);$('#score-progress').style.width=progress+'%';
+  document.querySelectorAll('.score-track>span').forEach((star,i)=>star.classList.toggle('lit',earnedStars(game)>i));
+  $('#mastery-button').textContent=`★ ${earnedStars(game)} / 3 · GOALS`;
+  $('#forge-button').textContent=game.forgeDirection==='column'?'FORGE ↕':'FORGE ↔';
+  $('#forge-button').disabled=busy;$('#plan-button').disabled=busy;
+  $('#plan-button').setAttribute('aria-pressed',String(planning));
+  updateFinale();
+  $('#hint-count').textContent=`${game.hints} left`;$('#shuffle-count').textContent=`${game.shuffles} left`;
+  $('#hint-button').disabled=busy||game.hints<=0||game.status!=='playing';$('#shuffle-button').disabled=busy||game.shuffles<=0||game.status!=='playing';
+  $('#combo-recap-button').disabled=busy;
+  const canSmash=game.charge>=5||game.smashes>0;
+  $('#smash-button').disabled=busy||!canSmash||game.status!=='playing';$('#smash-button').classList.toggle('ready',canSmash);$('#smash-button').classList.toggle('armed',smashArmed);
+  $('#smash-label').textContent=smashArmed?'PICK A STONE!':canSmash?'READY TO SMASH!':'Charge your fury';
+  $('#fury-progress').style.width=$('#mobile-fury-progress').style.width=Math.min(100,game.charge*20)+'%';
+  $('#fury-label').textContent=canSmash?'Skadi is ready. Unleash her!':`${game.charge} / 5 words · summon Skadi`;
+  $('#mobile-fury-label').textContent=canSmash?'READY!':`${game.charge} / 5`;
+  $('#cascade-best').textContent=`×${Math.max(1,game.bestCascade)}`;
+  $('#found-words').innerHTML=game.found.length?game.found.slice(-15).reverse().map(w=>`<button data-word="${w}">${w}</button>`).join(''):'<span>Your legend starts here.</span>';
+  settingsUI();
+}
+function renderBoard(drops=[]){
+  const positions=new Map(drops.map(d=>[d.to,d]));
+  $('#board').innerHTML=game.board.map((letter,i)=>{const d=positions.get(i),special=game.specials[i],ice=game.ice[i],rune=game.runes[i],relic=letter==='#';
+    const label=`${relic?'Treasure':letter}, row ${Math.floor(i/COLS)+1}, column ${i%COLS+1}${ice?`, ${ice} ice layer${ice===1?'':'s'}`:''}${rune?', buried rune':''}${special?`, ${special} power rune`:''}`;
+    return `<button class="stone ${palette[(letter.charCodeAt(0)+Math.floor(i/COLS))%5]}${d&&d.distance?' falling':''}${relic?' relic-stone':''}${special?' charged-stone':''}" style="--drop:${d?.distance||0};--delay:${d?.isNew?(i%COLS)*17:0}ms" data-cell="${i}" aria-label="${label}" aria-pressed="false" tabindex="${i===focusIndex?'0':'-1'}"><span class="stone-skin"></span>${relic?'<svg class="treasure-art" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 29q0-18 24-18t24 18v24H8Z" fill="#a56424" stroke="#ffda7b" stroke-width="4"/><path d="M9 31h46M20 15v37m24-37v37" stroke="#f5c45b" stroke-width="5"/><path d="M27 28h10v14H27Z" fill="#ffe298" stroke="#744723" stroke-width="2"/></svg>':`<span class="letter">${letter}</span><small class="letter-value" aria-hidden="true">${letterValue(letter)}</small>`}${rune?'<span class="buried-rune" aria-hidden="true">ᚱ</span>':''}${ice?`<span class="ice-coating" aria-hidden="true"><b>❄${ice===2?'²':''}</b></span>`:''}${special?`<span class="special-marker" aria-hidden="true">${{row:'↔',column:'↕',blast:'✹'}[special]}</span>`:''}</button>`;}).join('');
+  paintSelection();
+}
+function paintSelection(){const options=planning&&selected!==null&&!busy?forgeOptions(game,selected):[];document.querySelectorAll('[data-cell]').forEach((tile,i)=>{const option=options.find(o=>o.index===i);tile.classList.toggle('selected',selected===i);tile.classList.toggle('hinted',hinted.includes(i));tile.classList.toggle('smash-target',smashArmed);tile.classList.toggle('forge-option',!!option?.power);tile.dataset.forge=option?.power?option.label:'';tile.setAttribute('aria-pressed',String(selected===i));tile.disabled=busy||game.status!=='playing';});$('#plan-note').hidden=!planning;$('#plan-note').textContent=selected===null?'Pick a stone. Power-making neighbours will be marked.':options.filter(o=>o.power).map(o=>`${o.label} at row ${Math.floor(o.index/COLS)+1}, column ${o.index%COLS+1}`).join(' · ')||'No power from this stone. Try another letter, or make a short word.';}
+function mapUI(){
+  const p=profile(),nav=prepareJourney(p),currentChapter=chapterFor(p.unlocked);
+  const chapter=chapterFor(((viewedChapter??currentChapter.number)-1)*7+1);mapFirst=chapter.first;
+  $('#trail-nodes').innerHTML=trailLocations.map(([x,y],i)=>{const level=mapFirst+i;if(level>LEVEL_COUNT)return '';const done=!!p.completed[level],current=level===p.unlocked,pending=nav.pending?.to===level,stars=Math.max(0,Math.min(3,p.stars?.[level]||0));return `<button class="trail-node ${done?'complete':current?'current':pending?'awaiting-rune':'locked'}" data-level="${level}" style="left:${x}%;top:${y}%" ${level>p.unlocked&&!pending?'disabled':''} aria-label="${pending?'Activate rune for':done?'Replay':current?'Play':'Locked'} level ${level}${done?`, ${stars?`${stars} stars`:'cleared'}`:''}"><span>${level}</span>${pending?'<small>ᚱ RUNE</small>':done?`<small>${stars?'★'.repeat(stars)+'☆'.repeat(3-stars):'CLEARED'}</small>`:current?'<small>PLAY</small>':''}</button>`;}).join('');
+  $('#next-quest').textContent=nav.pending?`Rune ready · sail to level ${nav.pending.to}`:p.campaignComplete?'200 QUESTS · SAGA COMPLETE':`Level ${p.unlocked} · ${levelDefinition(p.unlocked).title}`;
+  $('#play-button').innerHTML=nav.pending?'SET SAIL <span>ᚱ</span>':'PLAY <span>▶</span>';
+  $('#campaign-count').textContent=`${Math.min(LEVEL_COUNT,questsCompleted(p))} / ${LEVEL_COUNT} QUESTS CONQUERED`;
+  $('#chapter-picker').value=String(chapter.number);
+  $('#map-chapter').textContent=`Chapter ${chapter.number} · ${chapter.name}`;
+  $('#previous-region').disabled=chapter.number<=1;$('#next-region').disabled=chapter.number>=Math.ceil(LEVEL_COUNT/7);
+  document.querySelectorAll('.trail-path path').forEach(path=>path.setAttribute('d',chapter.first+6>LEVEL_COUNT?'M295 458C540 525 600 352 427 335S140 360 217 292':'M295 458C540 525 600 352 380 370S105 302 255 245 572 208 488 120 365 86 342 38'));
+  paintRegion(chapter);renderLongship();positionShip(p.unlocked);
+  const bonus=Math.floor((p.unlocked-1)/3);$('#bonus-stop').classList.toggle('unlocked',bonus>=1);
+  $('#bonus-label').textContent=bonus<1?'Unlock after level 3':p.bonuses[bonus]?.solved?'Ancient word discovered':'Bonus · +1 Viking Smash';
+  renderRewardPreview();settingsUI();
+}
+function showMap(){if(busy)return;restoreCampaign();selected=null;hinted=[];smashArmed=false;viewedChapter=null;$('#play-screen').hidden=true;$('#map-screen').hidden=false;document.querySelectorAll('dialog[open]').forEach(d=>d.close());mapUI();save();window.scrollTo({top:0});}
+function playLevel(level=profile().unlocked){
+  if(busy||level>profile().unlocked||level>LEVEL_COUNT)return;
+  restoreCampaign();
+  const resume=game.level===level&&game.mode===stored.mode&&game.status==='playing';
+  if(!resume)game=newGame(level,stored.mode);
+  if(!resume||recapLevel!==`${game.mode}:${level}:${game.moves}`)resetRecap();
+  if(profile().reward){game.smashes+=profile().reward;profile().reward=0;}
+  paintRegion(chapterFor(level));
+  clearTimeout(calloutTimer);$('#combo-callout').classList.remove('show');
+  $('#map-screen').hidden=true;$('#play-screen').hidden=false;selected=null;hinted=[];smashArmed=false;focusIndex=0;updateHud();renderBoard();save();
+  if(level===1&&game.found.length===0){const hint=bestMove(game);hinted=hint?[hint.a,hint.b]:[];paintSelection();message('First raid: swap the two glowing stones to complete a word.');}
+  else message(game.campaignVersion===0?'Your saved quest is preserved. New campaign goals begin with your next quest.':objectiveSummary(game));
+  if(level<=10&&game.found.length===0)message(LESSONS[level-1]);
+  window.scrollTo({top:0});
+}
+function callout(title,subtitle=''){
+  const el=$('#combo-callout');clearTimeout(calloutTimer);el.classList.remove('word-callout');el.innerHTML=`<strong>${title}</strong><span>${subtitle}</span>`;el.classList.remove('show');void el.offsetWidth;el.classList.add('show');calloutTimer=setTimeout(()=>el.classList.remove('show'),1300);
+}
+const pointsText=points=>`+${points.toLocaleString()}`;
+function wordCallout(wave){
+  const el=$('#combo-callout');clearTimeout(calloutTimer);
+  el.classList.remove('show');el.classList.add('word-callout');
+  el.innerHTML=`<div class="wave-title">${wave.chain>1?`CASCADE ×${wave.multiplier}!`:wave.label||'WORD POWER!'}</div><div class="flash-words">${wave.words.map(entry=>`<div class="flash-word">${entry.word}<small>${pointsText(entry.points)}</small></div>`).join('')}</div><span>${pointsText(wave.points)} POINTS${wave.bonus?' · RUNE BONUS!':''}</span>`;
+  void el.offsetWidth;el.classList.add('show');
+  calloutTimer=setTimeout(()=>el.classList.remove('show'),1550);
+}
+function resetRecap(){lastRaid=[];recapLevel=null;$('#combo-recap-button').hidden=true;$('#result-combo-recap').hidden=true;}
+function recapMarkup(){
+  return lastRaid.map(wave=>`<section class="recap-wave"><h3><span>${wave.label|| (wave.chain>1?`CASCADE ${wave.chain} · ×${wave.multiplier}`:'FIRST MATCH')}</span><span>${pointsText(wave.points)}</span></h3><div class="recap-word-list">${wave.words.map(entry=>`<span><button data-word="${entry.word}">${entry.word} ⓘ</button><small>${pointsText(entry.points)}</small>${wordMeaning(entry.word)?`<em>${wordMeaning(entry.word)}</em>`:''}</span>`).join('')}</div>${wave.bonus?`<p>Power runes / treasure bonus: ${pointsText(wave.bonus)}</p>`:''}</section>`).join('');
+}
+function updateRecap(){
+  const summary=raidSummary(lastRaid),count=summary.words.length;
+  recapLevel=`${game.mode}:${game.level}:${game.moves}`;
+  $('#combo-recap-button').hidden=!lastRaid.length;
+  $('#combo-recap-count').textContent=`${count} WORD${count===1?'':'S'}`;
+  $('#combo-recap-button').setAttribute('aria-label',`Review last combo: ${count} words, ${summary.points.toLocaleString()} points`);
+  $('#recap-total').textContent=`${pointsText(summary.points)} POINTS`;
+  $('#recap-description').textContent=`${count} word${count===1?'':'s'} · ${lastRaid.length} wave${lastRaid.length===1?'':'s'} · best multiplier ×${summary.multiplier}`;
+  $('#recap-waves').innerHTML=recapMarkup();
+  $('#result-combo-recap').hidden=!lastRaid.length;
+  $('#result-combo-recap').open=false;
+  $('#result-combo-summary').textContent=`LAST COMBO · ${count} WORD${count===1?'':'S'} · ${pointsText(summary.points)}`;
+  $('#result-combo-waves').innerHTML=recapMarkup();
+}
+$('#combo-recap-button').addEventListener('click',()=>{if(!busy&&lastRaid.length)dialog('#combo-recap-dialog');});
+function particles(indices){
+  const fx=$('#board-fx'),board=$('#board').getBoundingClientRect(),frame=$('.board-frame').getBoundingClientRect();
+  fx.innerHTML=indices.flatMap(index=>Array.from({length:5},()=>`<i class="shard" style="--x:${board.left-frame.left+(index%COLS+.5)*board.width/COLS}px;--y:${board.top-frame.top+(Math.floor(index/COLS)+.5)*board.height/ROWS}px;--dx:${(Math.random()-.5)*160}px;--dy:${(Math.random()-.7)*170}px;--rotate:${Math.random()*700}deg;--shade:${['#eab859','#90edff','#af83fa','#f47e66'][Math.floor(Math.random()*4)]}"></i>`)).join('');
+  setTimeout(()=>fx.replaceChildren(),850);
+}
+async function clearMatches(matches,chain,options={}){
+  const result=applyClear(game,matches,chain,runRandom(game),options),points=result.points;
+  game=result.game;updateHud();
+  result.removed.forEach(i=>document.querySelector(`[data-cell="${i}"]`)?.classList.add('word-glow'));
+  const wave=wordWave(matches,chain,points,options.label||(options.forced?.length?'RUNE COMBO!':''));
+  lastRaid.push(wave);wordCallout(wave);tone('match');
+  $('#warrior-quote').innerHTML=chain>1?'That’s a<br>chain reaction!':result.created.length?'A power rune!<br>Use it wisely.':'Make it<br>THUNDER!';
+  message(`${matches.map(m=>m.word).join(' + ')||'Rune combo'} · +${points} points${result.created.length?' · POWER RUNE FORGED!':''}${result.collected?' · TREASURE LANDED!':''}`,'success');
+  save();await pause(650);
+  result.removed.forEach(i=>document.querySelector(`[data-cell="${i}"]`)?.classList.add('shattering'));particles(result.removed);await pause(220);
+  renderBoard(result.drops);await pause(700);
+}
+async function settle(matches,firstOptions={},openingWaves=[]){
+  lastRaid=[...openingWaves];$('#combo-recap-button').hidden=true;
+  let chain=1,options=firstOptions;
+  while((matches.length||options.forced?.length)&&chain<=8){await clearMatches(matches,chain,options);options={};chain++;matches=findWords(game.board);}
+  if((matches.length||!findMove(game.board,3,game.specials))&&!goalComplete(game)){
+    game=refreshBoard(game,runRandom(game));renderBoard(Array.from({length:CELLS},(_,to)=>({to,distance:ROWS,isNew:true})));message('Fresh runes tumble in. No move or booster used.');await pause(430);
+  }
+  if(lastRaid.length){
+    updateRecap();const summary=raidSummary(lastRaid);
+    message(`${summary.words.map(entry=>entry.word).join(' + ')||'VIKING SMASH'} · ${pointsText(summary.points)}${summary.multiplier>1?` · ×${summary.multiplier} combo!`:''}`,'success');
+  }
+  if(goalComplete(game)&&finaleFor(game))await finishFinale();
+  busy=false;updateHud();paintSelection();save();checkResult();
+}
+async function attemptSwap(a,b){
+  if(busy||game.status!=='playing'||!adjacent(a,b))return;
+  if(game.board[a]==='#'||game.board[b]==='#'){selected=null;paintSelection();message('Make words below the treasure to drop it to the bottom.');return;}
+  busy=true;selected=null;hinted=[];smashArmed=false;updateHud();paintSelection();
+  const first=document.querySelector(`[data-cell="${a}"]`),second=document.querySelector(`[data-cell="${b}"]`);
+  const dx=(b%COLS-a%COLS)*100,dy=(Math.floor(b/COLS)-Math.floor(a/COLS))*100;
+  first.style.transform=`translate(${dx}%,${dy}%)`;second.style.transform=`translate(${-dx}%,${-dy}%)`;first.classList.add('swapping');second.classList.add('swapping');tone();await pause(180);
+  const combo=comboEffect(game,a,b),next=swapGame(game,a,b),matches=findWords(next.board).filter(m=>m.indices.includes(a)||m.indices.includes(b));
+  if(!matches.length&&!combo){first.style.transform='';second.style.transform='';tone('bad');message('No word yet. That swap goes back — no move lost.');await pause(180);busy=false;renderBoard();updateHud();return;}
+  game=next;game.moves--;game.stats={...runStats(game),movesUsed:runStats(game).movesUsed+1,powerCombos:runStats(game).powerCombos+Number(!!combo)};renderBoard();save();await settle(matches,{...combo,anchors:[b,a],deliberate:true});
+}
+function choose(index){
+  if(busy||game.status!=='playing')return;
+  if(smashArmed){performSmash(index);return;}
+  if(selected===index){selected=null;paintSelection();return;}
+  if(selected!==null&&adjacent(selected,index)){attemptSwap(selected,index);return;}
+  selected=index;hinted=[];tone();paintSelection();message('Now choose a neighbour above, below, left or right.');
+}
+async function performSmash(index){
+  if(busy||game.status!=='playing'||(game.charge<5&&game.smashes<1))return;
+  busy=true;smashArmed=false;selected=null;hinted=[];
+  if(game.smashes>0)game.smashes--;else game.charge=0;
+  const row=Math.floor(index/COLS),col=index%COLS,forced=Array.from({length:CELLS},(_,i)=>i).filter(i=>Math.floor(i/COLS)===row||i%COLS===col);
+  const result=applyClear(game,[],1,runRandom(game),{forced,bonus:400,createSpecials:false});
+  updateHud();paintSelection();$('#smash-overlay').classList.add('active');tone('smash');await pause(520);
+  $('.board-frame').classList.add('impact');result.removed.forEach(i=>document.querySelector(`[data-cell="${i}"]`).classList.add('word-glow'));await pause(180);
+  result.removed.forEach(i=>document.querySelector(`[data-cell="${i}"]`).classList.add('shattering'));particles(result.removed);game=result.game;callout('VIKING SMASH!',`+${result.points} · ROW + COLUMN`);save();await pause(240);
+  renderBoard(result.drops);await pause(450);$('#smash-overlay').classList.remove('active');$('.board-frame').classList.remove('impact');message('Skadi smashed a row AND column! Ice cracks and treasure falls. No move used.','success');await settle(findWords(game.board),{},[wordWave([],1,result.points,'VIKING SMASH')]);
+}
+function celebrate(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;$('#confetti').innerHTML=Array.from({length:65},()=>`<i style="--left:${Math.random()*100}%;--delay:${Math.random()*.5}s;--colour:${['#ffe156','#26e6e5','#f77d33','#cf5dfa'][Math.floor(Math.random()*4)]}"></i>`).join('');setTimeout(()=>$('#confetti').replaceChildren(),3500);}
+function checkResult(){
+  if(!goalComplete(game)&&game.moves>0)return;
+  const won=goalComplete(game),daily=!!game.daily;let reward={earned:false};game.status=won?'won':'lost';
+  if(won){
+    reward=daily?completeExpedition(profile(),game):completeQuest(profile(),game.level,game.score);
+    if(!daily)recordStars(profile(),game);tone('win');celebrate();
+  }
+  save();paintSelection();updateHud();const stars=earnedStars(game);
+  $('#result-stars').textContent='★ '.repeat(stars)+'☆ '.repeat(3-stars);
+  $('#result-eyebrow').textContent=won?'A NEW LEGEND IS BORN':'EVEN LEGENDS NEED PRACTICE';
+  $('#result-title').textContent=won?(daily?'EXPEDITION COMPLETE!':game.level===LEVEL_COUNT?'SAGA CONQUERED!':'QUEST CONQUERED!'):'RAID AGAIN?';
+  $('#result-message').textContent=won?(daily?`${reward.earned?'Another expedition added to your collection.':'Your best result is saved.'} ${reward.reward?`${reward.reward} unlocked!`:'Your daily rewards keep building across visits.'}`:`${game.found.length} words unearthed. ${reward.finished?'All 200 quests conquered!':reward.earned?'Your navigation rune opens the next stop, with one star or three.':'Replay to improve your stars and best score.'}`):lossAdvice(game);
+  $('#result-score').textContent=game.score.toLocaleString();$('#result-rune').hidden=daily||!reward.earned;
+  $('#result-mastery').innerHTML=masteryMarkup();
+  $('#next-button').textContent=!daily&&won&&prepareJourney(profile()).pending?'TAKE RUNE TO YOUR SHIP':'BACK TO THE TRAIL';
+  $('#retry-button').hidden=won&&stars===3&&!daily;$('#retry-button').textContent=won?'REPLAY FOR A BETTER RESULT':'TRY AGAIN';
+  $('#daily-result').hidden=!daily||!won;if(daily&&won)$('#daily-share-text').value=expeditionShare(game);
+  const outfit=reward.outfits?.[0];$('#outfit-earned').hidden=!outfit;
+  if(outfit){$('#outfit-earned').dataset.outfit=outfit.id;$('#outfit-earned').innerHTML=`<span>ᛉ</span><div><b>${outfit.name.toUpperCase()} UNLOCKED</b><small>A new look, earned through adventure.</small></div><button>TRY IT ON</button>`;}
+  dialog('#result-dialog');
+}
+function masteryMarkup(){
+  const goals=starGoals(game),stats=runStats(game),won=goalComplete(game);
+  return `<ol class="mastery-list"><li class="${won?'done':''}"><b>★</b><span>${game.daily?'Complete the expedition':'Complete the quest · unlock the next stop'}</span></li><li class="${won&&game.score>=goals.score?'done':''}"><b>★★</b><span>Also score ${goals.score.toLocaleString()} points <small>${game.score.toLocaleString()} / ${goals.score.toLocaleString()}</small></span></li><li class="${earnedStars(game)===3?'done':''}"><b>★★★</b><span>Also: ${goals.label}<small>${Math.min(goals.goal,stats[goals.kind])} / ${goals.goal} · your swaps count, automatic cascades don’t</small></span></li></ol>`;
+}
+function showMastery(){
+  if(busy)return;$('#mastery-goals').innerHTML=masteryMarkup();
+  $('#lesson-tip').textContent=game.daily?'Optional expedition challenge: make two words of four or more letters with your swaps.':LESSONS[game.level-1]||'Plan your power runes, then combine them to reach the quest goals.';
+  dialog('#mastery-dialog');
+}
+function updateFinale(){
+  const boss=finaleFor(game),card=$('#finale-card');card.hidden=!boss;if(!boss){finaleKey='';return;}
+  const key=`${game.level}:${boss.kind}`;
+  if(finaleKey!==key){card.className=`finale-card ${boss.kind}`;$('#finale-art').innerHTML=finaleArt(boss.kind);finaleKey=key;}
+  if(!goalComplete(game))card.classList.remove('defeated');
+  $('#finale-name').textContent=boss.name;$('#finale-story').textContent=card.classList.contains('defeated')?boss.finish:boss.intro;
+  const percent=objectivePercent(game);card.style.setProperty('--boss-progress',percent+'%');
+  $('#finale-seals').innerHTML=Array.from({length:5},(_,i)=>`<span class="${percent>=(i+1)*20?'lit':''}">ᚱ</span>`).join('');
+  card.classList.toggle('awakening',percent>=60);
+}
+async function finishFinale(){
+  const boss=finaleFor(game);$('#finale-card').classList.add('defeated');$('#finale-story').textContent=boss.finish;
+  $('#smash-overlay').classList.add('active','final-strike');$('#smash-overlay>div').innerHTML='SKADI’S<br><strong>FINAL STRIKE!</strong>';tone('smash');
+  await pause(matchMedia('(prefers-reduced-motion: reduce)').matches?100:1500);
+  $('#smash-overlay').classList.remove('active','final-strike');$('#smash-overlay>div').innerHTML='VIKING<br><strong>SMASH!</strong>';
+}
+function renderRewardPreview(){
+  const reward=nextReward(profile());$('#next-reward-image').src=reward.image;$('#next-reward-name').textContent=reward.name;$('#next-reward-caption').textContent=reward.caption;
+  const done=profile().expeditions?.days?.[dayKey()];$('#daily-launch-status').textContent=done?'BEST SCORE SAVED · REPLAY':'A FRESH PUZZLE EVERY DAY';
+}
+function showExpedition(){
+  if(busy)return;const p=profile(),day=dayKey(),progress=expeditionProgress(p),record=p.expeditions?.days?.[day],run=p.expeditions?.run;
+  $('#daily-date').textContent=day+' · changes at midnight UTC';
+  $('#daily-best').textContent=record?`Your best: ${record.score.toLocaleString()} points · ${record.stars} stars${record.challenge?' · bonus challenge complete':''}`:'A shared board for this date. Compare results on the same difficulty.';
+  $('#daily-collection').textContent=`${progress.completed} expedition${progress.completed===1?'':'s'} completed · ${progress.next?`${progress.remaining} more for ${progress.next.name}`:'all expedition ship styles unlocked!'}`;
+  $('#daily-reward-art').src=progress.completed<5?'./assets/longship-2-starlight-oak.svg':'./assets/longship-4-starlight-aurora.svg';
+  $('#start-expedition').textContent=validSave(run)&&run.daily?.date===day&&run.status==='playing'?'CONTINUE EXPEDITION':record?'REPLAY TODAY’S EXPEDITION':'START TODAY’S EXPEDITION';
+  dialog('#expedition-dialog');
+}
+function startExpedition(date=dayKey(),fresh=false){
+  if(busy)return;save();const run=profile().expeditions?.run;
+  game=!fresh&&validSave(run)&&run.daily?.date===date&&run.mode===stored.mode&&run.status==='playing'?run:newExpedition(date,stored.mode);
+  resetRecap();selected=null;hinted=[];smashArmed=false;focusIndex=0;document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+  $('#map-screen').hidden=true;$('#play-screen').hidden=false;paintRegion(chapterFor(1));clearTimeout(calloutTimer);$('#combo-callout').classList.remove('show');updateHud();renderBoard();save();message('Today’s voyage: '+objectiveSummary(game)+'. Optional: make two 4+ letter words with your swaps.');window.scrollTo({top:0});
+}
+function retryQuest(){
+  document.querySelectorAll('dialog[open]').forEach(d=>d.close());resetRecap();
+  if(game.daily){startExpedition(game.daily.date,true);return;}
+  game=newGame(game.level,stored.mode);playLevel(game.level);
+}
+let wordReturn=null;
+function showWord(word){
+  const text=word.trim().toUpperCase();if(!/^[A-Z]{3,16}$/.test(text))return;
+  $('#word-name').textContent=text;$('#word-meaning').textContent=WORDS.has(text)?wordMeaning(text)||'Accepted in our growing English wordbook. A definition has not been added for this entry yet.':'This word is not in the game’s wordbook yet. Our curated list is still growing.';
+  $('#word-values').textContent=WORDS.has(text)?`${text.length} letters · ${scoreMatches([{word:text}])} base points before cascade bonuses`:'';
+}
+document.addEventListener('click',event=>{const button=event.target.closest('[data-word]');if(!button||busy)return;wordReturn=document.querySelector('dialog[open]')?.id||null;showWord(button.dataset.word);$('#word-search').value=button.dataset.word;dialog('#word-dialog');});
+$('#word-form').addEventListener('submit',event=>{event.preventDefault();showWord($('#word-search').value);});
+$('#word-back').addEventListener('click',()=>{if(wordReturn)dialog('#'+wordReturn);else $('#word-dialog').close();});
+$('#wordbook-button').addEventListener('click',()=>{if(busy)return;wordReturn=null;$('#word-name').textContent='YOUR WORD EXPLORER';$('#word-meaning').textContent='Look up an accepted word and discover its meaning when available.';$('#word-values').textContent='';dialog('#word-dialog');});
+$('#mastery-button').addEventListener('click',showMastery);
+$('#plan-button').addEventListener('click',()=>{if(busy)return;planning=!planning;updateHud();paintSelection();});
+$('#forge-button').addEventListener('click',()=>{if(busy)return;game.forgeDirection=game.forgeDirection==='column'?'row':'column';updateHud();paintSelection();save();message(`Your next four-letter word forges a ${game.forgeDirection} rune. Five letters still forge a blast.`);});
+$('#next-reward-button').addEventListener('click',()=>{const reward=nextReward(profile());if(reward.outfit)showWardrobe(reward.outfit.id);else showLongship();});
+$('#daily-launch').addEventListener('click',showExpedition);$('#start-expedition').addEventListener('click',()=>startExpedition());
+$('#copy-expedition').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#daily-share-text').value);$('#share-status').textContent='Result copied. Share it with your family.';}catch{$('#share-status').textContent='Select and copy the result above.';}});
+function paintRegion(region){
+  $('.world-backdrop').style.filter=region.sky;
+  document.documentElement.style.setProperty('--region-colour',region.colour);
+  document.body.dataset.region=region.theme;
+  $('#region-atmosphere').textContent=region.atmosphere;
+  const symbol={snow:'❄',lagoon:'○',volcano:'✦',crystal:'✧',aurora:'✧',fjord:'✦'}[region.theme]||'✦';
+  if($('.embers').dataset.theme!==region.theme){$('.embers').innerHTML=Array.from({length:7},()=>`<i>${symbol}</i>`).join('');$('.embers').dataset.theme=region.theme;}
+}
+function positionShip(level){
+  const location=trailLocations[level-mapFirst],ship=$('#trail-vessel');
+  ship.hidden=!location;if(!location)return;
+  ship.style.left=location[0]+'%';ship.style.top=(location[1]-7)+'%';
+}
+function renderLongship(){
+  const p=profile(),ship=shipProgress(p),nav=prepareJourney(p);
+  document.querySelectorAll('[data-longship]').forEach(image=>image.src=shipImage(p,ship.stage));
+  $('#ship-part').textContent=ship.part;$('#navigation-runes').textContent=runeBalance(p);
+  const completedInChapter=(p.unlocked-1)%7+(nav.pending?1:0);
+  $('#ship-chapter-progress').style.width=`${p.campaignComplete?100:completedInChapter/7*100}%`;
+  $('#ship-next-upgrade').textContent=p.campaignComplete?'Saga complete · 200 quests conquered':completedInChapter===7?'Chapter complete · set sail to restore your ship':ship.next?`${7-completedInChapter} quests to ${ship.next.name}`:`${7-completedInChapter} quests to the next region`;
+}
+function showRune(){
+  if(busy)return;const nav=prepareJourney(profile());if(!nav.pending)return;
+  const destination=chapterFor(nav.pending.to);
+  $('#rune-destination').textContent=`Level ${nav.pending.to} · ${destination.name}`;
+  $('#rune-description').textContent=nav.pending.from%7===0?'Your final rune completes this chapter. Upgrade your longship and sail into a new region.':'Activate this navigation rune to reveal the next stop and take your longship there.';
+  $('#activate-rune-button').disabled=false;dialog('#rune-dialog');
+}
+async function sailToNextStop(){
+  if(busy)return;const route=activateNavigation(profile());if(!route)return;
+  busy=true;$('#activate-rune-button').disabled=true;$('#rune-dialog').close();
+  // Commit the rune and destination together before animation, so reloads cannot spend twice.
+  save();viewedChapter=chapterFor(route.from).number;
+  positionShip(route.from);const vessel=$('#trail-vessel');vessel.hidden=false;
+  $('#voyage-caption').textContent=route.newChapter?`${route.ship.part} · ${route.region.name} awaits!`:`Navigation rune activated · sailing to level ${route.to}`;
+  $('#voyage-caption').hidden=false;$('#map-screen').setAttribute('aria-busy','true');$('#map-screen').classList.add('sailing');tone('win');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  await pause(reduced?30:600);
+  vessel.classList.add('underway');
+  if(route.newChapter){vessel.style.left='105%';vessel.style.top='-5%';}else positionShip(route.to);
+  await pause(reduced?30:1600);
+  vessel.classList.remove('underway');$('#map-screen').classList.remove('sailing');$('#map-screen').removeAttribute('aria-busy');$('#voyage-caption').hidden=true;
+  busy=false;viewedChapter=null;mapUI();save();
+  if(route.newChapter){
+    $('#chapter-discovery').textContent=`CHAPTER ${route.region.number} UNLOCKED`;
+    $('#new-region-name').textContent=route.region.name;
+    $('#ship-upgrade-name').textContent=route.ship.name;
+    $('#ship-upgrade-description').textContent=route.ship.detail;
+    $('#chapter-ship').src=shipImage(profile(),route.ship.stage);
+    const outfit=route.outfits?.[0];$('#chapter-outfit-reward').hidden=!outfit;
+    if(outfit){$('#chapter-outfit-reward').dataset.outfit=outfit.id;$('#chapter-outfit-reward').innerHTML=`<img src="${outfit.image}" alt="${outfit.name} outfit"><span><small>REGIONAL OUTFIT UNLOCKED</small><b>${outfit.name}</b><strong>TRY IT ON</strong></span>`;}
+    celebrate();dialog('#chapter-dialog');
+  }else $('#play-button').focus();
+}
+function showLongship(){
+  if(busy)return;const ship=shipProgress(profile());
+  $('#ship-dialog-art').src=shipImage(profile(),ship.stage);
+  $('#ship-description').textContent=ship.detail;
+  $('#ship-milestones').innerHTML=SHIP_UPGRADES.slice(1).map((upgrade,i)=>`<li class="${ship.stage>i?'restored':''}"><span>${ship.stage>i?'✓':'ᚱ'}</span><div><b>${upgrade.name}</b><small>Complete chapter ${i+1} · level ${(i+1)*7}</small></div></li>`).join('');
+  renderShipStyles();dialog('#ship-dialog');
+}
+function renderShipStyles(){
+  const p=profile(),look=equippedShipStyle(p);
+  $('#ship-style-options').innerHTML=[['sail',SAILS],['shields',SHIELDS]].map(([part,options])=>`<fieldset><legend>${part==='sail'?'SAIL COLOURS':'SHIELD COLOURS'}</legend>${options.map(option=>{const unlocked=styleUnlocked(p,option);return `<button data-ship-part="${part}" data-ship-style="${option.id}" ${unlocked?'':'disabled'} aria-pressed="${look[part]===option.id}"><b>${option.name}</b><small>${unlocked?look[part]===option.id?'EQUIPPED':'EQUIP':option.days?`Complete ${option.days} daily expeditions`:`Restore ship through chapter ${option.stage}`}</small></button>`;}).join('')}</fieldset>`).join('');
+}
+$('#ship-style-options').addEventListener('click',event=>{const button=event.target.closest('[data-ship-style]');if(button&&equipShipStyle(profile(),button.dataset.shipPart,button.dataset.shipStyle)){save();renderLongship();$('#ship-dialog-art').src=shipImage(profile());renderShipStyles();}});
+function applyAppearance(){
+  const outfit=equippedOutfit(profile());
+  document.querySelectorAll('[data-warrior]').forEach(image=>{if(image.getAttribute('src')!==outfit.image)image.src=outfit.image;});
+  $('#equipped-outfit-label').textContent=outfit.name;
+}
+let previewOutfit='raider',outfitFilter='all';
+function renderWardrobe(){
+  const p=profile(),completed=questsCompleted(p),equipped=equippedOutfit(p),choices=OUTFITS.filter(o=>outfitFilter==='all'||(outfitFilter==='region')===!!o.arrivalLevel);
+  if(!choices.some(o=>o.id===previewOutfit))previewOutfit=choices[0].id;
+  const outfit=choices.find(o=>o.id===previewOutfit),progress=outfitProgress(p,outfit);
+  const unlocked=availableOutfits(p).some(o=>o.id===outfit.id);
+  $('#outfit-preview-art').src=outfit.image;$('#outfit-preview-art').alt=`Skadi wearing ${outfit.name}`;$('#outfit-preview-name').textContent=outfit.name;
+  $('#outfit-preview-name').style.color=outfit.colour;
+  $('#outfit-choices').innerHTML=choices.map(o=>{const state=outfitProgress(p,o);return `<button data-outfit="${o.id}" class="${o.id===outfit.id?'selected':''}" aria-pressed="${o.id===outfit.id}" style="--outfit-colour:${o.colour}"><span>${o.id==='winter'?'❄':o.id==='lagoon'?'≈':o.id==='ashrunner'?'♨':'ᛉ'}</span><div><strong>${o.name}</strong><small>${o.id===equipped.id?'EQUIPPED':state.unlocked?'UNLOCKED':state.requirement.toUpperCase()}</small></div>${state.unlocked?'<b>✓</b>':'<b>⌑</b>'}</button>`;}).join('');
+  $('#outfit-description').textContent=outfit.detail;$('#equip-outfit-button').disabled=!unlocked||outfit.id===equipped.id;$('#equip-outfit-button').textContent=outfit.id===equipped.id?'EQUIPPED':unlocked?'EQUIP OUTFIT':'KEEP ADVENTURING';
+  $('#outfit-unlock-status').textContent=unlocked?'Unlocked in this adventure. Equip it whenever you like.':progress.regional?`${progress.requirement} to unlock this look.`:`${progress.remaining} more quest wins to unlock this outfit.`;
+  const next=choices.find(o=>!outfitProgress(p,o).unlocked),nextProgress=next?outfitProgress(p,next):null;
+  $('#wardrobe-progress-label').textContent=next?nextProgress.regional?`Level ${p.unlocked} / ${nextProgress.target} · next regional look: ${next.name}`:`${completed} / ${next.quests} quests · next reward: ${next.name}`:'All these outfits unlocked. Your saga continues!';$('#wardrobe-progress-bar').style.width=(next?nextProgress.current/nextProgress.target*100:100)+'%';
+  document.querySelectorAll('[data-outfit-filter]').forEach(button=>{button.classList.toggle('active',button.dataset.outfitFilter===outfitFilter);button.setAttribute('aria-pressed',String(button.dataset.outfitFilter===outfitFilter));});
+}
+function showWardrobe(id=equippedOutfit(profile()).id){if(busy)return;previewOutfit=id;outfitFilter=OUTFITS.find(o=>o.id===id)?.arrivalLevel?'region':'all';renderWardrobe();dialog('#wardrobe-dialog');}
+$('#wardrobe-button').addEventListener('click',()=>showWardrobe());$('#play-wardrobe-button').addEventListener('click',()=>showWardrobe());$('#settings-wardrobe-button').addEventListener('click',()=>showWardrobe());
+$('#outfit-choices').addEventListener('click',e=>{const button=e.target.closest('[data-outfit]');if(button){previewOutfit=button.dataset.outfit;renderWardrobe();}});
+$('#equip-outfit-button').addEventListener('click',()=>{if(equipOutfit(profile(),previewOutfit)){save();applyAppearance();renderWardrobe();tone('match');}});
+$('#outfit-earned').addEventListener('click',()=>{const id=$('#outfit-earned').dataset.outfit;showMap();showWardrobe(id);});
+$('#chapter-outfit-reward').addEventListener('click',()=>showWardrobe($('#chapter-outfit-reward').dataset.outfit));
+$('#wardrobe-filters').addEventListener('click',e=>{const button=e.target.closest('[data-outfit-filter]');if(button){outfitFilter=button.dataset.outfitFilter;renderWardrobe();}});
+$('#activate-rune-button').addEventListener('click',sailToNextStop);
+$('#ship-button').addEventListener('click',showLongship);
+$('#chapter-picker').innerHTML=Array.from({length:Math.ceil(LEVEL_COUNT/7)},(_,i)=>`<option value="${i+1}">Chapter ${i+1} · ${i*7+1}–${Math.min(LEVEL_COUNT,(i+1)*7)}</option>`).join('');
+$('#chapter-picker').addEventListener('change',()=>{if(busy)return;viewedChapter=Number($('#chapter-picker').value);mapUI();});
+$('#previous-region').addEventListener('click',()=>{if(busy)return;viewedChapter=chapterFor(mapFirst).number-1;mapUI();});
+$('#next-region').addEventListener('click',()=>{if(busy)return;viewedChapter=chapterFor(mapFirst).number+1;mapUI();});
+$('#board').addEventListener('pointerdown',e=>{const tile=e.target.closest('[data-cell]');if(tile&&(!e.button||e.pointerType!=='mouse')&&!busy){e.preventDefault();pointerStart={index:Number(tile.dataset.cell),x:e.clientX,y:e.clientY,id:e.pointerId};}});
+window.addEventListener('pointerup',e=>{if(!pointerStart||e.pointerId!==pointerStart.id)return;const start=pointerStart;pointerStart=null;const tile=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-cell]');if(!tile)return;const end=Number(tile.dataset.cell);if(end!==start.index&&adjacent(start.index,end)&&!smashArmed)attemptSwap(start.index,end);else if(end===start.index)choose(end);});
+window.addEventListener('pointercancel',()=>pointerStart=null);window.addEventListener('blur',()=>pointerStart=null);
+$('#board').addEventListener('click',e=>{if(e.detail===0&&e.target.closest('[data-cell]'))choose(Number(e.target.closest('[data-cell]').dataset.cell));});
+$('#board').addEventListener('keydown',e=>{const tile=e.target.closest('[data-cell]');if(!tile)return;const index=Number(tile.dataset.cell);let next=index;
+  if(e.key==='ArrowLeft')next=index%COLS?index-1:index;else if(e.key==='ArrowRight')next=index%COLS<COLS-1?index+1:index;else if(e.key==='ArrowUp')next=Math.max(0,index-COLS);else if(e.key==='ArrowDown')next=Math.min(CELLS-1,index+COLS);else if(e.key===' '||e.key==='Enter'){e.preventDefault();choose(index);return;}else return;
+  e.preventDefault();focusIndex=next;document.querySelectorAll('[data-cell]').forEach((t,i)=>t.tabIndex=i===next?0:-1);document.querySelector(`[data-cell="${next}"]`).focus();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]')){selected=null;hinted=[];smashArmed=false;paintSelection();updateHud();}});
+$('#hint-button').addEventListener('click',()=>{if(busy||!game.hints)return;const move=bestMove(game);if(!move){message('Try Whirlwind for fresh stones.');return;}game.hints--;selected=null;hinted=[move.a,move.b];paintSelection();updateHud();save();message(move.combo?'Swap the glowing charged stones for a power combo!':`Swap the two glowing stones to make ${move.matches[0].word}.`,'success');});
+$('#shuffle-button').addEventListener('click',async()=>{if(busy||!game.shuffles)return;busy=true;game.shuffles--;selected=null;hinted=[];game=refreshBoard(game,runRandom(game));updateHud();renderBoard(Array.from({length:CELLS},(_,to)=>({to,distance:ROWS,isNew:true})));tone('match');save();await pause(550);busy=false;paintSelection();updateHud();message('WHIRLWIND! Fresh stones. No move lost.','success');});
+$('#smash-button').addEventListener('click',()=>{if(busy)return;smashArmed=!smashArmed;selected=null;hinted=[];paintSelection();updateHud();message(smashArmed?'VIKING FURY! Pick a stone — Skadi will smash its row and column.':'Smash cancelled. Keep raiding.');});
+$('#play-button').addEventListener('click',()=>{if(prepareJourney(profile()).pending)showRune();else playLevel();});$('#trail-nodes').addEventListener('click',e=>{const node=e.target.closest('[data-level]');if(!node||node.disabled)return;const level=Number(node.dataset.level);if(level>profile().unlocked)showRune();else playLevel(level);});
+$('#home-button').addEventListener('click',showMap);$('#trail-button').addEventListener('click',showMap);$('#next-button').addEventListener('click',()=>{const won=game.status==='won'&&!game.daily;showMap();if(won&&prepareJourney(profile()).pending)showRune();});$('#retry-button').addEventListener('click',retryQuest);
+$('#help-button').addEventListener('click',()=>{if(!busy)dialog('#help-dialog');});$('#settings-button').addEventListener('click',()=>{if(!busy)dialog('#settings-dialog');});document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
+$('#sound-button').addEventListener('click',()=>{stored.sound=!stored.sound;settingsUI();save();tone('match');});
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.mode!==stored.mode){save();resetRecap();stored.mode=b.dataset.mode;game=validSave(profile().run)?upgradeGame(profile().run):newGame(profile().unlocked,stored.mode);}$('#settings-dialog').close();showMap();}));
+$('#restart-button').addEventListener('click',retryQuest);
+let bonusID=0;
+function bonusState(){return profile().bonuses[bonusID]??=( {guesses:[],solved:false} );}
+function renderRiddle(){const state=bonusState(),[secret,clue]=RIDDLES[(bonusID-1)%RIDDLES.length];$('#riddle-clue').textContent=clue;const symbols={correct:'✓',present:'↔',absent:'×'};$('#guess-grid').innerHTML=Array.from({length:6},(_,row)=>{const guess=state.guesses[row],clues=guess?feedback(guess,secret):[];return Array.from({length:5},(_,col)=>`<span class="guess-tile ${clues[col]||''}" aria-label="${guess?`${guess[col]}, ${clues[col]}`:'Empty'}">${guess?`${guess[col]}<small>${symbols[clues[col]]}</small>`:''}</span>`).join('');}).join('');$('#guess-form').hidden=state.solved||state.guesses.length>=6;$('#guess-status').textContent=state.solved?'RUNE UNLOCKED! +1 Viking Smash for your next quest.':state.guesses.length>=6?`The word was ${secret}. Another riddle unlocks after three more quests.`:'Six guesses. Discover the ancient word for +1 Viking Smash.';}
+$('#bonus-stop').addEventListener('click',()=>{bonusID=Math.floor((profile().unlocked-1)/3);if(bonusID<1){bonusID=0;$('#bonus-label').textContent='Conquer 3 quests to unlock this stop!';return;}renderRiddle();dialog('#riddle-dialog');});
+$('#guess-form').addEventListener('submit',e=>{e.preventDefault();const state=bonusState(),guess=$('#guess-input').value.trim().toUpperCase();if(state.solved||state.guesses.length>=6)return;if(!/^[A-Z]{5}$/.test(guess)||!WORDS.has(guess)){$('#guess-status').textContent='Try a five-letter word from our wordbook.';return;}if(state.guesses.includes(guess)){$('#guess-status').textContent='You’ve already tried that word.';return;}state.guesses.push(guess);$('#guess-input').value='';if(guess===RIDDLES[(bonusID-1)%RIDDLES.length][0]){state.solved=true;profile().reward++;tone('win');celebrate();}save();renderRiddle();mapUI();});
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('#install-button').hidden=false;});$('#install-button').addEventListener('click',async()=>{if(installPrompt){await installPrompt.prompt();const choice=await installPrompt.userChoice;if(choice.outcome==='accepted')$('#install-button').hidden=true;installPrompt=null;}});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+showMap();

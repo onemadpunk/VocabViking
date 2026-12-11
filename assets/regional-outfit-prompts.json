@@ -1,0 +1,18 @@
+{
+  "tool": "Built-in image_gen",
+  "edit_target": "assets/heroine.png",
+  "prompts": [
+    {
+      "asset": "assets/outfit-lagoon.png",
+      "prompt": "Use case: identity-preserve. Asset type: transparent full-body alternate costume for the EXISTING ADULT VocabViking heroine, around 30 years old. Input image 1 is the edit target. Change ONLY the clothing into a BLUE LAGOON thermal-pool outfit: an attractive practical deep turquoise one-piece swimming costume with fine bronze Nordic knotwork edging, simple flat leather sandals and a small bronze runic wrist cuff. Remove all fur, leather armour, leggings, battle skirt and winter boots, leaving her normal athletic adult arms and legs visible. This is a relaxed Nordic bathing outfit for a colourful family adventure game, not lingerie or a glamour fashion shoot. Keep the same rugged adult face, ash-blonde braids, mature body proportions, tattoo, skin tone, hands, standing pose, framing, hammer, expression and lighting. Natural realistic anatomy, same person and same pose. Keep her age clearly adult. Preserve truly transparent background. Entire figure and hammer inside frame. No pool or scenery, no text, no logos."
+    },
+    {
+      "asset": "assets/outfit-winter.png",
+      "prompt": "Use case: identity-preserve. Asset type: transparent full-body alternate costume for the EXISTING ADULT VocabViking heroine. Input image 1 is the edit target. Change ONLY her clothing and armour into a WINTER HUNTRESS reindeer-pelt outfit for snowy Viking mountains: layered naturally mottled cream and warm grey-brown reindeer-hide coat with thick pale fur collar, a lowered fur-lined hood behind her head so the exact face and hair remain visible, a deep teal wool under-tunic, leather belts and straps, thick dark warm trousers and practical fur-lined winter boots. Fur is weathered, natural and richly textured. No antlers, no animal head costume. Keep her rugged adult face EXACTLY the same, ash-blonde braids, tattoo where visible, anatomy, skin tone, facial expression, hammer, hands, relaxed standing pose, silhouette scale, body proportions, framing and lighting. Same realistic high-quality fantasy game rendering, not cute, not glamorous. Preserve truly transparent background. Entire figure and hammer inside frame. No scenery, no snow background, no text or logos."
+    },
+    {
+      "asset": "assets/outfit-ashrunner.png",
+      "prompt": "Use case: identity-preserve. Asset type: transparent full-body alternate costume for the EXISTING ADULT VocabViking heroine. Input image 1 is the edit target. Change ONLY her clothing and armour into an ASHRUNNER hot-weather Viking adventurer outfit for a volcanic region: lightweight sleeveless burnt-orange and rust-red linen wrap tunic with bronze Nordic knotwork trim, a short practical split leather battle skirt worn over fitted dark shorts, a light leather belt with bronze buckle, thin leather bracers and sturdy flat strapped leather sandals. No fur or heavy cloak, no leggings or heavy boots. Her athletic adult arms and lower legs are naturally visible, ready for summer heat and volcanic trails. She remains a capable rugged warrior, not a glamour model. Keep the exact mature adult face, ash-blonde braids, tattoo, skin tone, anatomy, expression, hammer, hands, same relaxed standing pose, silhouette scale, body proportions, framing and lighting. Same realistic high-quality fantasy game rendering. Preserve truly transparent background. Entire figure and hammer inside frame. No scenery, no lava background, no text, no logos."
+    }
+  ]
+}

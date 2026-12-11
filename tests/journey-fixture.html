@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>VocabViking · local journey test fixtures</title>
+<style>body{font:18px system-ui;background:#122c47;color:#fff;padding:30px;max-width:650px}button,a{font:inherit;margin:12px 8px 12px 0;padding:14px;display:inline-block}a{color:#aaffee}p{line-height:1.6}</style>
+<h1>Local journey regression fixtures</h1><p>Use on the separate localhost QA origin. These controls load synthetic test saves. This page is excluded from the published GitHub Pages artifact.</p>
+<button id="first">Load first quest fixture</button><button id="costume">Load outfit reward fixture</button><button id="chapter">Load chapter finale fixture</button><button id="snow">Load snowy region arrival</button><button id="volcano">Load volcanic region arrival</button><button id="lagoon">Load Blue Lagoon arrival</button><button id="ice-quest">Load campaign ice quest</button><button id="treasure-quest">Load campaign treasure quest</button><button id="power-combo">Load charged-rune combo</button><button id="finale">Load level 200 finale</button><button id="restore">Restore previous QA save</button><p id="status" role="status"></p><a href="../">Open game</a>
+<script type="module">
+import {newGame} from '../gameplay.js';
+const key='vocabviking-saga-v2',backup='vocabviking-qa-backup';
+function load(level){
+  if(!sessionStorage.getItem(backup))sessionStorage.setItem(backup,JSON.stringify({value:localStorage.getItem(key)}));
+  const run=newGame(level,'gentle');run.board=Array(56).fill('Q');run.board[0]='C';run.board[1]='A';run.board[2]='X';run.board[9]='T';run.score=run.target-100;run.objectives=[{kind:'score',goal:run.target}];run.ice=Array(56).fill(0);run.runes=Array(56).fill(false);run.specials={};
+  const completed=Object.fromEntries(Array.from({length:level-1},(_,i)=>[i+1,2000]));
+  localStorage.setItem(key,JSON.stringify({mode:'gentle',sound:false,profiles:{gentle:{unlocked:level,completed,bonuses:{},reward:0,run}}}));
+  document.querySelector('#status').textContent=`Fixture loaded. Open the game, play level ${level}, then swap X (row 1, column 3) with T below it.`;
+}
+document.querySelector('#first').onclick=()=>load(1);document.querySelector('#costume').onclick=()=>load(3);document.querySelector('#chapter').onclick=()=>load(7);
+document.querySelector('#snow').onclick=()=>load(14);document.querySelector('#volcano').onclick=()=>load(21);document.querySelector('#lagoon').onclick=()=>load(35);
+function loadCampaign(level,combo=false){
+  if(!sessionStorage.getItem(backup))sessionStorage.setItem(backup,JSON.stringify({value:localStorage.getItem(key)}));
+  const run=newGame(level,'gentle');
+  if(combo){run.board=Array(56).fill('Q');run.specials={8:'row',9:'blast'};run.objectives=[{kind:'ice',goal:1}];run.ice.fill(0);run.ice[10]=1;}
+  const completed=Object.fromEntries(Array.from({length:level-1},(_,i)=>[i+1,2000]));
+  localStorage.setItem(key,JSON.stringify({mode:'gentle',sound:false,profiles:{gentle:{unlocked:level,completed,bonuses:{},reward:0,run}}}));
+  document.querySelector('#status').textContent='Campaign fixture loaded. Open the game to test its objective.';
+}
+document.querySelector('#ice-quest').onclick=()=>loadCampaign(2);document.querySelector('#treasure-quest').onclick=()=>loadCampaign(4);document.querySelector('#power-combo').onclick=()=>loadCampaign(2,true);document.querySelector('#finale').onclick=()=>load(200);
+document.querySelector('#restore').onclick=()=>{const previous=sessionStorage.getItem(backup);if(previous){const {value}=JSON.parse(previous);if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value);sessionStorage.removeItem(backup);}document.querySelector('#status').textContent='Previous QA save restored.';};
+</script></html>

@@ -1,0 +1,3475 @@
+[
+  {
+    "id": 1,
+    "title": "First Light",
+    "kind": "score",
+    "objective": {
+      "kind": "score",
+      "goal": 300
+    },
+    "chapter": 1,
+    "slot": 1,
+    "pattern": "diagonal",
+    "seed": 342361,
+    "moves": 12,
+    "maxWordLength": 4,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 2,
+    "title": "Frozen Footsteps",
+    "kind": "ice",
+    "objective": {
+      "kind": "ice",
+      "goal": 5
+    },
+    "chapter": 1,
+    "slot": 2,
+    "pattern": "islands",
+    "seed": 350280,
+    "moves": 20,
+    "maxWordLength": 4,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 3,
+    "title": "Rune Gatherer",
+    "kind": "score",
+    "objective": {
+      "kind": "score",
+      "goal": 650
+    },
+    "chapter": 1,
+    "slot": 3,
+    "pattern": "cross",
+    "seed": 358199,
+    "moves": 20,
+    "maxWordLength": 5,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 4,
+    "title": "Sunken Treasure",
+    "kind": "relics",
+    "objective": {
+      "kind": "relics",
+      "goal": 1
+    },
+    "chapter": 1,
+    "slot": 4,
+    "pattern": "river",
+    "seed": 366118,
+    "moves": 20,
+    "maxWordLength": 5,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 5,
+    "title": "A Longer Spell",
+    "kind": "long",
+    "objective": {
+      "kind": "long",
+      "goal": 2,
+      "minLength": 4
+    },
+    "chapter": 1,
+    "slot": 5,
+    "pattern": "corners",
+    "seed": 374037,
+    "moves": 20,
+    "maxWordLength": 5,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 6,
+    "title": "Two Paths",
+    "kind": "score",
+    "objective": {
+      "kind": "score",
+      "goal": 700
+    },
+    "chapter": 1,
+    "slot": 6,
+    "pattern": "stairs",
+    "seed": 381956,
+    "moves": 21,
+    "maxWordLength": 5,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 7,
+    "title": "The Chapter Gate",
+    "kind": "ice",
+    "objective": {
+      "kind": "ice",
+      "goal": 8
+    },
+    "chapter": 1,
+    "slot": 7,
+    "pattern": "ring",
+    "seed": 389875,
+    "moves": 23,
+    "maxWordLength": 5,
+    "finale": true,
+    "recovery": false
+  },
+  {
+    "id": 8,
+    "title": "First Light",
+    "kind": "runes",
+    "objective": {
+      "kind": "runes",
+      "goal": 6
+    },
+    "chapter": 2,
+    "slot": 1,
+    "pattern": "river",
+    "seed": 397794,
+    "moves": 21,
+    "maxWordLength": 5,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 9,
+    "title": "Frozen Footsteps",
+    "kind": "ice",
+    "objective": {
+      "kind": "ice",
+      "goal": 10
+    },
+    "chapter": 2,
+    "slot": 2,
+    "pattern": "corners",
+    "seed": 405713,
+    "moves": 20,
+    "maxWordLength": 5,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 10,
+    "title": "Rune Gatherer",
+    "kind": "runes",
+    "objective": {
+      "kind": "runes",
+      "goal": 6
+    },
+    "chapter": 2,
+    "slot": 3,
+    "pattern": "stairs",
+    "seed": 413632,
+    "moves": 20,
+    "maxWordLength": 5,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 11,
+    "title": "Sunken Treasure",
+    "kind": "relics",
+    "objective": {
+      "kind": "relics",
+      "goal": 1
+    },
+    "chapter": 2,
+    "slot": 4,
+    "pattern": "ring",
+    "seed": 421551,
+    "moves": 20,
+    "maxWordLength": 5,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 12,
+    "title": "A Longer Spell",
+    "kind": "long",
+    "objective": {
+      "kind": "long",
+      "goal": 2,
+      "minLength": 4
+    },
+    "chapter": 2,
+    "slot": 5,
+    "pattern": "scatter",
+    "seed": 429470,
+    "moves": 20,
+    "maxWordLength": 5,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 13,
+    "title": "Two Paths",
+    "kind": "mixed",
+    "objective": {
+      "kind": "mixed",
+      "ice": 10,
+      "runes": 5
+    },
+    "chapter": 2,
+    "slot": 6,
+    "pattern": "diagonal",
+    "seed": 437389,
+    "moves": 21,
+    "maxWordLength": 5,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 14,
+    "title": "The Chapter Gate",
+    "kind": "mixed",
+    "objective": {
+      "kind": "mixed",
+      "ice": 10,
+      "runes": 5
+    },
+    "chapter": 2,
+    "slot": 7,
+    "pattern": "islands",
+    "seed": 445308,
+    "moves": 23,
+    "maxWordLength": 5,
+    "finale": true,
+    "recovery": false
+  },
+  {
+    "id": 15,
+    "title": "First Light",
+    "kind": "ice",
+    "objective": {
+      "kind": "ice",
+      "goal": 10
+    },
+    "chapter": 3,
+    "slot": 1,
+    "pattern": "ring",
+    "seed": 453227,
+    "moves": 21,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 16,
+    "title": "Frozen Footsteps",
+    "kind": "ice",
+    "objective": {
+      "kind": "ice",
+      "goal": 10
+    },
+    "chapter": 3,
+    "slot": 2,
+    "pattern": "scatter",
+    "seed": 461146,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 17,
+    "title": "Rune Gatherer",
+    "kind": "runes",
+    "objective": {
+      "kind": "runes",
+      "goal": 6
+    },
+    "chapter": 3,
+    "slot": 3,
+    "pattern": "diagonal",
+    "seed": 469065,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 18,
+    "title": "Sunken Treasure",
+    "kind": "relics",
+    "objective": {
+      "kind": "relics",
+      "goal": 1
+    },
+    "chapter": 3,
+    "slot": 4,
+    "pattern": "islands",
+    "seed": 476984,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 19,
+    "title": "A Longer Spell",
+    "kind": "long",
+    "objective": {
+      "kind": "long",
+      "goal": 2,
+      "minLength": 4
+    },
+    "chapter": 3,
+    "slot": 5,
+    "pattern": "cross",
+    "seed": 484903,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 20,
+    "title": "Two Paths",
+    "kind": "mixed",
+    "objective": {
+      "kind": "mixed",
+      "ice": 10,
+      "runes": 5
+    },
+    "chapter": 3,
+    "slot": 6,
+    "pattern": "river",
+    "seed": 492822,
+    "moves": 21,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 21,
+    "title": "The Chapter Gate",
+    "kind": "mixed",
+    "objective": {
+      "kind": "mixed",
+      "ice": 10,
+      "runes": 5
+    },
+    "chapter": 3,
+    "slot": 7,
+    "pattern": "corners",
+    "seed": 500741,
+    "moves": 23,
+    "maxWordLength": 6,
+    "finale": true,
+    "recovery": false
+  },
+  {
+    "id": 22,
+    "title": "First Light",
+    "kind": "score",
+    "objective": {
+      "kind": "score",
+      "goal": 1950
+    },
+    "chapter": 4,
+    "slot": 1,
+    "pattern": "islands",
+    "seed": 508660,
+    "moves": 21,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 23,
+    "title": "Frozen Footsteps",
+    "kind": "ice",
+    "objective": {
+      "kind": "ice",
+      "goal": 11
+    },
+    "chapter": 4,
+    "slot": 2,
+    "pattern": "cross",
+    "seed": 516579,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 24,
+    "title": "Rune Gatherer",
+    "kind": "runes",
+    "objective": {
+      "kind": "runes",
+      "goal": 6
+    },
+    "chapter": 4,
+    "slot": 3,
+    "pattern": "river",
+    "seed": 524498,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 25,
+    "title": "Sunken Treasure",
+    "kind": "relics",
+    "objective": {
+      "kind": "relics",
+      "goal": 1
+    },
+    "chapter": 4,
+    "slot": 4,
+    "pattern": "corners",
+    "seed": 532417,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 26,
+    "title": "A Longer Spell",
+    "kind": "long",
+    "objective": {
+      "kind": "long",
+      "goal": 2,
+      "minLength": 5
+    },
+    "chapter": 4,
+    "slot": 5,
+    "pattern": "stairs",
+    "seed": 540336,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 27,
+    "title": "Two Paths",
+    "kind": "relics",
+    "objective": {
+      "kind": "relics",
+      "goal": 1
+    },
+    "chapter": 4,
+    "slot": 6,
+    "pattern": "ring",
+    "seed": 548255,
+    "moves": 21,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 28,
+    "title": "The Chapter Gate",
+    "kind": "mixed",
+    "objective": {
+      "kind": "mixed",
+      "ice": 11,
+      "runes": 5
+    },
+    "chapter": 4,
+    "slot": 7,
+    "pattern": "scatter",
+    "seed": 556174,
+    "moves": 23,
+    "maxWordLength": 6,
+    "finale": true,
+    "recovery": false
+  },
+  {
+    "id": 29,
+    "title": "First Light",
+    "kind": "runes",
+    "objective": {
+      "kind": "runes",
+      "goal": 6
+    },
+    "chapter": 5,
+    "slot": 1,
+    "pattern": "corners",
+    "seed": 564093,
+    "moves": 21,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 30,
+    "title": "Frozen Footsteps",
+    "kind": "ice",
+    "objective": {
+      "kind": "ice",
+      "goal": 11
+    },
+    "chapter": 5,
+    "slot": 2,
+    "pattern": "stairs",
+    "seed": 572012,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 31,
+    "title": "Rune Gatherer",
+    "kind": "runes",
+    "objective": {
+      "kind": "runes",
+      "goal": 6
+    },
+    "chapter": 5,
+    "slot": 3,
+    "pattern": "ring",
+    "seed": 579931,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 32,
+    "title": "Sunken Treasure",
+    "kind": "relics",
+    "objective": {
+      "kind": "relics",
+      "goal": 2
+    },
+    "chapter": 5,
+    "slot": 4,
+    "pattern": "scatter",
+    "seed": 587850,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 33,
+    "title": "A Longer Spell",
+    "kind": "long",
+    "objective": {
+      "kind": "long",
+      "goal": 2,
+      "minLength": 5
+    },
+    "chapter": 5,
+    "slot": 5,
+    "pattern": "diagonal",
+    "seed": 595769,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 34,
+    "title": "Two Paths",
+    "kind": "mixed",
+    "objective": {
+      "kind": "mixed",
+      "ice": 11,
+      "runes": 5
+    },
+    "chapter": 5,
+    "slot": 6,
+    "pattern": "islands",
+    "seed": 603688,
+    "moves": 21,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 35,
+    "title": "The Chapter Gate",
+    "kind": "mixed",
+    "objective": {
+      "kind": "mixed",
+      "ice": 11,
+      "runes": 5
+    },
+    "chapter": 5,
+    "slot": 7,
+    "pattern": "cross",
+    "seed": 611607,
+    "moves": 23,
+    "maxWordLength": 6,
+    "finale": true,
+    "recovery": false
+  },
+  {
+    "id": 36,
+    "title": "First Light",
+    "kind": "ice",
+    "objective": {
+      "kind": "ice",
+      "goal": 11
+    },
+    "chapter": 6,
+    "slot": 1,
+    "pattern": "scatter",
+    "seed": 619526,
+    "moves": 21,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 37,
+    "title": "Frozen Footsteps",
+    "kind": "ice",
+    "objective": {
+      "kind": "ice",
+      "goal": 11
+    },
+    "chapter": 6,
+    "slot": 2,
+    "pattern": "diagonal",
+    "seed": 627445,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 38,
+    "title": "Rune Gatherer",
+    "kind": "runes",
+    "objective": {
+      "kind": "runes",
+      "goal": 6
+    },
+    "chapter": 6,
+    "slot": 3,
+    "pattern": "islands",
+    "seed": 635364,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 39,
+    "title": "Sunken Treasure",
+    "kind": "relics",
+    "objective": {
+      "kind": "relics",
+      "goal": 2
+    },
+    "chapter": 6,
+    "slot": 4,
+    "pattern": "cross",
+    "seed": 643283,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 40,
+    "title": "A Longer Spell",
+    "kind": "long",
+    "objective": {
+      "kind": "long",
+      "goal": 2,
+      "minLength": 5
+    },
+    "chapter": 6,
+    "slot": 5,
+    "pattern": "river",
+    "seed": 651202,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 41,
+    "title": "Two Paths",
+    "kind": "long",
+    "objective": {
+      "kind": "long",
+      "goal": 2,
+      "minLength": 5
+    },
+    "chapter": 6,
+    "slot": 6,
+    "pattern": "corners",
+    "seed": 659121,
+    "moves": 21,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 42,
+    "title": "The Chapter Gate",
+    "kind": "mixed",
+    "objective": {
+      "kind": "mixed",
+      "ice": 11,
+      "runes": 5
+    },
+    "chapter": 6,
+    "slot": 7,
+    "pattern": "stairs",
+    "seed": 667040,
+    "moves": 23,
+    "maxWordLength": 6,
+    "finale": true,
+    "recovery": false
+  },
+  {
+    "id": 43,
+    "title": "First Light",
+    "kind": "score",
+    "objective": {
+      "kind": "score",
+      "goal": 2200
+    },
+    "chapter": 7,
+    "slot": 1,
+    "pattern": "cross",
+    "seed": 674959,
+    "moves": 21,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 44,
+    "title": "Frozen Footsteps",
+    "kind": "ice",
+    "objective": {
+      "kind": "ice",
+      "goal": 12
+    },
+    "chapter": 7,
+    "slot": 2,
+    "pattern": "river",
+    "seed": 682878,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 45,
+    "title": "Rune Gatherer",
+    "kind": "runes",
+    "objective": {
+      "kind": "runes",
+      "goal": 7
+    },
+    "chapter": 7,
+    "slot": 3,
+    "pattern": "corners",
+    "seed": 690797,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 46,
+    "title": "Sunken Treasure",
+    "kind": "relics",
+    "objective": {
+      "kind": "relics",
+      "goal": 2
+    },
+    "chapter": 7,
+    "slot": 4,
+    "pattern": "stairs",
+    "seed": 698716,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 47,
+    "title": "A Longer Spell",
+    "kind": "long",
+    "objective": {
+      "kind": "long",
+      "goal": 2,
+      "minLength": 5
+    },
+    "chapter": 7,
+    "slot": 5,
+    "pattern": "ring",
+    "seed": 706635,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 48,
+    "title": "Two Paths",
+    "kind": "relics",
+    "objective": {
+      "kind": "relics",
+      "goal": 2
+    },
+    "chapter": 7,
+    "slot": 6,
+    "pattern": "scatter",
+    "seed": 714554,
+    "moves": 21,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 49,
+    "title": "The Chapter Gate",
+    "kind": "mixed",
+    "objective": {
+      "kind": "mixed",
+      "ice": 12,
+      "runes": 6
+    },
+    "chapter": 7,
+    "slot": 7,
+    "pattern": "diagonal",
+    "seed": 722473,
+    "moves": 23,
+    "maxWordLength": 6,
+    "finale": true,
+    "recovery": false
+  },
+  {
+    "id": 50,
+    "title": "First Light",
+    "kind": "runes",
+    "objective": {
+      "kind": "runes",
+      "goal": 7
+    },
+    "chapter": 8,
+    "slot": 1,
+    "pattern": "stairs",
+    "seed": 730392,
+    "moves": 21,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 51,
+    "title": "Frozen Footsteps",
+    "kind": "ice",
+    "objective": {
+      "kind": "ice",
+      "goal": 12
+    },
+    "chapter": 8,
+    "slot": 2,
+    "pattern": "ring",
+    "seed": 738311,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 52,
+    "title": "Rune Gatherer",
+    "kind": "runes",
+    "objective": {
+      "kind": "runes",
+      "goal": 7
+    },
+    "chapter": 8,
+    "slot": 3,
+    "pattern": "scatter",
+    "seed": 746230,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 53,
+    "title": "Sunken Treasure",
+    "kind": "relics",
+    "objective": {
+      "kind": "relics",
+      "goal": 2
+    },
+    "chapter": 8,
+    "slot": 4,
+    "pattern": "diagonal",
+    "seed": 754149,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 54,
+    "title": "A Longer Spell",
+    "kind": "long",
+    "objective": {
+      "kind": "long",
+      "goal": 2,
+      "minLength": 5
+    },
+    "chapter": 8,
+    "slot": 5,
+    "pattern": "islands",
+    "seed": 762068,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 55,
+    "title": "Two Paths",
+    "kind": "mixed",
+    "objective": {
+      "kind": "mixed",
+      "ice": 12,
+      "runes": 6
+    },
+    "chapter": 8,
+    "slot": 6,
+    "pattern": "cross",
+    "seed": 769987,
+    "moves": 21,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 56,
+    "title": "The Chapter Gate",
+    "kind": "mixed",
+    "objective": {
+      "kind": "mixed",
+      "ice": 12,
+      "runes": 6
+    },
+    "chapter": 8,
+    "slot": 7,
+    "pattern": "river",
+    "seed": 777906,
+    "moves": 23,
+    "maxWordLength": 6,
+    "finale": true,
+    "recovery": false
+  },
+  {
+    "id": 57,
+    "title": "First Light",
+    "kind": "ice",
+    "objective": {
+      "kind": "ice",
+      "goal": 12
+    },
+    "chapter": 9,
+    "slot": 1,
+    "pattern": "diagonal",
+    "seed": 785825,
+    "moves": 21,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 58,
+    "title": "Frozen Footsteps",
+    "kind": "ice",
+    "objective": {
+      "kind": "ice",
+      "goal": 12
+    },
+    "chapter": 9,
+    "slot": 2,
+    "pattern": "islands",
+    "seed": 793744,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 59,
+    "title": "Rune Gatherer",
+    "kind": "runes",
+    "objective": {
+      "kind": "runes",
+      "goal": 7
+    },
+    "chapter": 9,
+    "slot": 3,
+    "pattern": "cross",
+    "seed": 801663,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 60,
+    "title": "Sunken Treasure",
+    "kind": "relics",
+    "objective": {
+      "kind": "relics",
+      "goal": 3
+    },
+    "chapter": 9,
+    "slot": 4,
+    "pattern": "river",
+    "seed": 809582,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 61,
+    "title": "A Longer Spell",
+    "kind": "long",
+    "objective": {
+      "kind": "long",
+      "goal": 2,
+      "minLength": 5
+    },
+    "chapter": 9,
+    "slot": 5,
+    "pattern": "corners",
+    "seed": 817501,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 62,
+    "title": "Two Paths",
+    "kind": "long",
+    "objective": {
+      "kind": "long",
+      "goal": 2,
+      "minLength": 5
+    },
+    "chapter": 9,
+    "slot": 6,
+    "pattern": "stairs",
+    "seed": 825420,
+    "moves": 21,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 63,
+    "title": "The Chapter Gate",
+    "kind": "mixed",
+    "objective": {
+      "kind": "mixed",
+      "ice": 12,
+      "runes": 6
+    },
+    "chapter": 9,
+    "slot": 7,
+    "pattern": "ring",
+    "seed": 833339,
+    "moves": 23,
+    "maxWordLength": 6,
+    "finale": true,
+    "recovery": false
+  },
+  {
+    "id": 64,
+    "title": "First Light",
+    "kind": "score",
+    "objective": {
+      "kind": "score",
+      "goal": 2450
+    },
+    "chapter": 10,
+    "slot": 1,
+    "pattern": "river",
+    "seed": 841258,
+    "moves": 21,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 65,
+    "title": "Frozen Footsteps",
+    "kind": "ice",
+    "objective": {
+      "kind": "ice",
+      "goal": 13
+    },
+    "chapter": 10,
+    "slot": 2,
+    "pattern": "corners",
+    "seed": 849177,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 66,
+    "title": "Rune Gatherer",
+    "kind": "runes",
+    "objective": {
+      "kind": "runes",
+      "goal": 8
+    },
+    "chapter": 10,
+    "slot": 3,
+    "pattern": "stairs",
+    "seed": 857096,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 67,
+    "title": "Sunken Treasure",
+    "kind": "relics",
+    "objective": {
+      "kind": "relics",
+      "goal": 3
+    },
+    "chapter": 10,
+    "slot": 4,
+    "pattern": "ring",
+    "seed": 865015,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 68,
+    "title": "A Longer Spell",
+    "kind": "long",
+    "objective": {
+      "kind": "long",
+      "goal": 2,
+      "minLength": 5
+    },
+    "chapter": 10,
+    "slot": 5,
+    "pattern": "scatter",
+    "seed": 872934,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 69,
+    "title": "Two Paths",
+    "kind": "relics",
+    "objective": {
+      "kind": "relics",
+      "goal": 3
+    },
+    "chapter": 10,
+    "slot": 6,
+    "pattern": "diagonal",
+    "seed": 880853,
+    "moves": 21,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 70,
+    "title": "The Chapter Gate",
+    "kind": "mixed",
+    "objective": {
+      "kind": "mixed",
+      "ice": 13,
+      "runes": 6
+    },
+    "chapter": 10,
+    "slot": 7,
+    "pattern": "islands",
+    "seed": 888772,
+    "moves": 23,
+    "maxWordLength": 6,
+    "finale": true,
+    "recovery": false
+  },
+  {
+    "id": 71,
+    "title": "First Light",
+    "kind": "runes",
+    "objective": {
+      "kind": "runes",
+      "goal": 8
+    },
+    "chapter": 11,
+    "slot": 1,
+    "pattern": "ring",
+    "seed": 896691,
+    "moves": 21,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 72,
+    "title": "Frozen Footsteps",
+    "kind": "ice",
+    "objective": {
+      "kind": "ice",
+      "goal": 13
+    },
+    "chapter": 11,
+    "slot": 2,
+    "pattern": "scatter",
+    "seed": 904610,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 73,
+    "title": "Rune Gatherer",
+    "kind": "runes",
+    "objective": {
+      "kind": "runes",
+      "goal": 8
+    },
+    "chapter": 11,
+    "slot": 3,
+    "pattern": "diagonal",
+    "seed": 912529,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 74,
+    "title": "Sunken Treasure",
+    "kind": "relics",
+    "objective": {
+      "kind": "relics",
+      "goal": 3
+    },
+    "chapter": 11,
+    "slot": 4,
+    "pattern": "islands",
+    "seed": 920448,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 75,
+    "title": "A Longer Spell",
+    "kind": "long",
+    "objective": {
+      "kind": "long",
+      "goal": 2,
+      "minLength": 5
+    },
+    "chapter": 11,
+    "slot": 5,
+    "pattern": "cross",
+    "seed": 928367,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 76,
+    "title": "Two Paths",
+    "kind": "mixed",
+    "objective": {
+      "kind": "mixed",
+      "ice": 13,
+      "runes": 6
+    },
+    "chapter": 11,
+    "slot": 6,
+    "pattern": "river",
+    "seed": 936286,
+    "moves": 21,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 77,
+    "title": "The Chapter Gate",
+    "kind": "mixed",
+    "objective": {
+      "kind": "mixed",
+      "ice": 13,
+      "runes": 6
+    },
+    "chapter": 11,
+    "slot": 7,
+    "pattern": "corners",
+    "seed": 944205,
+    "moves": 23,
+    "maxWordLength": 6,
+    "finale": true,
+    "recovery": false
+  },
+  {
+    "id": 78,
+    "title": "First Light",
+    "kind": "ice",
+    "objective": {
+      "kind": "ice",
+      "goal": 13
+    },
+    "chapter": 12,
+    "slot": 1,
+    "pattern": "islands",
+    "seed": 952124,
+    "moves": 21,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 79,
+    "title": "Frozen Footsteps",
+    "kind": "ice",
+    "objective": {
+      "kind": "ice",
+      "goal": 13
+    },
+    "chapter": 12,
+    "slot": 2,
+    "pattern": "cross",
+    "seed": 960043,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 80,
+    "title": "Rune Gatherer",
+    "kind": "runes",
+    "objective": {
+      "kind": "runes",
+      "goal": 8
+    },
+    "chapter": 12,
+    "slot": 3,
+    "pattern": "river",
+    "seed": 967962,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 81,
+    "title": "Sunken Treasure",
+    "kind": "relics",
+    "objective": {
+      "kind": "relics",
+      "goal": 3
+    },
+    "chapter": 12,
+    "slot": 4,
+    "pattern": "corners",
+    "seed": 975881,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 82,
+    "title": "A Longer Spell",
+    "kind": "long",
+    "objective": {
+      "kind": "long",
+      "goal": 2,
+      "minLength": 5
+    },
+    "chapter": 12,
+    "slot": 5,
+    "pattern": "stairs",
+    "seed": 983800,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 83,
+    "title": "Two Paths",
+    "kind": "long",
+    "objective": {
+      "kind": "long",
+      "goal": 2,
+      "minLength": 5
+    },
+    "chapter": 12,
+    "slot": 6,
+    "pattern": "ring",
+    "seed": 991719,
+    "moves": 21,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 84,
+    "title": "The Chapter Gate",
+    "kind": "mixed",
+    "objective": {
+      "kind": "mixed",
+      "ice": 13,
+      "runes": 6
+    },
+    "chapter": 12,
+    "slot": 7,
+    "pattern": "scatter",
+    "seed": 999638,
+    "moves": 23,
+    "maxWordLength": 6,
+    "finale": true,
+    "recovery": false
+  },
+  {
+    "id": 85,
+    "title": "First Light",
+    "kind": "score",
+    "objective": {
+      "kind": "score",
+      "goal": 2700
+    },
+    "chapter": 13,
+    "slot": 1,
+    "pattern": "corners",
+    "seed": 1007557,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 86,
+    "title": "Frozen Footsteps",
+    "kind": "ice",
+    "objective": {
+      "kind": "ice",
+      "goal": 14
+    },
+    "chapter": 13,
+    "slot": 2,
+    "pattern": "stairs",
+    "seed": 1015476,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 87,
+    "title": "Rune Gatherer",
+    "kind": "runes",
+    "objective": {
+      "kind": "runes",
+      "goal": 9
+    },
+    "chapter": 13,
+    "slot": 3,
+    "pattern": "ring",
+    "seed": 1023395,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 88,
+    "title": "Sunken Treasure",
+    "kind": "relics",
+    "objective": {
+      "kind": "relics",
+      "goal": 3
+    },
+    "chapter": 13,
+    "slot": 4,
+    "pattern": "scatter",
+    "seed": 1031314,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 89,
+    "title": "A Longer Spell",
+    "kind": "long",
+    "objective": {
+      "kind": "long",
+      "goal": 3,
+      "minLength": 5
+    },
+    "chapter": 13,
+    "slot": 5,
+    "pattern": "diagonal",
+    "seed": 1039233,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 90,
+    "title": "Two Paths",
+    "kind": "relics",
+    "objective": {
+      "kind": "relics",
+      "goal": 3
+    },
+    "chapter": 13,
+    "slot": 6,
+    "pattern": "islands",
+    "seed": 1047152,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 91,
+    "title": "The Chapter Gate",
+    "kind": "mixed",
+    "objective": {
+      "kind": "mixed",
+      "ice": 14,
+      "runes": 7
+    },
+    "chapter": 13,
+    "slot": 7,
+    "pattern": "cross",
+    "seed": 1055071,
+    "moves": 22,
+    "maxWordLength": 6,
+    "finale": true,
+    "recovery": false
+  },
+  {
+    "id": 92,
+    "title": "First Light",
+    "kind": "runes",
+    "objective": {
+      "kind": "runes",
+      "goal": 9
+    },
+    "chapter": 14,
+    "slot": 1,
+    "pattern": "scatter",
+    "seed": 1062990,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 93,
+    "title": "Frozen Footsteps",
+    "kind": "ice",
+    "objective": {
+      "kind": "ice",
+      "goal": 14
+    },
+    "chapter": 14,
+    "slot": 2,
+    "pattern": "diagonal",
+    "seed": 1070909,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 94,
+    "title": "Rune Gatherer",
+    "kind": "runes",
+    "objective": {
+      "kind": "runes",
+      "goal": 9
+    },
+    "chapter": 14,
+    "slot": 3,
+    "pattern": "islands",
+    "seed": 1078828,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 95,
+    "title": "Sunken Treasure",
+    "kind": "relics",
+    "objective": {
+      "kind": "relics",
+      "goal": 3
+    },
+    "chapter": 14,
+    "slot": 4,
+    "pattern": "cross",
+    "seed": 1086747,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 96,
+    "title": "A Longer Spell",
+    "kind": "long",
+    "objective": {
+      "kind": "long",
+      "goal": 3,
+      "minLength": 5
+    },
+    "chapter": 14,
+    "slot": 5,
+    "pattern": "river",
+    "seed": 1094666,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 97,
+    "title": "Two Paths",
+    "kind": "mixed",
+    "objective": {
+      "kind": "mixed",
+      "ice": 14,
+      "runes": 7
+    },
+    "chapter": 14,
+    "slot": 6,
+    "pattern": "corners",
+    "seed": 1102585,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 98,
+    "title": "The Chapter Gate",
+    "kind": "mixed",
+    "objective": {
+      "kind": "mixed",
+      "ice": 14,
+      "runes": 7
+    },
+    "chapter": 14,
+    "slot": 7,
+    "pattern": "stairs",
+    "seed": 1110504,
+    "moves": 22,
+    "maxWordLength": 6,
+    "finale": true,
+    "recovery": false
+  },
+  {
+    "id": 99,
+    "title": "First Light",
+    "kind": "ice",
+    "objective": {
+      "kind": "ice",
+      "goal": 14
+    },
+    "chapter": 15,
+    "slot": 1,
+    "pattern": "cross",
+    "seed": 1118423,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 100,
+    "title": "Frozen Footsteps",
+    "kind": "ice",
+    "objective": {
+      "kind": "ice",
+      "goal": 14
+    },
+    "chapter": 15,
+    "slot": 2,
+    "pattern": "river",
+    "seed": 1126342,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 101,
+    "title": "Rune Gatherer",
+    "kind": "runes",
+    "objective": {
+      "kind": "runes",
+      "goal": 9
+    },
+    "chapter": 15,
+    "slot": 3,
+    "pattern": "corners",
+    "seed": 1134261,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 102,
+    "title": "Sunken Treasure",
+    "kind": "relics",
+    "objective": {
+      "kind": "relics",
+      "goal": 3
+    },
+    "chapter": 15,
+    "slot": 4,
+    "pattern": "stairs",
+    "seed": 1142180,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 103,
+    "title": "A Longer Spell",
+    "kind": "long",
+    "objective": {
+      "kind": "long",
+      "goal": 3,
+      "minLength": 5
+    },
+    "chapter": 15,
+    "slot": 5,
+    "pattern": "ring",
+    "seed": 1150099,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 104,
+    "title": "Two Paths",
+    "kind": "long",
+    "objective": {
+      "kind": "long",
+      "goal": 3,
+      "minLength": 5
+    },
+    "chapter": 15,
+    "slot": 6,
+    "pattern": "scatter",
+    "seed": 1158018,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 105,
+    "title": "The Chapter Gate",
+    "kind": "mixed",
+    "objective": {
+      "kind": "mixed",
+      "ice": 14,
+      "runes": 7
+    },
+    "chapter": 15,
+    "slot": 7,
+    "pattern": "diagonal",
+    "seed": 1165937,
+    "moves": 22,
+    "maxWordLength": 6,
+    "finale": true,
+    "recovery": false
+  },
+  {
+    "id": 106,
+    "title": "First Light",
+    "kind": "score",
+    "objective": {
+      "kind": "score",
+      "goal": 2950
+    },
+    "chapter": 16,
+    "slot": 1,
+    "pattern": "stairs",
+    "seed": 1173856,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 107,
+    "title": "Frozen Footsteps",
+    "kind": "ice",
+    "objective": {
+      "kind": "ice",
+      "goal": 15
+    },
+    "chapter": 16,
+    "slot": 2,
+    "pattern": "ring",
+    "seed": 1181775,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 108,
+    "title": "Rune Gatherer",
+    "kind": "runes",
+    "objective": {
+      "kind": "runes",
+      "goal": 10
+    },
+    "chapter": 16,
+    "slot": 3,
+    "pattern": "scatter",
+    "seed": 1189694,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 109,
+    "title": "Sunken Treasure",
+    "kind": "relics",
+    "objective": {
+      "kind": "relics",
+      "goal": 3
+    },
+    "chapter": 16,
+    "slot": 4,
+    "pattern": "diagonal",
+    "seed": 1197613,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 110,
+    "title": "A Longer Spell",
+    "kind": "long",
+    "objective": {
+      "kind": "long",
+      "goal": 3,
+      "minLength": 5
+    },
+    "chapter": 16,
+    "slot": 5,
+    "pattern": "islands",
+    "seed": 1205532,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 111,
+    "title": "Two Paths",
+    "kind": "relics",
+    "objective": {
+      "kind": "relics",
+      "goal": 3
+    },
+    "chapter": 16,
+    "slot": 6,
+    "pattern": "cross",
+    "seed": 1213451,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 112,
+    "title": "The Chapter Gate",
+    "kind": "mixed",
+    "objective": {
+      "kind": "mixed",
+      "ice": 15,
+      "runes": 7
+    },
+    "chapter": 16,
+    "slot": 7,
+    "pattern": "river",
+    "seed": 1221370,
+    "moves": 22,
+    "maxWordLength": 6,
+    "finale": true,
+    "recovery": false
+  },
+  {
+    "id": 113,
+    "title": "First Light",
+    "kind": "runes",
+    "objective": {
+      "kind": "runes",
+      "goal": 10
+    },
+    "chapter": 17,
+    "slot": 1,
+    "pattern": "diagonal",
+    "seed": 1229289,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 114,
+    "title": "Frozen Footsteps",
+    "kind": "ice",
+    "objective": {
+      "kind": "ice",
+      "goal": 15
+    },
+    "chapter": 17,
+    "slot": 2,
+    "pattern": "islands",
+    "seed": 1237208,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 115,
+    "title": "Rune Gatherer",
+    "kind": "runes",
+    "objective": {
+      "kind": "runes",
+      "goal": 10
+    },
+    "chapter": 17,
+    "slot": 3,
+    "pattern": "cross",
+    "seed": 1245127,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 116,
+    "title": "Sunken Treasure",
+    "kind": "relics",
+    "objective": {
+      "kind": "relics",
+      "goal": 3
+    },
+    "chapter": 17,
+    "slot": 4,
+    "pattern": "river",
+    "seed": 1253046,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 117,
+    "title": "A Longer Spell",
+    "kind": "long",
+    "objective": {
+      "kind": "long",
+      "goal": 3,
+      "minLength": 5
+    },
+    "chapter": 17,
+    "slot": 5,
+    "pattern": "corners",
+    "seed": 1260965,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 118,
+    "title": "Two Paths",
+    "kind": "mixed",
+    "objective": {
+      "kind": "mixed",
+      "ice": 15,
+      "runes": 7
+    },
+    "chapter": 17,
+    "slot": 6,
+    "pattern": "stairs",
+    "seed": 1268884,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 119,
+    "title": "The Chapter Gate",
+    "kind": "mixed",
+    "objective": {
+      "kind": "mixed",
+      "ice": 15,
+      "runes": 7
+    },
+    "chapter": 17,
+    "slot": 7,
+    "pattern": "ring",
+    "seed": 1276803,
+    "moves": 22,
+    "maxWordLength": 6,
+    "finale": true,
+    "recovery": false
+  },
+  {
+    "id": 120,
+    "title": "First Light",
+    "kind": "ice",
+    "objective": {
+      "kind": "ice",
+      "goal": 15
+    },
+    "chapter": 18,
+    "slot": 1,
+    "pattern": "river",
+    "seed": 1284722,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 121,
+    "title": "Frozen Footsteps",
+    "kind": "ice",
+    "objective": {
+      "kind": "ice",
+      "goal": 15
+    },
+    "chapter": 18,
+    "slot": 2,
+    "pattern": "corners",
+    "seed": 1292641,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 122,
+    "title": "Rune Gatherer",
+    "kind": "runes",
+    "objective": {
+      "kind": "runes",
+      "goal": 10
+    },
+    "chapter": 18,
+    "slot": 3,
+    "pattern": "stairs",
+    "seed": 1300560,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 123,
+    "title": "Sunken Treasure",
+    "kind": "relics",
+    "objective": {
+      "kind": "relics",
+      "goal": 3
+    },
+    "chapter": 18,
+    "slot": 4,
+    "pattern": "ring",
+    "seed": 1308479,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 124,
+    "title": "A Longer Spell",
+    "kind": "long",
+    "objective": {
+      "kind": "long",
+      "goal": 3,
+      "minLength": 5
+    },
+    "chapter": 18,
+    "slot": 5,
+    "pattern": "scatter",
+    "seed": 1316398,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 125,
+    "title": "Two Paths",
+    "kind": "long",
+    "objective": {
+      "kind": "long",
+      "goal": 3,
+      "minLength": 5
+    },
+    "chapter": 18,
+    "slot": 6,
+    "pattern": "diagonal",
+    "seed": 1324317,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 126,
+    "title": "The Chapter Gate",
+    "kind": "mixed",
+    "objective": {
+      "kind": "mixed",
+      "ice": 15,
+      "runes": 7
+    },
+    "chapter": 18,
+    "slot": 7,
+    "pattern": "islands",
+    "seed": 1332236,
+    "moves": 22,
+    "maxWordLength": 6,
+    "finale": true,
+    "recovery": false
+  },
+  {
+    "id": 127,
+    "title": "First Light",
+    "kind": "score",
+    "objective": {
+      "kind": "score",
+      "goal": 3200
+    },
+    "chapter": 19,
+    "slot": 1,
+    "pattern": "ring",
+    "seed": 1340155,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 128,
+    "title": "Frozen Footsteps",
+    "kind": "ice",
+    "objective": {
+      "kind": "ice",
+      "goal": 16
+    },
+    "chapter": 19,
+    "slot": 2,
+    "pattern": "scatter",
+    "seed": 1348074,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 129,
+    "title": "Rune Gatherer",
+    "kind": "runes",
+    "objective": {
+      "kind": "runes",
+      "goal": 10
+    },
+    "chapter": 19,
+    "slot": 3,
+    "pattern": "diagonal",
+    "seed": 1355993,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 130,
+    "title": "Sunken Treasure",
+    "kind": "relics",
+    "objective": {
+      "kind": "relics",
+      "goal": 3
+    },
+    "chapter": 19,
+    "slot": 4,
+    "pattern": "islands",
+    "seed": 1363912,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 131,
+    "title": "A Longer Spell",
+    "kind": "long",
+    "objective": {
+      "kind": "long",
+      "goal": 3,
+      "minLength": 5
+    },
+    "chapter": 19,
+    "slot": 5,
+    "pattern": "cross",
+    "seed": 1371831,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 132,
+    "title": "Two Paths",
+    "kind": "relics",
+    "objective": {
+      "kind": "relics",
+      "goal": 3
+    },
+    "chapter": 19,
+    "slot": 6,
+    "pattern": "river",
+    "seed": 1379750,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 133,
+    "title": "The Chapter Gate",
+    "kind": "mixed",
+    "objective": {
+      "kind": "mixed",
+      "ice": 16,
+      "runes": 8
+    },
+    "chapter": 19,
+    "slot": 7,
+    "pattern": "corners",
+    "seed": 1387669,
+    "moves": 22,
+    "maxWordLength": 6,
+    "finale": true,
+    "recovery": false
+  },
+  {
+    "id": 134,
+    "title": "First Light",
+    "kind": "runes",
+    "objective": {
+      "kind": "runes",
+      "goal": 10
+    },
+    "chapter": 20,
+    "slot": 1,
+    "pattern": "islands",
+    "seed": 1395588,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 135,
+    "title": "Frozen Footsteps",
+    "kind": "ice",
+    "objective": {
+      "kind": "ice",
+      "goal": 16
+    },
+    "chapter": 20,
+    "slot": 2,
+    "pattern": "cross",
+    "seed": 1403507,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 136,
+    "title": "Rune Gatherer",
+    "kind": "runes",
+    "objective": {
+      "kind": "runes",
+      "goal": 10
+    },
+    "chapter": 20,
+    "slot": 3,
+    "pattern": "river",
+    "seed": 1411426,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 137,
+    "title": "Sunken Treasure",
+    "kind": "relics",
+    "objective": {
+      "kind": "relics",
+      "goal": 3
+    },
+    "chapter": 20,
+    "slot": 4,
+    "pattern": "corners",
+    "seed": 1419345,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 138,
+    "title": "A Longer Spell",
+    "kind": "long",
+    "objective": {
+      "kind": "long",
+      "goal": 3,
+      "minLength": 5
+    },
+    "chapter": 20,
+    "slot": 5,
+    "pattern": "stairs",
+    "seed": 1427264,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 139,
+    "title": "Two Paths",
+    "kind": "mixed",
+    "objective": {
+      "kind": "mixed",
+      "ice": 16,
+      "runes": 8
+    },
+    "chapter": 20,
+    "slot": 6,
+    "pattern": "ring",
+    "seed": 1435183,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 140,
+    "title": "The Chapter Gate",
+    "kind": "mixed",
+    "objective": {
+      "kind": "mixed",
+      "ice": 16,
+      "runes": 8
+    },
+    "chapter": 20,
+    "slot": 7,
+    "pattern": "scatter",
+    "seed": 1443102,
+    "moves": 22,
+    "maxWordLength": 6,
+    "finale": true,
+    "recovery": false
+  },
+  {
+    "id": 141,
+    "title": "First Light",
+    "kind": "ice",
+    "objective": {
+      "kind": "ice",
+      "goal": 16
+    },
+    "chapter": 21,
+    "slot": 1,
+    "pattern": "corners",
+    "seed": 1451021,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 142,
+    "title": "Frozen Footsteps",
+    "kind": "ice",
+    "objective": {
+      "kind": "ice",
+      "goal": 16
+    },
+    "chapter": 21,
+    "slot": 2,
+    "pattern": "stairs",
+    "seed": 1458940,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 143,
+    "title": "Rune Gatherer",
+    "kind": "runes",
+    "objective": {
+      "kind": "runes",
+      "goal": 10
+    },
+    "chapter": 21,
+    "slot": 3,
+    "pattern": "ring",
+    "seed": 1466859,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 144,
+    "title": "Sunken Treasure",
+    "kind": "relics",
+    "objective": {
+      "kind": "relics",
+      "goal": 3
+    },
+    "chapter": 21,
+    "slot": 4,
+    "pattern": "scatter",
+    "seed": 1474778,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 145,
+    "title": "A Longer Spell",
+    "kind": "long",
+    "objective": {
+      "kind": "long",
+      "goal": 3,
+      "minLength": 5
+    },
+    "chapter": 21,
+    "slot": 5,
+    "pattern": "diagonal",
+    "seed": 1482697,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 146,
+    "title": "Two Paths",
+    "kind": "long",
+    "objective": {
+      "kind": "long",
+      "goal": 3,
+      "minLength": 5
+    },
+    "chapter": 21,
+    "slot": 6,
+    "pattern": "islands",
+    "seed": 1490616,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 147,
+    "title": "The Chapter Gate",
+    "kind": "mixed",
+    "objective": {
+      "kind": "mixed",
+      "ice": 16,
+      "runes": 8
+    },
+    "chapter": 21,
+    "slot": 7,
+    "pattern": "cross",
+    "seed": 1498535,
+    "moves": 22,
+    "maxWordLength": 6,
+    "finale": true,
+    "recovery": false
+  },
+  {
+    "id": 148,
+    "title": "First Light",
+    "kind": "score",
+    "objective": {
+      "kind": "score",
+      "goal": 3450
+    },
+    "chapter": 22,
+    "slot": 1,
+    "pattern": "scatter",
+    "seed": 1506454,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 149,
+    "title": "Frozen Footsteps",
+    "kind": "ice",
+    "objective": {
+      "kind": "ice",
+      "goal": 17
+    },
+    "chapter": 22,
+    "slot": 2,
+    "pattern": "diagonal",
+    "seed": 1514373,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 150,
+    "title": "Rune Gatherer",
+    "kind": "runes",
+    "objective": {
+      "kind": "runes",
+      "goal": 11
+    },
+    "chapter": 22,
+    "slot": 3,
+    "pattern": "islands",
+    "seed": 1522292,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 151,
+    "title": "Sunken Treasure",
+    "kind": "relics",
+    "objective": {
+      "kind": "relics",
+      "goal": 3
+    },
+    "chapter": 22,
+    "slot": 4,
+    "pattern": "cross",
+    "seed": 1530211,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 152,
+    "title": "A Longer Spell",
+    "kind": "long",
+    "objective": {
+      "kind": "long",
+      "goal": 3,
+      "minLength": 5
+    },
+    "chapter": 22,
+    "slot": 5,
+    "pattern": "river",
+    "seed": 1538130,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 153,
+    "title": "Two Paths",
+    "kind": "relics",
+    "objective": {
+      "kind": "relics",
+      "goal": 3
+    },
+    "chapter": 22,
+    "slot": 6,
+    "pattern": "corners",
+    "seed": 1546049,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 154,
+    "title": "The Chapter Gate",
+    "kind": "mixed",
+    "objective": {
+      "kind": "mixed",
+      "ice": 17,
+      "runes": 8
+    },
+    "chapter": 22,
+    "slot": 7,
+    "pattern": "stairs",
+    "seed": 1553968,
+    "moves": 22,
+    "maxWordLength": 6,
+    "finale": true,
+    "recovery": false
+  },
+  {
+    "id": 155,
+    "title": "First Light",
+    "kind": "runes",
+    "objective": {
+      "kind": "runes",
+      "goal": 11
+    },
+    "chapter": 23,
+    "slot": 1,
+    "pattern": "cross",
+    "seed": 1561887,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 156,
+    "title": "Frozen Footsteps",
+    "kind": "ice",
+    "objective": {
+      "kind": "ice",
+      "goal": 17
+    },
+    "chapter": 23,
+    "slot": 2,
+    "pattern": "river",
+    "seed": 1569806,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 157,
+    "title": "Rune Gatherer",
+    "kind": "runes",
+    "objective": {
+      "kind": "runes",
+      "goal": 11
+    },
+    "chapter": 23,
+    "slot": 3,
+    "pattern": "corners",
+    "seed": 1577725,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 158,
+    "title": "Sunken Treasure",
+    "kind": "relics",
+    "objective": {
+      "kind": "relics",
+      "goal": 3
+    },
+    "chapter": 23,
+    "slot": 4,
+    "pattern": "stairs",
+    "seed": 1585644,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 159,
+    "title": "A Longer Spell",
+    "kind": "long",
+    "objective": {
+      "kind": "long",
+      "goal": 3,
+      "minLength": 5
+    },
+    "chapter": 23,
+    "slot": 5,
+    "pattern": "ring",
+    "seed": 1593563,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 160,
+    "title": "Two Paths",
+    "kind": "mixed",
+    "objective": {
+      "kind": "mixed",
+      "ice": 17,
+      "runes": 8
+    },
+    "chapter": 23,
+    "slot": 6,
+    "pattern": "scatter",
+    "seed": 1601482,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 161,
+    "title": "The Chapter Gate",
+    "kind": "mixed",
+    "objective": {
+      "kind": "mixed",
+      "ice": 17,
+      "runes": 8
+    },
+    "chapter": 23,
+    "slot": 7,
+    "pattern": "diagonal",
+    "seed": 1609401,
+    "moves": 22,
+    "maxWordLength": 6,
+    "finale": true,
+    "recovery": false
+  },
+  {
+    "id": 162,
+    "title": "First Light",
+    "kind": "ice",
+    "objective": {
+      "kind": "ice",
+      "goal": 17
+    },
+    "chapter": 24,
+    "slot": 1,
+    "pattern": "stairs",
+    "seed": 1617320,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 163,
+    "title": "Frozen Footsteps",
+    "kind": "ice",
+    "objective": {
+      "kind": "ice",
+      "goal": 17
+    },
+    "chapter": 24,
+    "slot": 2,
+    "pattern": "ring",
+    "seed": 1625239,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 164,
+    "title": "Rune Gatherer",
+    "kind": "runes",
+    "objective": {
+      "kind": "runes",
+      "goal": 11
+    },
+    "chapter": 24,
+    "slot": 3,
+    "pattern": "scatter",
+    "seed": 1633158,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 165,
+    "title": "Sunken Treasure",
+    "kind": "relics",
+    "objective": {
+      "kind": "relics",
+      "goal": 3
+    },
+    "chapter": 24,
+    "slot": 4,
+    "pattern": "diagonal",
+    "seed": 1641077,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 166,
+    "title": "A Longer Spell",
+    "kind": "long",
+    "objective": {
+      "kind": "long",
+      "goal": 3,
+      "minLength": 5
+    },
+    "chapter": 24,
+    "slot": 5,
+    "pattern": "islands",
+    "seed": 1648996,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 167,
+    "title": "Two Paths",
+    "kind": "long",
+    "objective": {
+      "kind": "long",
+      "goal": 3,
+      "minLength": 5
+    },
+    "chapter": 24,
+    "slot": 6,
+    "pattern": "cross",
+    "seed": 1656915,
+    "moves": 20,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 168,
+    "title": "The Chapter Gate",
+    "kind": "mixed",
+    "objective": {
+      "kind": "mixed",
+      "ice": 17,
+      "runes": 8
+    },
+    "chapter": 24,
+    "slot": 7,
+    "pattern": "river",
+    "seed": 1664834,
+    "moves": 22,
+    "maxWordLength": 6,
+    "finale": true,
+    "recovery": false
+  },
+  {
+    "id": 169,
+    "title": "First Light",
+    "kind": "score",
+    "objective": {
+      "kind": "score",
+      "goal": 3700
+    },
+    "chapter": 25,
+    "slot": 1,
+    "pattern": "diagonal",
+    "seed": 1672753,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 170,
+    "title": "Frozen Footsteps",
+    "kind": "ice",
+    "objective": {
+      "kind": "ice",
+      "goal": 18
+    },
+    "chapter": 25,
+    "slot": 2,
+    "pattern": "islands",
+    "seed": 1680672,
+    "moves": 18,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 171,
+    "title": "Rune Gatherer",
+    "kind": "runes",
+    "objective": {
+      "kind": "runes",
+      "goal": 12
+    },
+    "chapter": 25,
+    "slot": 3,
+    "pattern": "cross",
+    "seed": 1688591,
+    "moves": 18,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 172,
+    "title": "Sunken Treasure",
+    "kind": "relics",
+    "objective": {
+      "kind": "relics",
+      "goal": 3
+    },
+    "chapter": 25,
+    "slot": 4,
+    "pattern": "river",
+    "seed": 1696510,
+    "moves": 18,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 173,
+    "title": "A Longer Spell",
+    "kind": "long",
+    "objective": {
+      "kind": "long",
+      "goal": 4,
+      "minLength": 5
+    },
+    "chapter": 25,
+    "slot": 5,
+    "pattern": "corners",
+    "seed": 1704429,
+    "moves": 18,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 174,
+    "title": "Two Paths",
+    "kind": "relics",
+    "objective": {
+      "kind": "relics",
+      "goal": 3
+    },
+    "chapter": 25,
+    "slot": 6,
+    "pattern": "stairs",
+    "seed": 1712348,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 175,
+    "title": "The Chapter Gate",
+    "kind": "mixed",
+    "objective": {
+      "kind": "mixed",
+      "ice": 18,
+      "runes": 9
+    },
+    "chapter": 25,
+    "slot": 7,
+    "pattern": "ring",
+    "seed": 1720267,
+    "moves": 21,
+    "maxWordLength": 6,
+    "finale": true,
+    "recovery": false
+  },
+  {
+    "id": 176,
+    "title": "First Light",
+    "kind": "runes",
+    "objective": {
+      "kind": "runes",
+      "goal": 12
+    },
+    "chapter": 26,
+    "slot": 1,
+    "pattern": "river",
+    "seed": 1728186,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 177,
+    "title": "Frozen Footsteps",
+    "kind": "ice",
+    "objective": {
+      "kind": "ice",
+      "goal": 18
+    },
+    "chapter": 26,
+    "slot": 2,
+    "pattern": "corners",
+    "seed": 1736105,
+    "moves": 18,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 178,
+    "title": "Rune Gatherer",
+    "kind": "runes",
+    "objective": {
+      "kind": "runes",
+      "goal": 12
+    },
+    "chapter": 26,
+    "slot": 3,
+    "pattern": "stairs",
+    "seed": 1744024,
+    "moves": 18,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 179,
+    "title": "Sunken Treasure",
+    "kind": "relics",
+    "objective": {
+      "kind": "relics",
+      "goal": 3
+    },
+    "chapter": 26,
+    "slot": 4,
+    "pattern": "ring",
+    "seed": 1751943,
+    "moves": 18,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 180,
+    "title": "A Longer Spell",
+    "kind": "long",
+    "objective": {
+      "kind": "long",
+      "goal": 4,
+      "minLength": 5
+    },
+    "chapter": 26,
+    "slot": 5,
+    "pattern": "scatter",
+    "seed": 1759862,
+    "moves": 18,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 181,
+    "title": "Two Paths",
+    "kind": "mixed",
+    "objective": {
+      "kind": "mixed",
+      "ice": 18,
+      "runes": 9
+    },
+    "chapter": 26,
+    "slot": 6,
+    "pattern": "diagonal",
+    "seed": 1767781,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 182,
+    "title": "The Chapter Gate",
+    "kind": "mixed",
+    "objective": {
+      "kind": "mixed",
+      "ice": 18,
+      "runes": 9
+    },
+    "chapter": 26,
+    "slot": 7,
+    "pattern": "islands",
+    "seed": 1775700,
+    "moves": 21,
+    "maxWordLength": 6,
+    "finale": true,
+    "recovery": false
+  },
+  {
+    "id": 183,
+    "title": "First Light",
+    "kind": "ice",
+    "objective": {
+      "kind": "ice",
+      "goal": 18
+    },
+    "chapter": 27,
+    "slot": 1,
+    "pattern": "ring",
+    "seed": 1783619,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 184,
+    "title": "Frozen Footsteps",
+    "kind": "ice",
+    "objective": {
+      "kind": "ice",
+      "goal": 18
+    },
+    "chapter": 27,
+    "slot": 2,
+    "pattern": "scatter",
+    "seed": 1791538,
+    "moves": 18,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 185,
+    "title": "Rune Gatherer",
+    "kind": "runes",
+    "objective": {
+      "kind": "runes",
+      "goal": 12
+    },
+    "chapter": 27,
+    "slot": 3,
+    "pattern": "diagonal",
+    "seed": 1799457,
+    "moves": 18,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 186,
+    "title": "Sunken Treasure",
+    "kind": "relics",
+    "objective": {
+      "kind": "relics",
+      "goal": 3
+    },
+    "chapter": 27,
+    "slot": 4,
+    "pattern": "islands",
+    "seed": 1807376,
+    "moves": 18,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 187,
+    "title": "A Longer Spell",
+    "kind": "long",
+    "objective": {
+      "kind": "long",
+      "goal": 4,
+      "minLength": 5
+    },
+    "chapter": 27,
+    "slot": 5,
+    "pattern": "cross",
+    "seed": 1815295,
+    "moves": 18,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 188,
+    "title": "Two Paths",
+    "kind": "long",
+    "objective": {
+      "kind": "long",
+      "goal": 4,
+      "minLength": 5
+    },
+    "chapter": 27,
+    "slot": 6,
+    "pattern": "river",
+    "seed": 1823214,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 189,
+    "title": "The Chapter Gate",
+    "kind": "mixed",
+    "objective": {
+      "kind": "mixed",
+      "ice": 18,
+      "runes": 9
+    },
+    "chapter": 27,
+    "slot": 7,
+    "pattern": "corners",
+    "seed": 1831133,
+    "moves": 21,
+    "maxWordLength": 6,
+    "finale": true,
+    "recovery": false
+  },
+  {
+    "id": 190,
+    "title": "First Light",
+    "kind": "score",
+    "objective": {
+      "kind": "score",
+      "goal": 3950
+    },
+    "chapter": 28,
+    "slot": 1,
+    "pattern": "islands",
+    "seed": 1839052,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 191,
+    "title": "Frozen Footsteps",
+    "kind": "ice",
+    "objective": {
+      "kind": "ice",
+      "goal": 19
+    },
+    "chapter": 28,
+    "slot": 2,
+    "pattern": "cross",
+    "seed": 1846971,
+    "moves": 18,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 192,
+    "title": "Rune Gatherer",
+    "kind": "runes",
+    "objective": {
+      "kind": "runes",
+      "goal": 13
+    },
+    "chapter": 28,
+    "slot": 3,
+    "pattern": "river",
+    "seed": 1854890,
+    "moves": 18,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 193,
+    "title": "Sunken Treasure",
+    "kind": "relics",
+    "objective": {
+      "kind": "relics",
+      "goal": 3
+    },
+    "chapter": 28,
+    "slot": 4,
+    "pattern": "corners",
+    "seed": 1862809,
+    "moves": 18,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 194,
+    "title": "A Longer Spell",
+    "kind": "long",
+    "objective": {
+      "kind": "long",
+      "goal": 4,
+      "minLength": 5
+    },
+    "chapter": 28,
+    "slot": 5,
+    "pattern": "stairs",
+    "seed": 1870728,
+    "moves": 18,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 195,
+    "title": "Two Paths",
+    "kind": "relics",
+    "objective": {
+      "kind": "relics",
+      "goal": 3
+    },
+    "chapter": 28,
+    "slot": 6,
+    "pattern": "ring",
+    "seed": 1878647,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 196,
+    "title": "The Chapter Gate",
+    "kind": "mixed",
+    "objective": {
+      "kind": "mixed",
+      "ice": 19,
+      "runes": 9
+    },
+    "chapter": 28,
+    "slot": 7,
+    "pattern": "scatter",
+    "seed": 1886566,
+    "moves": 21,
+    "maxWordLength": 6,
+    "finale": true,
+    "recovery": false
+  },
+  {
+    "id": 197,
+    "title": "First Light",
+    "kind": "runes",
+    "objective": {
+      "kind": "runes",
+      "goal": 13
+    },
+    "chapter": 29,
+    "slot": 1,
+    "pattern": "corners",
+    "seed": 1894485,
+    "moves": 19,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": true
+  },
+  {
+    "id": 198,
+    "title": "Frozen Footsteps",
+    "kind": "ice",
+    "objective": {
+      "kind": "ice",
+      "goal": 19
+    },
+    "chapter": 29,
+    "slot": 2,
+    "pattern": "stairs",
+    "seed": 1902404,
+    "moves": 18,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 199,
+    "title": "Rune Gatherer",
+    "kind": "runes",
+    "objective": {
+      "kind": "runes",
+      "goal": 13
+    },
+    "chapter": 29,
+    "slot": 3,
+    "pattern": "ring",
+    "seed": 1910323,
+    "moves": 18,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false
+  },
+  {
+    "id": 200,
+    "title": "The Viking Legend",
+    "kind": "relics",
+    "objective": {
+      "kind": "relics",
+      "goal": 3
+    },
+    "chapter": 29,
+    "slot": 4,
+    "pattern": "scatter",
+    "seed": 1918242,
+    "moves": 21,
+    "maxWordLength": 6,
+    "finale": true,
+    "recovery": false
+  }
+]

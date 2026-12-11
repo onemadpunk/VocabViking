@@ -1,0 +1,36 @@
+name: Deploy VocabViking to GitHub Pages
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  test-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm run check
+      - run: npm test
+      - name: Prepare game files
+        run: |
+          mkdir _site
+          cp achievements.js expedition.js ship-style.js wordbook.js finale-art.js adventure.css index.html game.css game-responsive.css journey.css campaign.css word-feedback.css word-feedback.js game.js gameplay.js campaign.js campaign-boards.js swap-engine.js journey.js words.js sw.js manifest.webmanifest _site/
+          cp -r assets icons _site/
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@v4

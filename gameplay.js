@@ -1,0 +1,147 @@
+import { WORDS,STARTER_WORDS } from './words.js';
+import {COLS,ROWS,CELLS,MODES,adjacent,swap,findWords,collapse,scoreMatches,letterValue,randomLetter,feedback} from './swap-engine.js';
+import {levelDefinition,layoutCells,seededRandom,CAMPAIGN_VERSION} from './campaign.js';
+import {CAMPAIGN_BOARDS} from './campaign-boards.js';
+export {COLS,ROWS,CELLS,MODES,adjacent,swap,findWords,collapse,scoreMatches,letterValue,randomLetter,feedback};
+const COMMON=[...new Set([...STARTER_WORDS,'FROST','FLAME','LAVA','POOL','STEAM','SHORE','SHELL','SNOW','SILVER','HAMMER','FOREST','WINTER','SUMMER','DRAGON','ISLAND','FROZEN','SHIELD','SAIL','OARS','GEM','ICE','WARM','COLD'])].filter(w=>WORDS.has(w));
+function weakSpots(word){
+  const parts=[];for(let start=0;start<word.length-2;start++)for(let end=start+3;end<=word.length;end++)if(WORDS.has(word.slice(start,end)))parts.push([start,end]);
+  return [...word].map((_,i)=>i).filter(i=>parts.every(([start,end])=>i>=start&&i<end));
+}
+export function findMoves(board,limit=Infinity,specials={}){
+  const moves=[];
+  for(let a=0;a<CELLS;a++)for(const b of [a+1,a+COLS])if(adjacent(a,b)&&board[a]!=='#'&&board[b]!=='#'&&(board[a]!==board[b]||(specials[a]&&specials[b]))){
+    const combo=!!(specials[a]&&specials[b]),matches=findWords(swap(board,a,b)).filter(m=>m.indices.includes(a)||m.indices.includes(b));
+    if(matches.length||combo){moves.push({a,b,matches,combo});if(moves.length>=limit)return moves;}
+  }
+  return moves;
+}
+export function findMove(board,min=3,specials={}){return findMoves(board,1,specials)[0]||null;}
+export function makeBoard(level=1,rng=Math.random,options={}){
+  const def=levelDefinition(level),tokens=new Set(options.relics||[]),fallback=seededRandom(def.seed^0xCA7);
+  for(let attempt=0;attempt<180;attempt++){
+    const random=attempt<100?rng:fallback,board=Array.from({length:CELLS},()=>randomLetter(random)),locked=new Set(tokens),patterns=[];
+    tokens.forEach(i=>board[i]='#');
+    const pool=COMMON.filter(w=>w.length>=3&&w.length<=def.maxWordLength&&weakSpots(w).length);
+    const vertical=(level+attempt)%2===0;
+    for(let band=0;band<3;band++){
+      let planted=false;
+      for(let tries=0;tries<30&&!planted;tries++){
+        const teachingPool=def.kind==='long'&&band<2?pool.filter(w=>w.length>=def.objective.minLength):pool;
+        const word=teachingPool[Math.floor(random()*teachingPool.length)],spots=weakSpots(word),spot=spots[Math.floor(random()*spots.length)];
+        const start=Math.floor(random()*((vertical?ROWS:COLS)-word.length+1));
+        const line=band*3,indices=[...word].map((_,i)=>vertical?(start+i)*COLS+line:line*COLS+start+i);
+        const a=indices[spot],b=vertical?a+(line===6?-1:1):a+COLS;
+        if(indices.some(i=>tokens.has(i))||tokens.has(b)||locked.has(b)||indices.some(i=>locked.has(i)))continue;
+        indices.forEach((i,j)=>{board[i]=word[j];locked.add(i);});
+        board[b]=word[spot];locked.add(b);let wrong=randomLetter(random);if(wrong===board[b])wrong=board[b]==='X'?'Z':'X';board[a]=wrong;
+        patterns.push({a,b,word});planted=true;
+      }
+    }
+    if(patterns.length<3)continue;
+    // Repair accidental words without disturbing any of the three intended swaps.
+    for(let repair=0;repair<24;repair++){
+      const matches=findWords(board);if(!matches.length)break;
+      let changed=false;for(const match of matches){const cells=match.indices.filter(i=>!locked.has(i));if(cells.length){board[cells[Math.floor(random()*cells.length)]]=randomLetter(random);changed=true;}}
+      if(!changed)break;
+    }
+    if(findWords(board).length)continue;
+    if(patterns.every(p=>findWords(swap(board,p.a,p.b)).some(m=>m.word===p.word)))return board;
+  }
+  throw new Error(`Could not construct a quiet, playable board for level ${level}`);
+}
+export function newGame(level=1,mode='family'){
+  if(!MODES[mode])mode='family';const def=levelDefinition(level),objective=def.objective;
+  const ice=Array(CELLS).fill(0),runes=Array(CELLS).fill(false),relics=[];
+  const count=objective.ice??(def.kind==='ice'?objective.goal:0),runeCount=objective.runes??(def.kind==='runes'?objective.goal:0);
+  const cells=layoutCells(def,count+runeCount);cells.slice(0,count).forEach((i,j)=>ice[i]=(def.chapter>7&&mode!=='gentle'&&j%4===0)?2:1);cells.slice(count).forEach(i=>runes[i]=true);
+  if(def.kind==='relics')for(let i=0;i<objective.goal;i++)relics.push((def.chapter<3?5:2)*COLS+[2,5,0][i]);
+  const goals=def.kind==='mixed'?[{kind:'ice',goal:ice.reduce((a,b)=>a+b,0)},{kind:'runes',goal:runeCount}]:
+    def.kind==='ice'?[{kind:'ice',goal:ice.reduce((a,b)=>a+b,0)}]:
+    [{...objective,minLength:def.kind==='long'&&mode==='gentle'?4:objective.minLength}];
+  if(def.kind==='score')goals[0].goal=Math.round(goals[0].goal*(mode==='gentle'?.8:mode==='challenge'?1.25:1));
+  const target=def.kind==='score'?goals[0].goal:900+Math.floor((def.id-1)/7)*45;
+  const board=CAMPAIGN_BOARDS[def.id-1]?.split('')||makeBoard(def.id,seededRandom(def.seed),{relics});
+  return {version:3,campaignVersion:CAMPAIGN_VERSION,level:def.id,mode,board,score:0,target,moves:def.moves+(mode==='gentle'?6:mode==='challenge'?-2:0),charge:0,hints:mode==='gentle'?5:3,shuffles:2,smashes:0,found:[],bestCascade:0,status:'playing',objectives:goals,progress:{ice:0,runes:0,relics:0,long:0},ice,runes,specials:{},specialsTriggered:0,forgeDirection:'row',stats:{directLong:0,directFive:0,deliberateWords:0,powerCombos:0,forged:0,movesUsed:0}};
+}
+export function upgradeGame(game){
+  if(game.version===2){return {...game,version:3,campaignVersion:0,objectives:[{kind:'score',goal:game.target}],progress:{ice:0,runes:0,relics:0,long:0},ice:Array(CELLS).fill(0),runes:Array(CELLS).fill(false),specials:{},specialsTriggered:0};}
+  return game;
+}
+export function objectiveValue(game,goal){return goal.kind==='score'?game.score:game.progress?.[goal.kind]||0;}
+export function goalComplete(game){return game.objectives.every(goal=>objectiveValue(game,goal)>=goal.goal);}
+export function objectiveLabel(goal){return {score:`Score ${goal.goal.toLocaleString()} points`,ice:`Crack ${goal.goal} ice layers`,runes:`Unearth ${goal.goal} runes`,relics:`Land ${goal.goal} treasure${goal.goal===1?'':' chests'}`,long:`Make ${goal.goal} words of ${goal.minLength}+ letters`}[goal.kind];}
+export function objectiveSummary(game){return game.objectives.map(goal=>`${objectiveLabel(goal)} · ${Math.min(goal.goal,objectiveValue(game,goal))}/${goal.goal}`).join(' + ');}
+export function objectivePercent(game){return game.objectives.reduce((sum,goal)=>sum+Math.min(1,objectiveValue(game,goal)/goal.goal),0)/game.objectives.length*100;}
+export function swapGame(game,a,b){
+  const next={...game,board:swap(game.board,a,b),specials:{...game.specials}};
+  const x=next.specials[a],y=next.specials[b];delete next.specials[a];delete next.specials[b];if(x)next.specials[b]=x;if(y)next.specials[a]=y;return next;
+}
+function neighbours(i){return [i-1,i+1,i-COLS,i+COLS].filter(j=>adjacent(i,j));}
+export function specialArea(index,type){
+  const row=Math.floor(index/COLS),col=index%COLS;
+  return Array.from({length:CELLS},(_,i)=>i).filter(i=>type==='row'?Math.floor(i/COLS)===row:type==='column'?i%COLS===col:Math.abs(Math.floor(i/COLS)-row)<=1&&Math.abs(i%COLS-col)<=1);
+}
+function carrySpecials(specials,drops){const next={};for(const drop of drops)if(!drop.isNew&&specials[drop.from])next[drop.to]=specials[drop.from];return next;}
+export function applyClear(game,matches=[],chain=1,rng=Math.random,options={}){
+  const next={...game,board:[...game.board],progress:{...game.progress},ice:[...game.ice],runes:[...game.runes],specials:{...game.specials},found:[...game.found],stats:{directLong:0,directFive:0,deliberateWords:0,powerCombos:0,forged:0,movesUsed:0,...game.stats}};
+  if(chain===1&&options.deliberate){next.stats.deliberateWords+=matches.length;next.stats.directLong+=matches.filter(m=>m.word.length>=4).length;next.stats.directFive+=matches.filter(m=>m.word.length>=5).length;}
+  const cleared=new Set([...matches.flatMap(m=>m.indices),...(options.forced||[])]),triggered=[];
+  const queue=[...cleared];for(let cursor=0;cursor<queue.length;cursor++){
+    const i=queue[cursor],type=game.specials[i];if(!type||triggered.includes(i))continue;triggered.push(i);
+    for(const target of specialArea(i,type))if(!cleared.has(target)){cleared.add(target);queue.push(target);}
+  }
+  const hitIce=new Set([...cleared].flatMap(i=>[i,...neighbours(i)]));
+  for(const i of hitIce)if(next.ice[i]>0){next.ice[i]--;next.progress.ice++;}
+  for(const i of cleared)if(next.runes[i]&&next.ice[i]===0){next.runes[i]=false;next.progress.runes++;}
+  next.found.push(...matches.map(m=>m.word));next.bestCascade=Math.max(next.bestCascade,matches.length?chain:0);
+  next.charge=Math.min(5,next.charge+matches.length);if(matches.some(m=>m.word.length>=6))next.charge=5;
+  const longGoal=next.objectives.find(g=>g.kind==='long');if(longGoal)next.progress.long+=matches.filter(m=>m.word.length>=longGoal.minLength).length;
+  for(const i of cleared)delete next.specials[i];
+  const created=[];
+  if(options.createSpecials!==false)for(const match of matches){
+    if(match.word.length<4||match.word.length>=6)continue;
+    const preferred=(options.anchors||[]).filter(i=>match.indices.includes(i));
+    const anchor=[...preferred,...[...match.indices].reverse()].find(i=>!game.specials[i]&&!created.some(c=>c.index===i));if(anchor===undefined)continue;
+    const type=match.word.length>=5?'blast':game.forgeDirection||(match.direction==='down'?'column':'row');
+    next.specials[anchor]=type;cleared.delete(anchor);created.push({index:anchor,type});
+  }
+  // Relics survive explosions and are collected only by landing at the bottom.
+  for(const i of cleared)if(game.board[i]==='#')cleared.delete(i);
+  const removed=[...cleared],fall=collapse(next.board,removed,rng);next.board=fall.board;next.specials=carrySpecials(next.specials,fall.drops);
+  let drops=fall.drops,collected=0;
+  const landed=Array.from({length:COLS},(_,col)=>(ROWS-1)*COLS+col).filter(i=>next.board[i]==='#');
+  if(landed.length){
+    collected=landed.length;const second=collapse(next.board,landed,rng);next.board=second.board;next.specials=carrySpecials(next.specials,second.drops);
+    const previous=new Map(drops.map(d=>[d.to,d]));drops=second.drops.map(d=>{const prior=d.isNew?null:previous.get(d.from);const from=prior?.from??d.from;return {...d,from,isNew:d.isNew||!!prior?.isNew,distance:(d.to-from)/COLS};});
+    next.progress.relics+=collected;
+  }
+  next.specialsTriggered+=triggered.length;
+  const points=scoreMatches(matches,chain)+(options.bonus||0)+triggered.length*80+collected*150;
+  next.stats.forged+=created.length;
+  next.score+=points;
+  return {game:next,removed,triggered,created,points,drops,collected};
+}
+export function refreshBoard(game,rng=Math.random){
+  const relics=game.board.map((l,i)=>l==='#'?i:-1).filter(i=>i>=0);
+  return {...game,board:makeBoard(game.level,rng,{relics})};
+}
+export function bestMove(game){
+  const candidates=findMoves(game.board,30,game.specials);let best=null,bestScore=-Infinity;
+  for(const move of candidates){
+    const switched=swapGame(game,move.a,move.b),cells=new Set(move.matches.flatMap(m=>m.indices));let value=scoreMatches(move.matches)/50+(move.combo?35:0);
+    for(const i of cells){if(game.runes[i])value+=12;for(const j of [i,...neighbours(i)])if(game.ice[j])value+=3;}
+    if(game.objectives.some(g=>g.kind==='relics'))for(let i=0;i<CELLS;i++)if(switched.board[i]==='#')value+=[...cells].filter(j=>j%COLS===i%COLS&&j>i).length*10;
+    const longGoal=game.objectives.find(g=>g.kind==='long');if(longGoal)value+=move.matches.filter(m=>m.word.length>=longGoal.minLength).length*25;
+    if(value>bestScore){bestScore=value;best=move;}
+  }
+  return best;
+}
+export function validSave(g){
+  const base=g&&[2,3].includes(g.version)&&!!MODES[g.mode]&&Number.isInteger(g.level)&&g.level>0&&g.level<10000&&Array.isArray(g.board)&&g.board.length===CELLS&&g.board.every(l=>typeof l==='string'&&/^[A-Z#]$/.test(l))&&['score','target','moves','charge','hints','shuffles','smashes','bestCascade'].every(k=>Number.isFinite(g[k])&&g[k]>=0)&&Array.isArray(g.found)&&g.found.every(w=>typeof w==='string'&&/^[A-Z]+$/.test(w))&&['playing','won','lost'].includes(g.status);
+  if(!base||g.version===2)return !!base;
+  if(g.daily&&(!/^\d{4}-\d{2}-\d{2}$/.test(g.daily.date)||!Number.isFinite(Date.parse(g.daily.date))||new Date(g.daily.date).toISOString().slice(0,10)!==g.daily.date||!Number.isInteger(g.daily.rngState)||g.daily.rngState<0||g.daily.rngState>4294967295||typeof g.daily.title!=='string'||!/^[A-Z ]{1,40}$/.test(g.daily.title)))return false;
+  if(g.forgeDirection&&!['row','column'].includes(g.forgeDirection))return false;
+  if(g.stats&&!['directLong','directFive','deliberateWords','powerCombos','forged','movesUsed'].every(k=>Number.isSafeInteger(g.stats[k])&&g.stats[k]>=0))return false;
+  return Array.isArray(g.objectives)&&g.objectives.length>0&&g.objectives.every(o=>['score','ice','runes','relics','long'].includes(o.kind)&&Number.isFinite(o.goal)&&o.goal>0&&(o.kind!=='long'||Number.isInteger(o.minLength)&&o.minLength>=3))&&g.progress&&['ice','runes','relics','long'].every(k=>Number.isFinite(g.progress[k])&&g.progress[k]>=0)&&Array.isArray(g.ice)&&g.ice.length===CELLS&&g.ice.every(n=>Number.isInteger(n)&&n>=0&&n<=2)&&Array.isArray(g.runes)&&g.runes.length===CELLS&&g.runes.every(n=>typeof n==='boolean')&&g.specials&&Object.entries(g.specials).every(([i,type])=>/^\d+$/.test(i)&&Number(i)<CELLS&&['row','column','blast'].includes(type))&&Number.isFinite(g.specialsTriggered)&&g.specialsTriggered>=0;
+}

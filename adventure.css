@@ -1,0 +1,51 @@
+.adventure-hub{display:flex;gap:9px;justify-content:center;margin:10px auto 0;max-width:440px;position:relative;z-index:5}
+.adventure-hub button{display:flex;align-items:center;gap:8px;text-align:left;min-width:0;border:1px solid #d1ac68;border-radius:12px;background:linear-gradient(120deg,#244d66f2,#152e49f2);box-shadow:0 3px #081f34;color:#fff0bc;padding:7px 11px;flex:1}
+.adventure-hub img{width:35px;height:39px;object-fit:contain;filter:drop-shadow(0 2px 3px #071c36)}
+.adventure-hub span{min-width:0}.adventure-hub b,.adventure-hub small,.adventure-hub em{display:block;font-style:normal}
+.adventure-hub small{font-size:7px;letter-spacing:.8px;color:#93dfe4}.adventure-hub b{font-size:11px;margin:3px 0}.adventure-hub em{font-size:9px;color:#d0dfdc}
+.daily-launch>strong{font-size:30px;color:#cfa9ff;text-shadow:0 0 14px #ad7bff}
+.trail-world{top:142px;height:374px}
+@media(min-width:671px){.adventure-hub{position:absolute;right:20px;top:45px;width:185px;flex-direction:column;margin:0}.adventure-hub button{flex:auto;min-height:54px}}
+@media(min-width:671px) and (max-width:900px){.adventure-hub{right:10px;width:145px}.adventure-hub b{font-size:10px}.adventure-hub em{font-size:8px}.adventure-hub img{width:28px}}
+.play-tools{display:flex;gap:6px;margin:8px 0 0}
+.play-tools button{flex:1;font-size:10px;font-weight:900;padding:7px 4px;border:1px solid #819b9b;border-radius:8px;background:#163c53;color:#d8eee9;white-space:nowrap}
+.play-tools button:first-child{color:#ffe199;border-color:#bd9a54}.play-tools button[aria-pressed=true]{background:#5b3b79;border-color:#d8b5ff;color:#fff}
+.plan-note{font-size:10px;line-height:1.5;color:#dcbbff;margin:7px 0 0;min-height:30px}
+.stone.forge-option{outline:2px solid #ffd568;outline-offset:1px;z-index:5}.stone.forge-option:after{content:attr(data-forge);position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);background:#24314d;border:1px solid #ffe195;border-radius:4px;color:#fff2c0;font-size:6px;font-weight:900;line-height:1.2;padding:2px;max-width:115%;overflow:hidden;text-shadow:none;z-index:6}
+.mastery-list{list-style:none;margin:12px 0;padding:0;text-align:left;display:grid;gap:8px}
+.mastery-list li{display:flex;gap:10px;align-items:center;padding:10px 11px;background:#0c2a40;border:1px solid #537282;border-radius:10px;color:#b7c9d2;font-size:12px;line-height:1.4}
+.mastery-list li>b{min-width:38px;color:#8a9da5;font-size:16px;letter-spacing:-2px}.mastery-list li small{display:block;color:#89b3c3;font-size:10px;margin-top:4px}.mastery-list li.done{border-color:#79c79f;background:#1c4949;color:#edffdc}.mastery-list li.done>b{color:#ffe078}
+.lesson-tip{border-left:3px solid #d1b06c;padding:10px 12px;background:#17364b;border-radius:4px}
+#result-dialog .result-score{margin:10px 0}#result-dialog .mastery-list{margin-bottom:18px}#result-dialog .mastery-list li{padding:8px;font-size:11px}
+.finale-card{display:flex;align-items:center;gap:9px;min-height:89px;margin:8px 0;border:2px solid #ccac6d;border-radius:13px;background:linear-gradient(110deg,#183a54,#372e57);box-shadow:0 4px #10273d;overflow:hidden;position:relative}
+.finale-card:after{content:'';position:absolute;bottom:0;left:0;width:var(--boss-progress,0%);height:3px;background:#86faff;box-shadow:0 0 12px #86faff;transition:width .5s}
+#finale-art{width:110px;flex-shrink:0}#finale-art svg{display:block;width:100%;overflow:visible;filter:drop-shadow(0 3px 5px #071b31)}
+.finale-copy{padding:8px 9px 8px 0;min-width:0}.finale-copy>small{font-size:6px;letter-spacing:.6px;color:#bfa6eb}.finale-copy>b{display:block;font:400 17px var(--title);color:#ffe29b;margin:3px 0}.finale-copy p{margin:2px 0;font-size:9px;line-height:1.4;color:#c8e4ea}.finale-seals{display:flex;gap:8px;margin-top:5px}.finale-seals span{color:#52667d;font-size:17px;font-weight:900}.finale-seals .lit{color:#affff0;text-shadow:0 0 9px #79f5f8}
+.gate-left,.gate-right,.sea-guardian,.boss-rune{transition:transform 1s,opacity 1s,filter .5s}.finale-card.awakening .boss-rune{filter:drop-shadow(0 0 6px #c7fff7)}.finale-card.defeated .gate-left{transform:translateX(-45px) rotate(-12deg);opacity:.25}.finale-card.defeated .gate-right{transform:translateX(45px) rotate(12deg);opacity:.25}.finale-card.defeated .sea-guardian{transform:translateY(85px);opacity:0}.finale-card.defeated .lava-crack{stroke:#9dfce6;filter:drop-shadow(0 0 6px #c4fff4)}.final-strike>div{font-size:32px}.final-strike>div strong{font-size:55px}
+.daily-reward-art{display:block;width:200px;height:140px;object-fit:contain;margin:-5px auto}.daily-collection{font-size:13px;font-weight:900;color:#ffe39a;background:#15364b;border:1px solid #ab965e;border-radius:10px;padding:12px;text-align:center}.daily-rules{font-size:11px!important}#daily-result{margin-bottom:15px;padding:10px;border:1px solid #64898d;border-radius:10px}#daily-result summary{font-size:11px;color:#aeedee;cursor:pointer}#daily-result label{display:block;font-size:10px;margin-top:10px}#daily-share-text{width:100%;max-width:100%;padding:9px;margin:7px 0;background:#102e44;color:#e0ede5;border:1px solid #507786;border-radius:7px;font:11px/1.5 'Trebuchet MS',sans-serif;resize:vertical}
+.ship-style-options{margin:15px 0}.ship-style-options fieldset{border:1px solid #6b8791;border-radius:11px;padding:10px;display:flex;gap:6px;margin-bottom:12px}.ship-style-options legend{font-size:10px;color:#a1dcd9;padding:0 5px}.ship-style-options button{flex:1;min-width:0;background:#17374e;border:1px solid #6a8792;border-radius:7px;padding:9px 5px;color:#e6e4c6}.ship-style-options button>b{display:block;font-size:10px}.ship-style-options button small{display:block;font-size:8px;margin-top:5px;color:#9dc6cd}.ship-style-options button[aria-pressed=true]{border-color:#ffe08a;background:#3a514f}.ship-style-options button:disabled{opacity:.5}
+.discovery-log #found-words button{border:1px solid #927f55;background:#244359;color:#ffe4ac;border-radius:6px;padding:5px 7px;font-size:11px;font-weight:900}.recap-word-list button{border:0;background:none;color:inherit;padding:0;font-weight:900}.recap-word-list em{display:block;max-width:260px;font:normal 11px/1.5 'Trebuchet MS',sans-serif;color:#c2d8df;margin-top:6px}.recap-word-list span:has(em){flex-basis:100%}
+#word-form label{display:block;font-size:12px;color:#b9d5da;margin-bottom:8px}#word-form>div{display:flex;gap:7px}#word-search{width:100%;min-width:0;flex:1;background:#102e44;border:1px solid #779da4;border-radius:9px;color:#fff;padding:10px;text-transform:uppercase}#word-form button{margin:0;font-size:14px;padding:10px}#word-name{margin:24px 0 5px;color:#ffdf91;letter-spacing:2px}#word-values{font-size:11px}
+@media(max-width:670px){.adventure-hub{max-width:calc(100% - 28px);gap:7px;margin-top:8px}.adventure-hub button{padding:6px 7px;gap:5px}.adventure-hub b{font-size:9px}.adventure-hub small{font-size:6px;letter-spacing:.3px}.adventure-hub em{font-size:8px}.adventure-hub img{width:29px;height:34px}.daily-launch>strong{font-size:24px}.trail-world{top:195px;height:365px}.play-tools{margin-top:7px;gap:5px}.play-tools button{font-size:9px;padding:6px 3px}.finale-card{min-height:78px}#finale-art{width:85px}.finale-copy>b{font-size:15px}.finale-copy p{font-size:8px}.finale-copy>small{font-size:5px}.finale-seals{gap:7px;margin-top:2px}.finale-seals span{font-size:14px}.final-strike>div strong{font-size:39px}#expedition-dialog{padding:30px 20px 23px}#expedition-dialog h2{font-size:29px}.mastery-list li{font-size:11px}.mastery-list li small{font-size:9px}.recap-word-list em{max-width:220px}}
+@media(prefers-reduced-motion:reduce){.finale-card:after,.gate-left,.gate-right,.sea-guardian,.boss-rune{transition:none}}
+@media(max-width:670px){
+  .topbar{padding-top:8px;padding-bottom:3px}
+  .level-banner{margin-bottom:5px;gap:20px}.level-banner h1{font-size:26px}.level-banner>div>span{font-size:8px}
+  .score-hud{padding-top:6px;padding-bottom:6px}.move-orb{width:50px;height:50px}.move-orb strong{font-size:27px}.score-goal .score-line>strong{font-size:25px}.score-line{margin-bottom:6px}.level-seal{height:48px;min-width:40px}.level-seal strong{font-size:24px}
+  .game-feedback .game-message{min-height:32px;padding-top:6px;padding-bottom:3px;font-size:9px}
+  .power-icon{width:45px;height:45px;font-size:27px}.power-bar{margin-top:4px}
+  .map-screen{min-height:740px}
+  .trail-world{top:285px;height:300px;z-index:3}
+  .longship-dock{top:219px;left:15px;right:15px;bottom:auto;width:auto;height:59px;display:grid;grid-template-columns:64px 1fr 1fr;grid-template-rows:15px 14px 12px;gap:1px 8px;padding:7px 10px;text-align:left;z-index:4}
+  .longship-dock>img{grid-column:1;grid-row:1 / 4;width:64px;height:48px;margin:-3px 0}
+  .longship-dock .dock-title{grid-column:2;grid-row:1;font-size:10px}.longship-dock>strong{grid-column:2;grid-row:2;font-size:8px;margin:0}
+  .longship-dock .navigation-rune-count{grid-column:3;grid-row:1 / 3;align-self:center;font-size:8px}.longship-dock .ship-chapter-track{grid-column:2 / 4;grid-row:3;width:100%;margin:3px 0;height:4px}.longship-dock>small{display:none}
+  .map-hero{z-index:2}
+  .bonus-stop{left:60%;right:auto;top:245px;bottom:auto;width:114px;height:60px;transform:none;padding:5px 7px}.bonus-stop>span{font-size:23px}.bonus-stop>b{font-size:9px}.bonus-stop>small{font-size:6px;margin-top:3px}
+  .finale-card{min-height:36px;height:36px;gap:5px;margin:5px 0}
+  #finale-art{width:46px}#finale-art svg{height:31px}
+  .finale-copy{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:3px 7px 3px 0;flex:1}
+  .finale-copy>small,.finale-copy>p{display:none}.finale-copy>b{font-size:12px;margin:0;line-height:1.2;max-width:150px}.finale-seals{gap:4px;margin:0}.finale-seals span{font-size:12px}
+  .puzzle-zone:has(.finale-card:not([hidden])) #quest-title{display:none}
+  .puzzle-zone:has(.finale-card:not([hidden])) .level-banner{margin-bottom:3px}
+}
