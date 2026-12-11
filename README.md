@@ -2,6 +2,8 @@
 
 A browser-first word game for desktop and Android. Swap adjacent letter stones to make English words across or down; stones glow, shatter and fall into cascades. A Viking heroine powers a row-and-column smash, with a trail between levels and five-letter rune-riddle bonus stops.
 
+**[Play VocabViking](https://onemadpunk.github.io/VocabViking/)** in your browser, or open the same link on Android to install it.
+
 ## Play locally
 
 Node 22 or newer. No dependencies or installation required.
@@ -53,7 +55,7 @@ The repository is [onemadpunk/VocabViking](https://github.com/onemadpunk/VocabVi
 
 Publishing is a separate, manual action. In **Settings → Pages**, select **GitHub Actions** as the publishing source. Then run **Deploy VocabViking to GitHub Pages** from the repository's **Actions** tab. This tests the game and publishes only the runtime files, assets and icons. All asset URLs are relative, so a project subdirectory works. No backend, secrets or build step are needed.
 
-The first upload stores the game in the private repository; it does not publish the browser game. See [GitHub's workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+The repository is public and the game is live at **https://onemadpunk.github.io/VocabViking/**. GitHub Pages uses the Actions source with HTTPS enabled. The initial deployment passed all 52 tests; a live word swap, scoring and artwork loading were also checked. Future game releases use the same manual publishing action. See [GitHub's workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
 ## Verification
 
