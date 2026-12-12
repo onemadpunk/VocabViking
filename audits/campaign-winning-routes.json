@@ -1,0 +1,44 @@
+{
+  "verified": 1200,
+  "total": 1200,
+  "summary": {
+    "classic/gentle": {
+      "verified": 200,
+      "total": 200,
+      "swaps": 627,
+      "vibes": 99
+    },
+    "classic/family": {
+      "verified": 200,
+      "total": 200,
+      "swaps": 997,
+      "vibes": 225
+    },
+    "classic/challenge": {
+      "verified": 200,
+      "total": 200,
+      "swaps": 1203,
+      "vibes": 261
+    },
+    "compact/gentle": {
+      "verified": 200,
+      "total": 200,
+      "swaps": 566,
+      "vibes": 85
+    },
+    "compact/family": {
+      "verified": 200,
+      "total": 200,
+      "swaps": 856,
+      "vibes": 198
+    },
+    "compact/challenge": {
+      "verified": 200,
+      "total": 200,
+      "swaps": 1018,
+      "vibes": 224
+    }
+  },
+  "errors": [],
+  "note": "Existence of a legal winning route from each shipped campaign opening, using the actual persisted refill sequence and available/earned boosters. Other choices can still run out of moves. Android hardware and human difficulty are not established by this replay."
+}

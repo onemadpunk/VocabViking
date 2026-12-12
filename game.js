@@ -244,7 +244,7 @@ async function settle(matches,firstOptions={},openingWaves=[]){
     $('.board-frame').classList.add('viking-vibes');tone('smash');await pause(650);
     game=refreshBoard(game,runRandom(game));$('.board-frame').classList.remove('viking-vibes');
     renderBoard(Array.from({length:gridFor(game).cells},(_,to)=>({to,distance:gridFor(game).rows,isNew:true})));updateHud();save();
-    showMovePreview('VIKING VIBES!','Familiar words restored · no move or booster used');await pause(1600);
+    showMovePreview('VIKING VIBES!','Quest-progress words restored · no move or booster used');await pause(1600);
   }
   if(lastRaid.length){
     updateRecap();const summary=raidSummary(lastRaid);
@@ -268,9 +268,9 @@ async function attemptSwap(a,b){
 }
 function choose(index){
   if(busy||game.status!=='playing')return;
+  if(smashArmed){performSmash(index);return;}
   if(game.board[index]==='#'){selected=null;paintSelection();showTreasureHelp();return;}
   clearTimeout(calloutTimer);$('#combo-callout').classList.remove('show');
-  if(smashArmed){performSmash(index);return;}
   if(selected===index){selected=null;hideMovePreview();paintSelection();return;}
   if(selected!==null&&adjacent(selected,index,game)){attemptSwap(selected,index);return;}
   selected=index;if(!hinted.includes(index)){hinted=[];showMovePreview(`${game.board[index]} SELECTED`,'Tap a touching letter to swap with it','Above, below, left or right · or swipe in that direction');}tone();paintSelection();message(hinted.length?'Now choose the other glowing stone to make the word shown above.':'Now choose a neighbour above, below, left or right.');

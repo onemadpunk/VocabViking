@@ -1,5 +1,5 @@
 {
-  "note": "One deterministic heuristic playthrough per level and difficulty. This is a regression/balance sample, not proof of human solvability or difficulty.",
+  "note": "Historical sample before Version 22: one deterministic heuristic playthrough per level and difficulty, not proof of human solvability or difficulty. Current winning-route verification is in campaign-winning-routes.json.",
   "summary": {
     "classic": {
       "gentle": {

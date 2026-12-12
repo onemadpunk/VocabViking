@@ -32,5 +32,7 @@ test('a legacy board with only short swaps is repaired without spending moves or
   const updated=upgradeGame(game);
   assert.equal(updated.score,430);assert.equal(updated.moves,9);assert.deepEqual(updated.progress,game.progress);assert.deepEqual(updated.ice,game.ice);
   assert.equal(updated.board.filter(letter=>letter==='#').length,1);assert.equal(wordsFor(updated).length,0);assert.ok(findMoves(updated.board,3,updated.specials,4).length>=3);
-  game.mode='gentle';assert.deepEqual(upgradeGame(game).board,game.board);
+  game.mode='gentle';const gentle=upgradeGame(game);assert.equal(gentle.score,430);assert.equal(gentle.moves,9);assert.deepEqual(gentle.progress,game.progress);
+  // CAT elsewhere is insufficient: this treasure quest also needs a way to lower its chest.
+  assert.ok(findMoves(gentle.board,1,gentle.specials,3).length);
 });

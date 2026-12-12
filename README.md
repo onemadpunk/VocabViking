@@ -72,6 +72,7 @@ The repository is public and the game is live at **https://onemadpunk.github.io/
 ```sh
 npm run check
 npm test
+npm run verify:campaign
 ```
 
 Campaign tests verify all 200 openings, all 1,200 board-size/level/difficulty configurations, objective accounting, charged-rune chains, treasure gravity, legacy saves and the final quest. Engine tests check word detection, legal swaps, gravity, cascade scoring, duplicate-letter riddle clues, save validation and hundreds of playable initial boards. Journey tests cover earned and spent runes, replay rewards, reloads, legacy saves, chapter crossings and all ship restoration stages. The offline checks verify that every cached resource exists.
@@ -84,7 +85,9 @@ Campaign source and checks:
 - `node scripts/build-campaign.mjs`: regenerates and validates all 200 openings.
 - `node scripts/audit-campaign.mjs`: runs one seeded heuristic playthrough per board size/level/difficulty and writes `audits/campaign-simulation.json`.
 
-The recorded automated sample completed all 1,200 board-size/level/mode runs without runtime errors. Classic wins: 199/200 gentle, 198/200 family, 166/200 challenge. Compact wins: 200/200 gentle, 199/200 family, 170/200 challenge. All first twenty levels were completed in gentle/family and compact challenge; the classic challenge bot missed levels 2, 11 and 17. The bot uses full board knowledge, a fixed refill sample and an objective heuristic; its misses and wins are not proof of human solvability or difficulty.
+`campaign-routes.js` records a legal winning route for every one of the 1,200 campaign configurations. Campaign refills use a persisted random state, so reloading retains the same sequence. `npm run verify:campaign` independently replays the recorded swaps and available/earned boosters, checking opening and final state fingerprints and completion within the move allowance. Both CI and publishing require this replay to pass. Results are in `audits/campaign-winning-routes.json`. This proves that a winning route exists from each shipped opening; other choices can still exhaust the moves. It does not establish human difficulty or cover every possible intermediate board. `audits/campaign-simulation.json` is an older heuristic sample, not the current solvability check.
+
+After changing gameplay, regenerate routes with `node scripts/build-campaign-routes.mjs <layout> <mode>` for each combination of `classic` / `compact` and `gentle` / `family` / `challenge`, then run `node scripts/merge-campaign-routes.mjs` and `npm run verify:campaign`. The builder searches refill seeds using legal play; it cannot bypass objectives, buy boosters or invent extra moves. Its six intermediate `audits/routes-*.json` files are local generation outputs, not release assets.
 
 Adventure tests cover star thresholds, deliberate-swap accounting, combo geometry, the first ten teaching boards, daily seed/refill reproducibility, saved collections, campaign separation, rewards and offline cosmetic assets.
 
@@ -112,9 +115,9 @@ Treasure has a downward marker, first-encounter instructions and tappable help: 
 
 The full accepted dictionary remains available for swaps and cascades, including uncommon words. A separate hand-reviewed everyday vocabulary drives planned openings, hints and smart refills. Every one of the 1,200 fixed openings has at least three familiar-word swaps. Hints prefer a familiar-word move over an obscure-only move. The board counter reports familiar swaps as a subset of all playable swaps.
 
-Smart refills aim for two familiar choices, modifying only newly falling letters and preserving surviving tiles, powers and terrain. Real automatic matches continue to cascade. At the eight-wave safety limit, incoming letters are chosen to settle the board where possible. If no familiar-word swap remains, or the chain still cannot settle, Viking Vibes shakes the board and supplies a free quiet opening. Score, moves, hints, shuffles, fury, treasure positions, objectives, ice, buried runes and charged powers are retained. Existing saves receive the same availability check. Daily changes remain deterministic across reloads.
+Smart refills aim for two familiar choices and a way to advance an unfinished objective, modifying only newly falling letters and preserving surviving tiles, powers and terrain. Real automatic matches continue to cascade. At the eight-wave safety limit, incoming letters are chosen to settle the board where possible. If no familiar-word swap remains, the chain cannot settle, or no useful quest move or suitable earned smash remains, Viking Vibes supplies a free quiet board focused on the pending objective. A word elsewhere on the board no longer disguises a stranded chest: a treasure swap must actually lower it in a simulated clear. Score, moves, hints, shuffles, fury, treasure positions, objectives, ice, buried runes and charged powers are retained. Existing saves receive the same availability check. Campaign and daily changes remain deterministic across reloads.
 
-The same sample checked the familiar-choice guarantee after every resolved move. Viking Vibes was used five times in classic Explorers and four in compact Explorers; neither standard nor challenge sample needed it. These are seeded bot samples, not a promise about every player’s experience.
+The winning-route audit records recovery counts for each configuration. These are witnessed routes, not a promise about the frequency of recovery under every player's choices.
 
 ### Compact play, region rules and shipyard
 

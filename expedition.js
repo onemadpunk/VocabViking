@@ -17,8 +17,8 @@ export function newExpedition(day=dayKey(),mode='family',layout='classic'){
   return game;
 }
 export function runRandom(game){
-  if(!game.daily)return Math.random;
-  const state=game.daily;
+  game.campaignRandom??={seed:(game.level*7919^game.score^game.moves)>>>0,rngState:(game.level*7919^game.score^game.moves)>>>0};
+  const state=game.daily||game.campaignRandom;
   return ()=>{state.rngState=(Math.imul(1664525,state.rngState)+1013904223)>>>0;return state.rngState/4294967296;};
 }
 export function expeditionProgress(profile){
