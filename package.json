@@ -7,6 +7,6 @@
     "dev": "node scripts/serve.mjs",
     "start": "node scripts/serve.mjs",
     "test": "node --test tests/*.test.mjs",
-    "check": "node --check letter-quality.js && node --check board-layout.js && node --check compact-boards.js && node --check region-rules.js && node --check opening-levels.js && node --check dictionary.js && node --check character-art.js && node --check game.js && node --check achievements.js && node --check expedition.js && node --check ship-style.js && node --check wordbook.js && node --check finale-art.js && node --check word-feedback.js && node --check gameplay.js && node --check campaign.js && node --check campaign-boards.js && node --check swap-engine.js && node --check journey.js && node --check words.js && node --check sw.js"
+    "check": "node --check app-updates.js && node --check letter-quality.js && node --check board-layout.js && node --check compact-boards.js && node --check region-rules.js && node --check opening-levels.js && node --check dictionary.js && node --check character-art.js && node --check game.js && node --check achievements.js && node --check expedition.js && node --check ship-style.js && node --check wordbook.js && node --check finale-art.js && node --check word-feedback.js && node --check gameplay.js && node --check campaign.js && node --check campaign-boards.js && node --check swap-engine.js && node --check journey.js && node --check words.js && node --check sw.js"
   }
 }

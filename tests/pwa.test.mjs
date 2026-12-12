@@ -2,7 +2,21 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,stat} from 'node:fs/promises';
 import {OUTFITS} from '../journey.js';
+import vm from 'node:vm';
 const root=new URL('../',import.meta.url);
+
+test('fresh shell requests revalidate HTTP caches and failed navigation falls back offline',async()=>{
+  const source=await readFile(new URL('sw.js',root),'utf8'),listeners={},requests=[];
+  let online=true,answer;
+  const cached=new Response('saved offline game');
+  const cache={put:async()=>{},match:async()=>cached};
+  vm.runInNewContext(source,{URL,Request,Response,self:{location:{href:'https://example.test/VocabViking/sw.js'},addEventListener:(name,fn)=>listeners[name]=fn},caches:{open:async()=>cache,match:async()=>cached},fetch:async(request,options)=>{requests.push(options);if(!online)throw Error('offline');return new Response('current game');}});
+  const request={method:'GET',url:'https://example.test/VocabViking/index.html',mode:'navigate'};
+  listeners.fetch({request,respondWith:promise=>answer=promise,waitUntil:()=>{}});
+  assert.equal(await (await answer).text(),'current game');assert.equal(requests[0].cache,'no-cache');
+  online=false;listeners.fetch({request,respondWith:promise=>answer=promise,waitUntil:()=>{}});
+  assert.equal(await (await answer).text(),'saved offline game');
+});
 test('the complete runtime module graph and stylesheets are included offline',async()=>{
   const service=await readFile(new URL('sw.js',root),'utf8');
   const files=new Set([...service.match(/const FILES=\[(.*?)\]/s)[1].matchAll(/'([^']+)'/g)].map(m=>m[1]));

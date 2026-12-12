@@ -1,4 +1,5 @@
 import {regionRuleFor,REGION_RULES} from './region-rules.js';
+import {startGameUpdates} from './app-updates.js';
 import { WORDS,RIDDLES } from './words.js';
 import { MODES,letterValue,adjacent,swap,findWords,findMove,makeBoard,collapse,scoreMatches,feedback,newGame,validSave,upgradeGame,applyClear,swapGame,refreshBoard,bestMove,goalComplete,objectiveSummary,objectiveLabel,objectiveValue,objectivePercent } from './gameplay.js';
 import { prepareJourney, completeQuest, activateNavigation, runeBalance, chapterFor, shipProgress, SHIP_UPGRADES, OUTFITS, availableOutfits, equippedOutfit, equipOutfit, questsCompleted, outfitProgress } from './journey.js';
@@ -509,5 +510,16 @@ $('#mobile-bonus-stop').addEventListener('click',()=>$('#bonus-stop').click());
 $('#bonus-stop').addEventListener('click',()=>{bonusID=Math.floor((profile().unlocked-1)/3);if(bonusID<1){bonusID=0;$('#bonus-label').textContent='Conquer 3 quests to unlock this stop!';return;}renderRiddle();dialog('#riddle-dialog');});
 $('#guess-form').addEventListener('submit',e=>{e.preventDefault();const state=bonusState(),guess=$('#guess-input').value.trim().toUpperCase();if(state.solved||state.guesses.length>=6)return;if(!/^[A-Z]{5}$/.test(guess)||!WORDS.has(guess)){$('#guess-status').textContent='Try a five-letter word from our wordbook.';return;}if(state.guesses.includes(guess)){$('#guess-status').textContent='You’ve already tried that word.';return;}state.guesses.push(guess);$('#guess-input').value='';if(guess===RIDDLES[(bonusID-1)%RIDDLES.length][0]){state.solved=true;profile().reward++;tone('win');celebrate();}save();renderRiddle();mapUI();});
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('#install-button').hidden=false;});$('#install-button').addEventListener('click',async()=>{if(installPrompt){await installPrompt.prompt();const choice=await installPrompt.userChoice;if(choice.outcome==='accepted')$('#install-button').hidden=true;installPrompt=null;}});
-if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
-showWelcome();
+function saveForReload(){
+  save();if(!storageOK)return false;
+  try{sessionStorage.setItem('vocabviking-reload-view',JSON.stringify({screen:!$('#welcome-screen').hidden?'welcome':!$('#map-screen').hidden||game.status!=='playing'?'map':'play',daily:game.daily?.date}));}catch{}
+  return true;
+}
+const updates=startGameUpdates({serviceWorker:navigator.serviceWorker,windowTarget:window,documentTarget:document,
+  canReload:()=>!busy&&selected===null&&!pointerStart&&!document.querySelector('dialog[open]'),beforeReload:saveForReload,reload:()=>location.reload(),
+  onStatus:text=>$('#update-status').textContent=text});
+$('#check-updates-button').addEventListener('click',()=>updates.check());
+$('#reload-game-button').addEventListener('click',()=>{if(busy)return;selected=null;pointerStart=null;$('#settings-dialog').close();updates.reloadGame();});
+let reloadView;try{reloadView=JSON.parse(sessionStorage.getItem('vocabviking-reload-view'));sessionStorage.removeItem('vocabviking-reload-view');}catch{}
+if(reloadView?.screen==='play'){if(/^\d{4}-\d{2}-\d{2}$/.test(reloadView.daily||''))startExpedition(reloadView.daily);else playLevel(game.level);}
+else if(reloadView?.screen==='map')showMap();else showWelcome();
