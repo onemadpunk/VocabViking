@@ -39,7 +39,9 @@ function dialog(id){document.querySelectorAll('dialog[open]').forEach(d=>d.close
 function settingsUI(){document.querySelectorAll('[data-mode]').forEach(b=>{b.classList.toggle('active',b.dataset.mode===stored.mode);b.setAttribute('aria-pressed',String(b.dataset.mode===stored.mode));});$('#sound-button').setAttribute('aria-pressed',String(!!stored.sound));$('#sound-button').setAttribute('aria-label',stored.sound?'Turn sound off':'Turn sound on');document.querySelectorAll('[data-power-guide]').forEach(el=>el.textContent=powerDescription(game));document.body.dataset.cascadeSpeed=stored.cascadeSpeed||'read';$('#cascade-speed').value=stored.cascadeSpeed||'read';applyAppearance();}
 function updateHud(){
   document.body.dataset.boardLayout=gridFor(game).id;$('#board').style.setProperty('--board-columns',gridFor(game).columns);
-  $('#board-size').value=stored.boardSize||'auto';$('#board-size-note').textContent=`Current quest: ${gridFor(game).columns} × ${gridFor(game).rows}. The next quest uses ${preferredLayout()==='compact'?'6 × 6':'7 × 8'}.`;
+  const selectedSize=preferredLayout()==='compact'?'6×6':'7×8';
+  $('#board-size').value=stored.boardSize||'auto';$('#board-size-note').textContent=`Current board: ${gridFor(game).columns}×${gridFor(game).rows}. Selected size: ${selectedSize}.`;
+  $('#restart-layout-button').textContent=`${game.daily?'RESTART TODAY':'RESTART QUEST'} · ${selectedSize}`;$('#restart-layout-button').disabled=busy;
   const rule=regionRuleFor(game.level);$('#region-rule-button').hidden=!game.region;$('#region-rule-button').textContent=`${rule.icon} ${rule.short}`;
 
   const countKey=JSON.stringify([game.board,game.specials,game.mode]);
@@ -475,6 +477,7 @@ $('#activate-rune-button').addEventListener('click',()=>sailToNextStop({autoPlay
 $('#chapter-continue').addEventListener('click',()=>{$('#chapter-dialog').close();const level=arrivalPlayLevel;arrivalPlayLevel=null;if(level)playLevel(level);});
 $('#tools-button').addEventListener('click',()=>{if(!busy){$('#power-guide').textContent=powerDescription(game);dialog('#tools-dialog');}});
 $('#board-size').addEventListener('change',()=>{stored.boardSize=['compact','classic'].includes($('#board-size').value)?$('#board-size').value:'auto';updateHud();save();});
+$('#restart-layout-button').addEventListener('click',()=>{if(!busy)retryQuest();});
 function showRegionRule(first=false){const rule=regionRuleFor(game.level);$('#region-rule-title').textContent=rule.name;$('#region-rule-icon').textContent=rule.icon;$('#region-rule-description').textContent=rule.description+(rule.id==='volcano'?` Your target is ${game.region?.longLength||5}+ letters.`:'');if(first){stored.regionLessons??={};stored.regionLessons[rule.id]=true;save();}dialog('#region-rule-dialog');}
 $('#region-rule-button').addEventListener('click',()=>showRegionRule());
 $('#cascade-speed').addEventListener('change',()=>{stored.cascadeSpeed=$('#cascade-speed').value==='read'?'read':'quick';settingsUI();save();});

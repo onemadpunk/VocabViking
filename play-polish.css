@@ -149,3 +149,5 @@ body[data-cascade-speed="read"] .stone.falling{animation-duration:.45s}
 .move-preview strong{font-size:25px}
 .stone.hinted{animation:swap-hint-glow 1.2s infinite}
 @keyframes swap-hint-glow{50%{filter:brightness(1.7) drop-shadow(0 0 6px #fff4ac)}}
+
+.board-layout-controls{padding:10px;border:1px solid #9cb8aa;background:#123448;border-radius:10px;margin:12px 0}.board-layout-controls .speed-option{margin:0 0 8px!important}.board-layout-controls #board-size-note{font-size:12px;margin:8px 0!important}.board-layout-controls .restart-layout-note{font-size:11px!important;line-height:1.4!important;margin:8px 0 0!important}.board-layout-controls .primary-button{width:100%}
