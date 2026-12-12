@@ -7,7 +7,7 @@ import {CHALLENGE_BOARDS,CAMPAIGN_BOARDS} from '../campaign-boards.js';
 
 test('common words and conventional British/American forms are accepted without guessing endings',()=>{
   for(const word of ['TRAVEL','TRAVELS','TRAVELLED','TRAVELED','PLAYERS','SMASHED','BRAVELY','COLOUR','COLOR','NEIGHBOUR','NEIGHBOR','FAMILIES','CARRIED','MICE','CHILDREN','SWIMMING'])assert.ok(WORDS.has(word),word);
-  for(const word of ['QZXQZX','CHILDS','MOUSESX','FUCK','SHIT','PORN','RAPING'])assert.equal(WORDS.has(word),false,word);
+  for(const word of ['QZXQZX','CHILDS','MOUSESX','FUCK','SHIT','PORN','RAPING','SOT','SOTS','SOTTED','SOTTISH'])assert.equal(WORDS.has(word),false,word);
 });
 test('the first hint teaches a familiar authored word instead of maximising rare-letter points',()=>{
   assert.ok(bestMove(newGame(1,'gentle')).matches.some(m=>m.word==='CAT'));

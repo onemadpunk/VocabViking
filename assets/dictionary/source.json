@@ -25,6 +25,6 @@
     "english-words.50"
   ],
   "policy": "Common size-50 lowercase ASCII words, 3–16 letters (board words are limited to 8), British -ise/-ize and American variants. No proper-name, abbreviation or upper-case lists. Source offensive/profane lists, project mature-term exclusions and ordinary endings excluded. Existing curated longer words remain available in the wordbook.",
-  "words": 63156,
-  "excluded": 73
+  "words": 63153,
+  "excluded": 76
 }

@@ -21,7 +21,7 @@ with tarfile.open(archive) as source:
         content=source.extractfile('scowl-2020.12.07/'+member).read()
         (notices/filename).write_bytes(b'\n'.join(line.rstrip() for line in content.splitlines())+b'\n')
 # Extra exact exclusions cover mature senses unsuitable for automatic family-game matches.
-blocked.update('SEX SEXES SEXY SEXUAL SEXUALLY PORN PORNO PORNOS PORNOGRAPHY RAPE RAPES RAPED RAPING RAPIST RAPISTS'.split())
+blocked.update('SEX SEXES SEXY SEXUAL SEXUALLY PORN PORNO PORNOS PORNOGRAPHY RAPE RAPES RAPED RAPING RAPIST RAPISTS SOT SOTS SOTTED SOTTING SOTTISH'.split())
 # Exclusions apply to exact entries and ordinary endings, not arbitrary substrings.
 blocked_forms=blocked|{base+suffix for base in blocked for suffix in ['S','ES','ED','ING','ER','ERS','Y','IER','IEST']}
 excluded=words&blocked_forms

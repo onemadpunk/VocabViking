@@ -101,3 +101,9 @@ The bundled Lilita One display font is by Juan Montoreano, distributed under the
 - Maximum eight automatic cascade rounds prevent an endless chain. The board visibly refreshes if it cannot settle or has no valid move.
 - WebP derivatives reduce the welcome/character/stone art from 7.53 MB to 0.74 MB; the world backdrop drops from 2.60 MB to 0.28 MB. The board preloads its 30 KB stone texture, paints a fallback immediately, and caches art before checking the network. Original PNG artwork and generation prompts remain archived in `assets/`.
 - No purchases, advertising, accounts, analytics or external runtime dependencies.
+
+### Word readability update
+
+Reader pace is the default (including existing saves once): each exact word is shown above the board and its cells highlighted for 2.2 seconds on the player match, 1.8 seconds on cascades, before shattering. Multiple simultaneous words are shown in sequence; reduced motion keeps the same reading time. Quick pace remains an explicit Tools option. Hints preview the actual post-swap word(s), exchanged letters and board direction. The last-move word strip and Recap remain after resolution.
+
+Treasure has a downward marker, first-encounter instructions and tappable help: it is a collectible, cannot act as a letter, survives blasts and gives 150 bonus points when it falls to the bottom. Full-width dialog buttons wrap within phone widths. SOT/SOTS and related forms are excluded under the family vocabulary policy.

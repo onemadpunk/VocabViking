@@ -1,7 +1,29 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {wordWave,raidSummary} from '../word-feedback.js';
+import {wordWave,raidSummary,revealTiming,matchLocation,hintDescription} from '../word-feedback.js';
 import {scoreMatches} from '../swap-engine.js';
+import {newGame,bestMove,swapGame} from '../gameplay.js';
+
+test('each word has reading time separate from the fall and shatter animation',()=>{
+  assert.equal(revealTiming().word,2200);
+  assert.ok(revealTiming('read',2).word>=1800);
+  assert.ok(revealTiming('quick').word>=1200);
+  assert.ok(revealTiming('quick',2).word>=900);
+  assert.ok(revealTiming('read').word>revealTiming('quick').word);
+});
+test('hint preview names the actual post-swap words and their board locations in every mode',()=>{
+  for(const mode of ['gentle','family','challenge']){
+    const game=newGame(1,mode),move=bestMove(game),next=swapGame(game,move.a,move.b),preview=hintDescription(move,game.board);
+    for(const match of move.matches){
+      assert.equal(match.indices.map(i=>next.board[i]).join(''),match.word);
+      assert.ok(preview.title.includes(match.word));assert.ok(preview.detail.includes(matchLocation(match)));
+    }
+    assert.ok(preview.detail.includes(`${game.board[move.a]} ↔ ${game.board[move.b]}`));
+  }
+  assert.equal(matchLocation({indices:[17,24,31,38],direction:'down'}),'Down column 4 ↓');
+  assert.equal(matchLocation({indices:[8,9,10,11],direction:'across'}),'Across row 2 →');
+  assert.equal(hintDescription({a:0,b:1,combo:true,matches:[]},['A','B']).title,'POWER COMBO');
+});
 
 test('every word in a simultaneous match gets its own correct cascade score',()=>{
   const matches=['CAT','FROG','VIKING','SEA'].map(word=>({word}));
