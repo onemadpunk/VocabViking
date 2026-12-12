@@ -9,8 +9,9 @@ export function matchLocation(match,columns=7){
   return match.direction==='down'?`Down column ${first%columns+1} ↓`:`Across row ${Math.floor(first/columns)+1} →`;
 }
 export function hintDescription(move,board){
+  const columns=board.length===36?6:7;
   const letters=`${board[move.a]} ↔ ${board[move.b]}`;
-  return {title:move.combo?'POWER COMBO':`MAKE ${move.matches.map(m=>m.word).join(' + ')}`,detail:move.combo?`Swap ${letters} · combine the glowing power runes`:`Swap ${letters} · ${move.matches.map(m=>matchLocation(m)).join(' · ')}`};
+  return {title:move.combo?'POWER COMBO':`MAKE ${move.matches.map(m=>m.word).join(' + ')}`,detail:move.combo?`Swap ${letters} · combine the glowing power runes`:`Swap ${letters} · ${move.matches.map(m=>matchLocation(m,columns)).join(' · ')}`};
 }
 
 // Keep each occurrence: the same word can score again in a later cascade.

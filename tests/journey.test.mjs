@@ -21,7 +21,7 @@ test('legacy progress migrates without relocking completed routes',()=>{
 });
 test('restoration milestones continue and every new region has a next stop',()=>{
   const p=fresh();for(let level=1;level<=42;level++){completeQuest(p,level,10000);assert.ok(activateNavigation(p));}
-  assert.equal(shipProgress(p).stage,5);assert.equal(shipProgress(p).chapters,6);assert.equal(chapterFor(p.unlocked).number,7);assert.equal(runeBalance(p),0);
+  assert.equal(shipProgress(p).stage,6);assert.equal(shipProgress(p).chapters,6);assert.equal(chapterFor(p.unlocked).number,7);assert.equal(runeBalance(p),0);
 });
 test('invalid navigation data cannot unlock a distant node',()=>{
   const p=fresh();p.navigation={version:1,earned:1,used:0,pending:{from:1,to:50}};prepareJourney(p);assert.equal(activateNavigation(p),null);assert.equal(p.unlocked,1);

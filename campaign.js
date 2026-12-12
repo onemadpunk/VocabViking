@@ -1,6 +1,7 @@
+import {gridFor} from './board-layout.js';
 export const LEVEL_COUNT = 200;
 import {OPENING_LEVELS} from './opening-levels.js';
-export const CAMPAIGN_VERSION = 3;
+export const CAMPAIGN_VERSION = 4;
 const TITLES = ['First Light','Frozen Footsteps','Rune Gatherer','Sunken Treasure','A Longer Spell','Two Paths','The Chapter Gate'];
 const PATTERNS = ['diagonal','islands','cross','river','corners','stairs','ring','scatter'];
 // Seven authored lesson slots, varied by chapter, layout and seeded opening.
@@ -22,10 +23,11 @@ export function levelDefinition(number) {
 }
 export const LEVELS=Object.freeze(Array.from({length:LEVEL_COUNT},(_,i)=>Object.freeze(levelDefinition(i+1))));
 export function seededRandom(seed){let state=seed>>>0;return()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296;};}
-export function layoutCells(definition,count) {
-  const random=seededRandom(definition.seed^0xB01D),scored=Array.from({length:56},(_,i)=>{
-    const r=Math.floor(i/7),c=i%7;
-    const affinity={diagonal:Math.abs(c-r%7),islands:Math.min(Math.abs(c-1)+Math.abs(r-2),Math.abs(c-5)+Math.abs(r-5)),cross:Math.min(Math.abs(c-3),Math.abs(r-4)),river:Math.abs(c-(2+Math.round(Math.sin(r)*2))),corners:Math.min(r,7-r)+Math.min(c,6-c),stairs:Math.abs(c-Math.floor(r*.8)),ring:Math.abs(Math.max(Math.abs(c-3),Math.abs(r-3.5))-2),scatter:random()*4}[definition.pattern];
+export function layoutCells(definition,count,shape='classic') {
+  const {columns,rows,cells}=gridFor(shape),random=seededRandom(definition.seed^0xB01D);
+  const scored=Array.from({length:cells},(_,i)=>{
+    const r=Math.floor(i/columns),c=i%columns,cx=(columns-1)/2,cy=(rows-1)/2;
+    const affinity={diagonal:Math.abs(c-r%columns),islands:Math.min(Math.abs(c-1)+Math.abs(r-2),Math.abs(c-(columns-2))+Math.abs(r-(rows-3))),cross:Math.min(Math.abs(c-Math.floor(cx)),Math.abs(r-Math.floor(cy))),river:Math.abs(c-(cx+Math.round(Math.sin(r)*2))),corners:Math.min(r,rows-1-r)+Math.min(c,columns-1-c),stairs:Math.abs(c-Math.floor(r*.8)),ring:Math.abs(Math.max(Math.abs(c-cx),Math.abs(r-cy))-2),scatter:random()*4}[definition.pattern];
     return {i,rank:affinity+random()*2.2};
   });
   return scored.sort((a,b)=>a.rank-b.rank).slice(0,count).map(entry=>entry.i);

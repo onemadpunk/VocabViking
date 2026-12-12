@@ -1,14 +1,14 @@
-import {newGame,makeBoard,validSave,goalComplete,minimumWordLength} from './gameplay.js';
+import {newGame,makeBoard,validSave,goalComplete,minimumWordLength,gridFor} from './gameplay.js';
 import {seededRandom} from './campaign.js';
 import {earnedStars,runStats} from './achievements.js';
 
 export function dayKey(date=new Date()){return date.toISOString().slice(0,10);}
 export function validDay(day){return typeof day==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(day)&&Number.isFinite(Date.parse(day))&&new Date(day).toISOString().slice(0,10)===day;}
 export function daySeed(day){if(!validDay(day))throw new Error('Invalid expedition date');return [...day].reduce((seed,char)=>(Math.imul(seed,31)+char.charCodeAt(0))>>>0,52631);}
-export function newExpedition(day=dayKey(),mode='family'){
-  const seed=daySeed(day),slot=seed%3,game=newGame(5,mode),random=seededRandom(seed);
-  game.board=makeBoard(5,random,{minWordLength:minimumWordLength(game)});game.ice.fill(0);game.runes.fill(false);game.specials={};
-  const cells=[8,10,12,22,24,26,36,38];
+export function newExpedition(day=dayKey(),mode='family',layout='classic'){
+  const seed=daySeed(day),slot=seed%3,game=newGame(5,mode,layout),random=seededRandom(seed);
+  game.board=makeBoard(5,random,{minWordLength:minimumWordLength(game),mode,layout});game.ice.fill(0);game.runes.fill(false);game.specials={};
+  const cells=gridFor(game).id==='compact'?[7,9,10,19,21,22,25,27]:[8,10,12,22,24,26,36,38];
   if(slot===0){game.objectives=[{kind:'score',goal:mode==='gentle'?700:1000}];game.target=game.objectives[0].goal;}
   if(slot===1){cells.forEach(i=>game.ice[i]=1);game.objectives=[{kind:'ice',goal:cells.length}];game.target=900;}
   if(slot===2){cells.slice(0,5).forEach(i=>game.runes[i]=true);game.objectives=[{kind:'runes',goal:5}];game.target=900;}
@@ -36,4 +36,4 @@ export function completeExpedition(profile,game){
   const after=expeditionProgress(profile).completed;
   return {earned:!previous,record,reward:before<5&&after>=5?'Starlight sail':before<12&&after>=12?'Aurora shields':null};
 }
-export function expeditionShare(game){return `VocabViking · ${game.daily.date} · ${game.mode}\n${game.score.toLocaleString('en-GB')} points · ${earnedStars(game)} stars · ${runStats(game).movesUsed} swaps\n${runStats(game).directLong>=2?'✓':'○'} Optional: two 4+ letter words with your swaps\nSame date + difficulty = same opening and refill sequence.`;}
+export function expeditionShare(game){return `VocabViking · ${game.daily.date} · ${game.mode}\n${game.score.toLocaleString('en-GB')} points · ${earnedStars(game)} stars · ${runStats(game).movesUsed} swaps\n${runStats(game).directLong>=2?'✓':'○'} Optional: two 4+ letter words with your swaps\nSame date + difficulty + board size = same opening and refill sequence.`;}

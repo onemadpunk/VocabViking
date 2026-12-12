@@ -1,4 +1,4 @@
-import {goalComplete,objectiveValue,adjacent,findMoves,swapGame,specialArea,minimumWordLength,powerForWord,powerThresholds,COLS,CELLS} from './gameplay.js';
+import {goalComplete,objectiveValue,adjacent,findMoves,swapGame,specialArea,minimumWordLength,powerForWord,powerThresholds,COLS,CELLS,gridFor} from './gameplay.js';
 import {levelDefinition} from './campaign.js';
 import {OUTFITS,outfitProgress,shipProgress,questsCompleted,chapterFor} from './journey.js';
 
@@ -24,7 +24,8 @@ export function recordStars(profile,game){
   return profile.stars[game.level];
 }
 export function comboEffect(game,a,b){
-  if(!adjacent(a,b)||!game.specials[a]||!game.specials[b])return null;
+  const {columns:COLS,cells:CELLS}=gridFor(game);
+  if(!adjacent(a,b,game)||!game.specials[a]||!game.specials[b])return null;
   const x=game.specials[a],y=game.specials[b];let cells,label,bonus;
   if(x==='blast'&&y==='blast'){
     const row=Math.floor(b/COLS),col=b%COLS;
@@ -35,7 +36,7 @@ export function comboEffect(game,a,b){
     cells=Array.from({length:CELLS},(_,i)=>i).filter(i=>line==='row'?Math.abs(Math.floor(i/COLS)-row)<=1:Math.abs(i%COLS-col)<=1);
     label=line==='row'?'THREE-ROW THUNDER':'THREE-COLUMN THUNDER';bonus=350;
   }else{
-    cells=[...specialArea(b,'row'),...specialArea(b,'column')];label='CROSS OF THUNDER';bonus=250;
+    cells=[...specialArea(b,'row',game),...specialArea(b,'column',game)];label='CROSS OF THUNDER';bonus=250;
   }
   return {forced:[...new Set([a,b,...cells])],bonus,label};
 }
@@ -50,15 +51,15 @@ export function forgeOptions(game,index){
 export function lossAdvice(game){
   const remaining=game.objectives.filter(goal=>objectiveValue(game,goal)<goal.goal).map(goal=>({...goal,left:goal.goal-objectiveValue(game,goal)}));
   const goal=remaining.find(g=>g.kind==='relics')||remaining[0];if(!goal)return 'Quest complete!';
-  return {relics:`${goal.left} treasure chest${goal.left===1?'':'s'} left. Clear words beneath the treasure to drop it; a blast cannot destroy a chest.`,ice:`${goal.left} ice layer${goal.left===1?'':'s'} left. Make words on or beside the ice; line runes can reach distant patches.`,runes:`${goal.left} buried rune${goal.left===1?'':'s'} left. Match the marked letter itself, or hit it with a power rune.`,long:`${goal.left} longer word${goal.left===1?'':'s'} left. Look for ${goal.minLength}-letter words; Rune Sight favours your quest goal.`,score:`${goal.left.toLocaleString()} points short. Longer words and combining charged runes can help on your next attempt.`,words:`${goal.left} words left to make with your swaps. Cascades score, but only your choices count toward this goal.`,forge:`${goal.left} power runes left to forge. Aim for ${powerThresholds(game).line}+ letters with your swaps.`,powers:`${goal.left} power runes left to trigger. Make a word through a charged stone or combine two charged neighbours.`,combos:`${goal.left} power combinations left. Bring two charged stones together and swap them.`}[goal.kind];
+  return {relics:`${goal.left} treasure chest${goal.left===1?'':'s'} left. Clear words beneath the treasure to drop it; a blast cannot destroy a chest.`,ice:`${goal.left} ice layer${goal.left===1?'':'s'} left. Make words on or beside the ice; line runes can reach distant patches.`,runes:`${goal.left} buried rune${goal.left===1?'':'s'} left. Match the marked letter itself, or hit it with a power rune.`,long:`${goal.left} longer word${goal.left===1?'':'s'} left. Look for ${goal.minLength}-letter words; Rune Sight favours your quest goal.`,score:`${goal.left.toLocaleString()} points short. Longer words and combining charged runes can help on your next attempt.`,words:`${goal.left} words left to make with your swaps. Cascades score, but only your choices count toward this goal.`,forge:`${goal.left} power runes left to forge. Aim for ${powerThresholds(game).line}+ letters with your swaps.`,powers:`${goal.left} power runes left to trigger. Make a word through a charged stone or combine two charged neighbours.`,combos:`${goal.left} power combinations left. Bring two charged stones together and swap them.`,regional:`${goal.left} region marks left. Open the region button above the board for the rule.`}[goal.kind];
 }
 export function lessonFor(game){return `${levelDefinition(game.level).guide||LESSONS[(game.level-1)%LESSONS.length]} ${game.mode==='challenge'?'Viking Legends adds tougher targets and layered ice.':''}`.trim();}
-export function powerDescription(game){const p=powerThresholds(game);return `${p.line} letters: line rune · ${p.blast}: blast rune · ${p.fury}+: instant fury. Your swaps forge powers; cascades earn points.`;}
+export function powerDescription(game){const p=powerThresholds(game);return `${p.line} letters: line rune · ${p.blast}: blast rune · ${gridFor(game).rows>=p.fury?`${p.fury}+: instant fury.`:'Five words from your swaps: fury.'} Your swaps forge powers; cascades earn points.`;}
 export function nextReward(profile){
   if(profile.campaignComplete)return {name:'Saga complete',image:'./assets/longship-5.svg',caption:'200 quests conquered · replay for stars'};
   const options=OUTFITS.map(outfit=>({outfit,...outfitProgress(profile,outfit)})).filter(item=>!item.unlocked).sort((a,b)=>a.remaining-b.remaining);
   if(options.length){const item=options[0];return {...item,name:item.outfit.name,image:item.outfit.image,caption:item.regional?`Sail ${item.remaining} more stop${item.remaining===1?'':'s'}`:`${item.remaining} more quest win${item.remaining===1?'':'s'}`};}
-  const ship=shipProgress(profile);return {name:ship.next?.name||'Your next voyage',image:`./assets/longship-${Math.min(5,ship.stage+1)}.svg`,caption:`${ship.questsRemaining} quests to the next chapter`};
+  const ship=shipProgress(profile);return {name:ship.next?.name||'Your next voyage',image:`./assets/longship-${Math.min(10,ship.stage+1)}.svg`,caption:`${ship.questsRemaining} quests to the next chapter`};
 }
 const FINALES={
   fjord:{kind:'gate',name:'THE FROZEN HARBOUR',intro:'Break the ice seals. Skadi will open the harbour!',finish:'THE HARBOUR IS OPEN!'},

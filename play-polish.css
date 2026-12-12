@@ -1,4 +1,24 @@
 .short-name{display:none}
+.board{grid-template-columns:repeat(var(--board-columns,7),minmax(0,1fr))}
+.region-mark{position:absolute;top:1px;left:1px;display:grid;place-items:center;min-width:15px;height:15px;border-radius:50%;background:#fce69c;color:#26364e;font:900 11px/1 system-ui;border:1px solid white;box-shadow:0 0 8px #ffd76a;z-index:2;pointer-events:none}
+.region-mark[data-kind=crystal]{background:#e0aaff}.region-mark[data-kind=snow]{background:#c9f5ff}.region-mark[data-kind=volcano]{background:#ffbc65}.region-mark[data-kind=aurora]{background:#91ffc2}.region-mark[data-kind=lagoon]{background:#8ffcf1}
+.regional-stone .stone-skin{filter:var(--stone-filter) drop-shadow(0 0 3px #f2d77e)}
+.region-rule-button{border:1px solid #d8bc7d;border-radius:8px;background:#203f52;color:#ffe7ac;padding:6px;font:400 10px var(--title);min-height:28px;white-space:nowrap}
+.region-rule-icon{font:400 56px var(--title);color:var(--region-colour,#9ef5ef);text-align:center;margin:12px 0}
+.preview-benefit{color:#ffe28d!important;font-size:10px!important}
+.move-preview:has(.preview-benefit:not([hidden])){height:70px}
+.puzzle-zone:has(.move-preview:not([hidden])):has(.preview-benefit:not([hidden])){--preview-space:80px}
+.puzzle-zone{--goal-extra:0px}.puzzle-zone:has(.quest-goal:nth-child(2)){--goal-extra:30px}
+.shipyard-comparison{display:grid;grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr);align-items:center;gap:6px}.shipyard-comparison figure{margin:0;text-align:center;min-width:0}.shipyard-comparison .ship-dialog-art{width:100%;height:130px;margin:0}.shipyard-comparison>span{font-size:26px;color:#ffe3a1}.shipyard-comparison figcaption{font-size:9px;letter-spacing:.6px;color:#8feee6}.shipyard-comparison figcaption strong{display:block;font:400 17px var(--title);color:#ffe5a7;margin-top:5px;letter-spacing:0}.shipyard-progress{padding:12px;border:1px solid #b49f65;border-radius:10px;text-align:center;background:#11364c}
+.ship-runes{display:flex;gap:5px;justify-content:center;margin:5px 0}.ship-runes i{font-style:normal;color:#657d89;font-size:14px}.ship-runes i.earned{color:#ffe293;text-shadow:0 0 5px #e5ae2d}
+.chapter-ship-change{display:flex;align-items:center;justify-content:center;gap:8px}.chapter-ship-change img{width:43%;height:145px;object-fit:contain;margin:0}.chapter-ship-change>span{color:#ffe095;font-size:30px}.chapter-region-rule{padding:10px;background:#0f2e44;border:1px solid #5e9eab;border-radius:10px;text-align:left}
+@media(max-width:670px){
+ body[data-board-layout=compact] .board-frame{width:min(100%,max(240px,calc(100svh - var(--play-allowance) - var(--preview-space) - var(--goal-extra) - env(safe-area-inset-top) - env(safe-area-inset-bottom))))}
+ body[data-board-layout=compact] .stone .letter{font-size:clamp(27px,8vw,34px)}
+ .region-rule-button{font-size:9px;padding:4px;max-width:67px;overflow:hidden}
+ .longship-dock .ship-runes{gap:3px}.longship-dock .ship-runes i{font-size:11px}
+}
+@media(min-width:671px) and (max-height:850px){body[data-board-layout=compact] .board-frame{width:min(100%,max(240px,calc(100svh - var(--desktop-allowance) - var(--preview-space) - var(--goal-extra))))}}
 .move-preview{height:52px;min-width:0;margin:4px 0 6px;padding:5px 9px;box-sizing:border-box;text-align:center;background:#102f46;border:1px solid #dfbf74;border-radius:9px;display:flex;flex-direction:column;justify-content:center;gap:3px}
 .move-preview strong{font:400 23px/1 var(--title);color:#ffe59b;letter-spacing:1px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;max-width:100%}
 .move-preview small{font:700 11px/1.3 system-ui;color:#c5f4f0;white-space:nowrap;overflow-x:auto;overflow-y:hidden;max-width:100%}
@@ -45,7 +65,7 @@ body[data-cascade-speed="read"] .stone.falling{animation-duration:.45s}
   .puzzle-zone{--play-allowance:240px}
   .puzzle-zone:has(.finale-card:not([hidden])),.puzzle-zone:has(#plan-note:not([hidden])){--play-allowance:300px}
   .puzzle-zone:has(.finale-card:not([hidden])):has(#plan-note:not([hidden])){--play-allowance:328px}
-  .board-frame{padding:5px;width:min(100%,max(252px,calc((100svh - var(--play-allowance) - var(--preview-space) - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * .875)));margin:0 auto}
+  .board-frame{padding:5px;width:min(100%,max(252px,calc((100svh - var(--play-allowance) - var(--preview-space) - var(--goal-extra) - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * .875)));margin:0 auto}
   .board{gap:3px}.stone .letter{font-size:clamp(23px,6.5vw,28px)}.stone .letter-value{font-size:8px;right:7px;bottom:6px}
   .game-feedback{min-height:31px;gap:6px;margin:1px 0}.game-feedback .game-message{font-size:11px;line-height:1.3;min-height:28px;max-height:28px;overflow:auto;padding:3px 0}
   .word-strip{height:31px;padding:2px 0}.word-strip button{font-size:12px;padding:6px}.word-strip button small{font-size:9px;margin-left:4px}
@@ -70,7 +90,7 @@ body[data-cascade-speed="read"] .stone.falling{animation-duration:.45s}
   .objective-list{margin:4px 0}.quest-goal{min-height:29px;padding:4px 7px;gap:7px}.quest-goal>span{font-size:18px}.quest-goal>div{display:flex;align-items:center;justify-content:space-between;gap:8px}.quest-goal b{font-size:11px}.quest-goal small{font-size:10px;white-space:nowrap;margin:0}
   .finale-card{height:32px;min-height:32px;padding:3px 7px;gap:6px;margin:4px 0}.finale-copy small,.finale-copy p{display:none}.finale-copy>b{font-size:13px}.finale-seals{position:absolute;right:9px;top:7px}.finale-seals span{font-size:10px}#finale-art{width:28px}#finale-art svg{height:25px}
   .board-counts{height:29px;min-height:29px;margin:3px 0}.puzzle-zone{--desktop-allowance:340px}.puzzle-zone:has(.finale-card:not([hidden])),.puzzle-zone:has(#plan-note:not([hidden])){--desktop-allowance:372px}.puzzle-zone:has(.finale-card:not([hidden])):has(#plan-note:not([hidden])){--desktop-allowance:410px}
-  .board-frame{padding:5px;width:min(100%,max(252px,calc((100svh - var(--desktop-allowance) - var(--preview-space)) * .875)));margin:0 auto}.board{gap:3px}.stone .letter{font-size:26px}
+  .board-frame{padding:5px;width:min(100%,max(252px,calc((100svh - var(--desktop-allowance) - var(--preview-space) - var(--goal-extra)) * .875)));margin:0 auto}.board{gap:3px}.stone .letter{font-size:26px}
   .game-feedback{min-height:32px;gap:6px;margin:1px 0}.game-feedback .game-message{font-size:11px;line-height:1.3;max-height:29px;min-height:29px;overflow:auto;padding:3px 0}.word-strip{height:32px}.combo-recap-button{font-size:9px;padding:5px;min-width:48px}
   .power-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:3px}.power-button{width:auto;min-width:0;height:43px;display:grid;grid-template-columns:30px minmax(0,1fr);grid-template-rows:1fr 1fr;gap:0 5px;text-align:left;align-items:center}.power-button .power-icon{grid-column:1;grid-row:1/3;width:30px;height:34px;font-size:23px;border-radius:9px}.power-button b{grid-column:2;grid-row:1;align-self:end;font-size:10px;letter-spacing:0}.power-button>small{grid-column:2;grid-row:2;align-self:start;font-size:9px;line-height:1.2;margin-top:2px}
   .plan-note{font-size:11px;margin:3px 0;line-height:1.3;min-height:0}
@@ -84,3 +104,7 @@ body[data-cascade-speed="read"] .stone.falling{animation-duration:.45s}
 @keyframes viking-earthquake{15%,55%{transform:translate(-4px,2px) rotate(-.4deg)}35%,75%{transform:translate(4px,-2px) rotate(.4deg)}0%,100%{transform:none}}
 @media(prefers-reduced-motion:reduce){.board-frame.viking-vibes{animation:none;outline:3px solid #ffe298}}
 @media(max-width:670px){.board-counts{gap:4px;font-size:9px}.board-counts b{font-size:14px}}
+
+.shipyard-comparison.fully-restored{display:block}.shipyard-comparison.fully-restored .ship-dialog-art{width:230px;height:175px;margin:auto}
+
+.chapter-ship-change.no-ship-change #chapter-ship{width:230px;height:175px}

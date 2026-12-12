@@ -14,7 +14,12 @@ export const SHIP_UPGRADES = [
   { name: 'Stormweave sail', part: 'Sail restored', detail: 'A bright new sail carries your saga into the wind.' },
   { name: 'Dragonheart prow', part: 'Dragon prow restored', detail: 'A carved dragon now leads your ship into unknown waters.' },
   { name: 'Shieldwall of legends', part: 'Shieldwall restored', detail: 'Painted shields honour every chapter you have conquered.' },
-  { name: 'The Northern Star', part: 'Rune core awakened', detail: 'Your restored longship shines with ancient navigation magic.' }
+  { name: 'The Northern Star', part: 'Rune core awakened', detail: 'Your restored longship shines with ancient navigation magic.' },
+  {name:'Lanterns of home',part:'Deck lanterns fitted',detail:'Warm lanterns light your longship on dark voyages.'},
+  {name:'A well-stocked hold',part:'Voyage supplies loaded',detail:'Barrels, provisions and a treasure coffer fill your ship for the journey ahead.'},
+  {name:'Golden rigging',part:'Rigging reinforced',detail:'Gold-trimmed ropes frame your sail and honour your crew.'},
+  {name:'The saga banner',part:'Captain’s banner raised',detail:'A sweeping rune banner carries your achievements into every harbour.'},
+  {name:'The aurora keel',part:'Aurora wake awakened',detail:'Northern light ripples beneath the keel of your fully equipped longship.'}
 ];
 export const OUTFITS = [
   { id:'raider', name:'Fjord Raider', quests:0, image:'./assets/skadi-outfits-v2.webp', colour:'#bc9665', detail:'Copper braids, asymmetric bronze armour and a saga waiting to happen.' },
@@ -77,7 +82,7 @@ export function completeQuest(profile, level, score) {
 export function shipProgress(profile) {
   const chapters = Math.floor((profile.unlocked - 1) / CHAPTER_LENGTH);
   const stage = Math.min(chapters, SHIP_UPGRADES.length - 1);
-  const restored=SHIP_UPGRADES[stage],rank=chapters>5?chapters-4:0;
+  const restored=SHIP_UPGRADES[stage],rank=chapters>SHIP_UPGRADES.length-1?chapters-(SHIP_UPGRADES.length-2):0;
   return { ...restored,...(rank?{name:`Voyager rank ${rank}`,part:`Northern Star · rank ${rank}`,detail:`Your restored longship has conquered ${chapters} chapters. A new region joins your saga.`}:{}),stage,chapters,next:SHIP_UPGRADES[stage+1]||null,questsRemaining:CHAPTER_LENGTH-((profile.unlocked-1)%CHAPTER_LENGTH) };
 }
 export function activateNavigation(profile) {

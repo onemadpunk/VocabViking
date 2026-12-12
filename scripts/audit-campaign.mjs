@@ -1,11 +1,12 @@
 import {writeFile,mkdir} from 'node:fs/promises';
-import {newGame,bestMove,findWords,applyClear,swapGame,refreshBoard,goalComplete,objectiveSummary,COLS,CELLS} from '../gameplay.js';
+import {newGame,bestMove,findWords,applyClear,swapGame,refreshBoard,goalComplete,objectiveSummary,COLS,CELLS,gridFor} from '../gameplay.js';
 import {seededRandom,LEVEL_COUNT} from '../campaign.js';
 import {wordsFor,needsVikingVibes,familiarMoves} from '../gameplay.js';
 import {comboEffect,runStats} from '../achievements.js';
 const results=[];
 let refillAudit;
 function hammerTarget(g){
+  const {columns:COLS,cells:CELLS}=gridFor(g);
   let best=0,high=-1;
   for(let target=0;target<CELLS;target++){
     const row=Math.floor(target/COLS),col=target%COLS;let score=0;
@@ -20,10 +21,11 @@ function settle(g,matches,random,options={}){
   if(!goalComplete(g)&&g.moves>0&&familiarMoves(g,1).length===0)throw new Error('Settled board lacks a familiar choice');
   return g;
 }
-for(const mode of ['gentle','family','challenge']){
+for(const layout of ['classic','compact'])for(const mode of ['gentle','family','challenge']){
   let won=0;
   for(let level=1;level<=LEVEL_COUNT;level++){
-    const random=seededRandom(level*7123+mode.length*123),start=newGame(level,mode);let g=start,steps=0,refreshes=0,error=null,stale=0,lastLong=0;
+    const random=seededRandom(level*7123+mode.length*123),start=newGame(level,mode,layout);let g=start,steps=0,refreshes=0,error=null,stale=0,lastLong=0;
+    const {columns:COLS,cells:CELLS}=gridFor(start);
     refillAudit={waves:0,smartRefills:0,vibes:0,maxResolutionMs:0};
     try{
       while(!goalComplete(g)&&g.moves>0&&steps++<60){
@@ -35,11 +37,11 @@ for(const mode of ['gentle','family','challenge']){
       }
     }catch(e){error=e.message;}
     const complete=!error&&goalComplete(g);if(complete)won++;
-    results.push({mode,level,won:complete,movesUsed:start.moves-g.moves,movesRemaining:g.moves,refreshes,...refillAudit,score:g.score,objectives:objectiveSummary(g),error});
-    if(level%50===0)console.log(`${mode}: ${level}/200 sampled, ${won} wins`);
+    results.push({layout,mode,level,won:complete,movesUsed:start.moves-g.moves,movesRemaining:g.moves,refreshes,...refillAudit,score:g.score,objectives:objectiveSummary(g),error});
+    if(level%50===0)console.log(`${layout} ${mode}: ${level}/200 sampled, ${won} wins`);
   }
 }
-const summary=Object.fromEntries(['gentle','family','challenge'].map(mode=>{const rows=results.filter(r=>r.mode===mode);return [mode,{won:rows.filter(r=>r.won).length,total:rows.length,errors:rows.filter(r=>r.error).length}];}));
+const summary=Object.fromEntries(['classic','compact'].map(layout=>[layout,Object.fromEntries(['gentle','family','challenge'].map(mode=>{const rows=results.filter(r=>r.layout===layout&&r.mode===mode);return [mode,{won:rows.filter(r=>r.won).length,total:rows.length,errors:rows.filter(r=>r.error).length}];}))]));
 await mkdir(new URL('../audits/',import.meta.url),{recursive:true});
 await writeFile(new URL('../audits/campaign-simulation.json',import.meta.url),JSON.stringify({note:'One deterministic heuristic playthrough per level and difficulty. This is a regression/balance sample, not proof of human solvability or difficulty.',summary,results},null,2)+'\n');
 console.log(JSON.stringify(summary));

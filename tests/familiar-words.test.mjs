@@ -19,7 +19,7 @@ test('every one of the 600 campaign openings has three familiar swaps and a fami
   for(const mode of ['gentle','family','challenge'])for(let level=1;level<=200;level++){
     const game=newGame(level,mode),moves=familiarMoves(game,3),hint=bestMove(game);
     assert.equal(moves.length,3,`${mode} ${level}`);
-    assert.ok(FAMILIAR_WORDS.has(hint.matches[0].word),`hint ${mode} ${level}`);
+    assert.ok(hint.combo&&game.objectives.some(g=>g.kind==='combos')||FAMILIAR_WORDS.has(hint.matches[0]?.word),`hint ${mode} ${level}`);
   }
 });
 
