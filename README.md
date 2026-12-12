@@ -18,7 +18,8 @@ Open http://localhost:4173. Use a local web server rather than opening the HTML 
 
 - Swap orthogonal neighbours by tapping two stones or swiping between them.
 - **Little Explorers accepts 3+ letters. Rune Raiders and Viking Legends require 4+ letters**, for both the player’s swap and every automatic cascade. Words read left-to-right or top-to-bottom. The game finds them automatically. Contained shorter words do not double-count.
-- Invalid swaps reverse without spending a move. Valid swaps use one move, even if they start several cascades.
+- Invalid swaps are blocked before the stones move, without spending a move. Valid swaps use one move, even if they start several cascades.
+- The board counter shows already formed words, unique word-making swaps, and swaps that immediately make multiple words or combine power runes. Tap it for details; it does not predict random refill cascades.
 - Letters glow before their stones break. Remaining stones fall within their columns and new letters enter from the top.
 - Longer words and valuable letters earn more. Follow-on cascades multiply points, capped at ×5.
 - Every wave flashes all matched words with their individual points and the cascade multiplier. The **Recap** button beside the board message lists every word in the last move, including repeat words in later cascades and separate power/treasure bonuses. The victory screen also has an expandable last-combo recap. This recap lasts for the current visit; quest progress still saves as usual.

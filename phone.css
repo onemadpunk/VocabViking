@@ -10,6 +10,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .map-intro h1{font-size:24px}
 .mobile-bonus-launch{display:none!important}
 
+.board-counts{width:100%;display:flex;align-items:center;justify-content:space-around;gap:6px;margin:7px 0 2px;padding:7px 5px;border:1px solid #80c9dc66;border-radius:9px;background:#06273bda;color:#c6e9ef;font-size:10px;letter-spacing:.3px;cursor:pointer}
+.board-counts span{white-space:nowrap}.board-counts b{color:#ffe29b;font:400 17px/1 var(--title);margin-right:4px}.board-counts small{font-size:10px}.board-counts[aria-busy="true"]{opacity:.5}
+
 /* The phone map is a scene with its own space, rather than a tall desktop page. */
 @media(max-width:670px){
   body:has(#map-screen:not([hidden])){overflow-y:hidden}
@@ -121,10 +124,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
   /* Keep the stones readable when the browser's address bar reduces the height. */
   .play-screen{padding:0 12px;max-width:430px}
-  .puzzle-zone{--board-allowance:330px}
-  .puzzle-zone:has(.finale-card:not([hidden])){--board-allowance:366px}
-  .puzzle-zone:has(#plan-note:not([hidden])){--board-allowance:360px}
-  .puzzle-zone:has(.finale-card:not([hidden])):has(#plan-note:not([hidden])){--board-allowance:396px}
+  .puzzle-zone{--board-allowance:366px}
+  .puzzle-zone:has(.finale-card:not([hidden])){--board-allowance:402px}
+  .puzzle-zone:has(#plan-note:not([hidden])){--board-allowance:396px}
+  .puzzle-zone:has(.finale-card:not([hidden])):has(#plan-note:not([hidden])){--board-allowance:432px}
   .level-banner{height:25px;margin:0 0 5px;gap:8px}
   .level-banner>div{display:flex;align-items:baseline;justify-content:space-between;gap:9px;min-width:0;flex:1}
   .level-banner>div>span{font-size:8px;letter-spacing:.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -136,7 +139,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .score-line>strong{font-size:23px;line-height:1}.score-line{margin-bottom:4px;line-height:1}.score-track{height:9px;flex-shrink:0}.score-goal>small,.level-seal{display:none}
   .play-tools{margin-top:6px}.play-tools button{font-size:9px;padding:6px 3px}
   .objective-list{margin:5px 0}.quest-goal{padding:4px 7px;gap:6px;min-height:31px}.quest-goal>span{font-size:18px;min-width:18px}.quest-goal>div{display:flex;align-items:center;justify-content:space-between;gap:6px}.quest-goal b{font-size:10px}.quest-goal small{font-size:9px;margin:0;white-space:nowrap}
-  .board-frame{width:min(100%,max(266px,calc((100svh - var(--board-allowance)) * .875)));margin:4px auto 0}
+  .board-counts{height:25px;margin:3px 0 0;padding:3px;font-size:8px;letter-spacing:0;gap:3px}.board-counts b{font-size:14px;margin-right:3px}.board-counts small{font-size:8px}
+  .board-frame{width:min(100%,max(230px,calc((100svh - var(--board-allowance)) * .875)));margin:4px auto 0}
   .letter{font:400 clamp(22px,6.3vw,28px)/1 var(--title)}
   .game-feedback .game-message{font-size:9px;min-height:22px;padding:3px 0;line-height:1.25}
   .power-bar{gap:14px;margin-top:3px}.power-button{width:88px;gap:3px}.power-icon{width:40px;height:40px;font-size:26px;border-radius:12px}.power-button b{font-size:10px;letter-spacing:.2px}.power-button>small{font-size:8px}

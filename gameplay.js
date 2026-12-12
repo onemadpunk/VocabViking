@@ -10,13 +10,24 @@ function weakSpots(word,min=3){
   const parts=[];for(let start=0;start<=word.length-min;start++)for(let end=start+min;end<=word.length;end++)if(WORDS.has(word.slice(start,end)))parts.push([start,end]);
   return [...word].map((_,i)=>i).filter(i=>parts.every(([start,end])=>i>=start&&i<end));
 }
+export function analyzeSwap(board,a,b,specials={},min=3){
+  if(!adjacent(a,b)||board[a]==='#'||board[b]==='#')return null;
+  const combo=!!(specials[a]&&specials[b]);
+  if(board[a]===board[b]&&!combo)return null;
+  const matches=findWords(swap(board,a,b),min).filter(m=>m.indices.includes(a)||m.indices.includes(b));
+  return matches.length||combo?{a,b,matches,combo}:null;
+}
 export function findMoves(board,limit=Infinity,specials={},min=3){
   const moves=[];
-  for(let a=0;a<CELLS;a++)for(const b of [a+1,a+COLS])if(adjacent(a,b)&&board[a]!=='#'&&board[b]!=='#'&&(board[a]!==board[b]||(specials[a]&&specials[b]))){
-    const combo=!!(specials[a]&&specials[b]),matches=findWords(swap(board,a,b),min).filter(m=>m.indices.includes(a)||m.indices.includes(b));
-    if(matches.length||combo){moves.push({a,b,matches,combo});if(moves.length>=limit)return moves;}
+  for(let a=0;a<CELLS;a++)for(const b of [a+1,a+COLS]){
+    const move=analyzeSwap(board,a,b,specials,min);
+    if(move){moves.push(move);if(moves.length>=limit)return moves;}
   }
   return moves;
+}
+export function boardCounts(game){
+  const moves=findMoves(game.board,Infinity,game.specials,minimumWordLength(game));
+  return {words:wordsFor(game).length,wordSwaps:moves.filter(m=>m.matches.length).length,comboSwaps:moves.filter(m=>m.combo||m.matches.length>1).length};
 }
 export function findMove(board,min=3,specials={}){return findMoves(board,1,specials,min)[0]||null;}
 export function makeBoard(level=1,rng=Math.random,options={}){

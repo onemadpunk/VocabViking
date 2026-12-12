@@ -2,7 +2,7 @@ import { WORDS,RIDDLES } from './words.js';
 import { COLS,ROWS,CELLS,MODES,letterValue,adjacent,swap,findWords,findMove,makeBoard,collapse,scoreMatches,feedback,newGame,validSave,upgradeGame,applyClear,swapGame,refreshBoard,bestMove,goalComplete,objectiveSummary,objectiveLabel,objectiveValue,objectivePercent } from './gameplay.js';
 import { prepareJourney, completeQuest, activateNavigation, runeBalance, chapterFor, shipProgress, SHIP_UPGRADES, OUTFITS, availableOutfits, equippedOutfit, equipOutfit, questsCompleted, outfitProgress } from './journey.js';
 import {LEVEL_COUNT,levelDefinition} from './campaign.js';
-import {minimumWordLength,wordsFor} from './gameplay.js';
+import {minimumWordLength,wordsFor,analyzeSwap,boardCounts} from './gameplay.js';
 import {wordWave,raidSummary} from './word-feedback.js';
 import {runStats,starGoals,earnedStars,recordStars,comboEffect,forgeOptions,lossAdvice,nextReward,finaleFor,LESSONS} from './achievements.js';
 import {dayKey,newExpedition,runRandom,completeExpedition,expeditionProgress,expeditionShare} from './expedition.js';
@@ -16,7 +16,7 @@ if(!MODES[stored.mode])stored.mode='family';if(!stored.profiles||typeof stored.p
 function profile(){const mode=stored.mode;let p=stored.profiles[mode];if(!p||!Number.isInteger(p.unlocked)||p.unlocked<1)p=stored.profiles[mode]={unlocked:1,completed:{},bonuses:{},reward:0};p.completed??={};p.bonuses??={};p.reward??=0;prepareJourney(p);return p;}
 let game=validSave(profile().run)?upgradeGame(profile().run):newGame(1,stored.mode),selected=null,hinted=[],busy=false,smashArmed=false,pointerStart=null,focusIndex=0,audio,installPrompt,mapFirst=1,calloutTimer;
 let viewedChapter=null;
-let lastRaid=[],recapLevel=null,planning=false,finaleKey='';
+let lastRaid=[],recapLevel=null,planning=false,finaleKey='',boardCountKey='';
 const trailLocations=[[42,84],[70,77],[61,62],[31,54],[39,37],[70,28],[49,9]];
 const palette=['amethyst','emerald','sapphire','amber','ruby'];
 function save(){const p=profile();if(game.daily){p.expeditions??={};p.expeditions.run=game;}else p.run=game;try{localStorage.setItem(KEY,JSON.stringify(stored));storageOK=true;}catch{storageOK=false;}$('#save-status').textContent=storageOK?'◆ Adventure saved on this device':'◆ Progress lasts for this visit · storage unavailable';}
@@ -29,6 +29,13 @@ function tone(kind='tap'){
 function dialog(id){document.querySelectorAll('dialog[open]').forEach(d=>d.close());$(id).showModal();}
 function settingsUI(){document.querySelectorAll('[data-mode]').forEach(b=>{b.classList.toggle('active',b.dataset.mode===stored.mode);b.setAttribute('aria-pressed',String(b.dataset.mode===stored.mode));});$('#sound-button').setAttribute('aria-pressed',String(!!stored.sound));$('#sound-button').setAttribute('aria-label',stored.sound?'Turn sound off':'Turn sound on');applyAppearance();}
 function updateHud(){
+  const countKey=JSON.stringify([game.board,game.specials,game.mode]);
+  if(countKey!==boardCountKey){
+    const counts=boardCounts(game);boardCountKey=countKey;
+    $('#board-word-count').textContent=counts.words;$('#word-swap-count').textContent=counts.wordSwaps;$('#combo-swap-count').textContent=counts.comboSwaps;
+    $('#board-counts').setAttribute('aria-label',`${counts.words} board words, ${counts.wordSwaps} word swaps, ${counts.comboSwaps} combo swaps. Tap for explanation.`);
+  }
+  $('#board-counts').disabled=busy;$('#board-counts').setAttribute('aria-busy',String(busy));
   $('#board').setAttribute('aria-label',`Rune stones. Swap neighbouring letters to make words of ${minimumWordLength(game)} or more letters across or down.`);
   $('#score').textContent=game.score.toLocaleString();$('#target').textContent=game.target.toLocaleString();$('#moves').textContent=game.moves;
   $('#goal-label').textContent='QUEST PROGRESS';
@@ -162,12 +169,13 @@ async function settle(matches,firstOptions={},openingWaves=[]){
 async function attemptSwap(a,b){
   if(busy||game.status!=='playing'||!adjacent(a,b))return;
   if(game.board[a]==='#'||game.board[b]==='#'){selected=null;paintSelection();message('Make words below the treasure to drop it to the bottom.');return;}
+  const move=analyzeSwap(game.board,a,b,game.specials,minimumWordLength(game));
+  if(!move){selected=null;paintSelection();tone('bad');message(`Swap blocked. Make a word of ${minimumWordLength(game)}+ letters, or combine two power runes. No move used.`);return;}
+  const combo=comboEffect(game,a,b),next=swapGame(game,a,b),matches=move.matches;
   busy=true;selected=null;hinted=[];smashArmed=false;updateHud();paintSelection();
   const first=document.querySelector(`[data-cell="${a}"]`),second=document.querySelector(`[data-cell="${b}"]`);
   const dx=(b%COLS-a%COLS)*100,dy=(Math.floor(b/COLS)-Math.floor(a/COLS))*100;
   first.style.transform=`translate(${dx}%,${dy}%)`;second.style.transform=`translate(${-dx}%,${-dy}%)`;first.classList.add('swapping');second.classList.add('swapping');tone();await pause(180);
-  const combo=comboEffect(game,a,b),next=swapGame(game,a,b),matches=findWords(next.board,minimumWordLength(game)).filter(m=>m.indices.includes(a)||m.indices.includes(b));
-  if(!matches.length&&!combo){first.style.transform='';second.style.transform='';tone('bad');message(`Make a word of ${minimumWordLength(game)}+ letters. That swap goes back — no move lost.`);await pause(180);busy=false;renderBoard();updateHud();return;}
   game=next;game.moves--;game.stats={...runStats(game),movesUsed:runStats(game).movesUsed+1,powerCombos:runStats(game).powerCombos+Number(!!combo)};renderBoard();save();await settle(matches,{...combo,anchors:[b,a],deliberate:true});
 }
 function choose(index){
@@ -387,6 +395,7 @@ $('#shuffle-button').addEventListener('click',async()=>{if(busy||!game.shuffles)
 $('#smash-button').addEventListener('click',()=>{if(busy)return;smashArmed=!smashArmed;selected=null;hinted=[];paintSelection();updateHud();message(smashArmed?'VIKING FURY! Pick a stone — Skadi will smash its row and column.':'Smash cancelled. Keep raiding.');});
 $('#play-button').addEventListener('click',()=>{if(prepareJourney(profile()).pending)showRune();else playLevel();});$('#trail-nodes').addEventListener('click',e=>{const node=e.target.closest('[data-level]');if(!node||node.disabled)return;const level=Number(node.dataset.level);if(level>profile().unlocked)showRune();else playLevel(level);});
 $('#home-button').addEventListener('click',showMap);$('#trail-button').addEventListener('click',showMap);$('#next-button').addEventListener('click',()=>{const won=game.status==='won'&&!game.daily;showMap();if(won&&prepareJourney(profile()).pending)showRune();});$('#retry-button').addEventListener('click',retryQuest);
+$('#board-counts').addEventListener('click',()=>{if(!busy)dialog('#board-counts-dialog');});
 $('#help-button').addEventListener('click',()=>{if(!busy)dialog('#help-dialog');});$('#settings-button').addEventListener('click',()=>{if(!busy)dialog('#settings-dialog');});document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
 $('#sound-button').addEventListener('click',()=>{stored.sound=!stored.sound;settingsUI();save();tone('match');});
 document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.mode!==stored.mode){save();resetRecap();stored.mode=b.dataset.mode;game=validSave(profile().run)?upgradeGame(profile().run):newGame(profile().unlocked,stored.mode);}$('#settings-dialog').close();showMap();}));
