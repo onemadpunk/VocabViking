@@ -1,14 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {wordWave,raidSummary,revealTiming,matchLocation,hintDescription,directWordFirst} from '../word-feedback.js';
+import {wordWave,raidSummary,revealTiming,revealGroups,matchLocation,hintDescription,directWordFirst} from '../word-feedback.js';
 import {scoreMatches} from '../swap-engine.js';
 import {newGame,bestMove,swapGame} from '../gameplay.js';
 
-test('each word has reading time separate from the fall and shatter animation',()=>{
-  assert.equal(revealTiming().word,3000);
-  assert.ok(revealTiming('read',2).word>=1800);
-  assert.ok(revealTiming('quick').word>=1200);
-  assert.ok(revealTiming('quick',2).word>=900);
+test('flow gives the deliberate word a readable beat and keeps cascades short; Reader is optional',()=>{
+  assert.equal(revealTiming().word,650);
+  assert.ok(revealTiming('read',2).word>=900);
+  assert.ok(revealTiming('quick').word>=600);
+  assert.ok(revealTiming('quick',2).word<350);
+  assert.ok(revealTiming('quick').word+revealTiming('quick').break+revealTiming('quick').fall<1100);
   assert.ok(revealTiming('read').word>revealTiming('quick').word);
 });
 
@@ -17,6 +18,13 @@ test('the word using both swapped letters is read before crossing words without 
   const ordered=directWordFirst(matches,7,13);
   assert.deepEqual(ordered.map(m=>m.word),['RIVERS','HOME']);assert.equal(matches[0].word,'HOME');
   assert.equal(wordWave(ordered,1,scoreMatches(ordered)).words.length,2);
+});
+
+test('a crossing-word wave keeps one Flow pause without losing any word; Reader can inspect them individually',()=>{
+  const words=['RIVERS','RIVER','RIVE','RISE'].map(word=>({word,indices:[]}));
+  assert.equal(revealGroups(words).length,1);assert.deepEqual(revealGroups(words)[0],words);
+  assert.equal(revealGroups(words,'read').length,4);assert.deepEqual(revealGroups(words,'read').flat(),words);
+  assert.deepEqual(revealGroups([]),[]);assert.equal(words.length,4);
 });
 test('hint preview names the actual post-swap words and their board locations in every mode',()=>{
   for(const mode of ['gentle','family','challenge']){

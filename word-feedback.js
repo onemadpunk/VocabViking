@@ -1,10 +1,13 @@
 import {scoreMatches} from './swap-engine.js';
 
-// Reading time is independent of animation: reduced motion must not rush words.
-export function revealTiming(speed='read',chain=1){
-  return {word:speed==='quick'?(chain===1?1500:1000):(chain===1?3000:2200),break:220,fall:speed==='quick'?350:600};
+// Flow reveals a whole wave together; the word strip keeps every word readable afterwards.
+export function revealTiming(speed='quick',chain=1){
+  return {word:speed==='quick'?(chain===1?650:260):(chain===1?1600:900),break:speed==='quick'?140:180,fall:speed==='quick'?260:380};
 }
 export function directWordFirst(matches,a,b){return [...matches].sort((x,y)=>Number(y.indices.includes(a)&&y.indices.includes(b))-Number(x.indices.includes(a)&&x.indices.includes(b))||y.word.length-x.word.length);}
+export function revealGroups(matches,speed='quick'){
+  return speed==='read'?matches.map(match=>[match]):matches.length?[matches]:[];
+}
 export function matchLocation(match,columns=7){
   const first=match.indices[0];
   return match.direction==='down'?`Down column ${first%columns+1} ↓`:`Across row ${Math.floor(first/columns)+1} →`;

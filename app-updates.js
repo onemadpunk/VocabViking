@@ -1,4 +1,4 @@
-export const APP_VERSION='22';
+export const APP_VERSION='23';
 
 // Reload only after the owner has finished and saved the current action.
 export function startGameUpdates({serviceWorker,windowTarget,documentTarget,canReload,beforeReload,reload,onStatus=()=>{},every=setInterval,cancel=clearInterval}){
