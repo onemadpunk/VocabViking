@@ -1,15 +1,22 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {wordWave,raidSummary,revealTiming,matchLocation,hintDescription} from '../word-feedback.js';
+import {wordWave,raidSummary,revealTiming,matchLocation,hintDescription,directWordFirst} from '../word-feedback.js';
 import {scoreMatches} from '../swap-engine.js';
 import {newGame,bestMove,swapGame} from '../gameplay.js';
 
 test('each word has reading time separate from the fall and shatter animation',()=>{
-  assert.equal(revealTiming().word,2200);
+  assert.equal(revealTiming().word,3000);
   assert.ok(revealTiming('read',2).word>=1800);
   assert.ok(revealTiming('quick').word>=1200);
   assert.ok(revealTiming('quick',2).word>=900);
   assert.ok(revealTiming('read').word>revealTiming('quick').word);
+});
+
+test('the word using both swapped letters is read before crossing words without dropping other matches',()=>{
+  const matches=[{word:'HOME',indices:[0,1,2,3],direction:'across'},{word:'RIVERS',indices:[1,7,13,19,25,31],direction:'down'}];
+  const ordered=directWordFirst(matches,7,13);
+  assert.deepEqual(ordered.map(m=>m.word),['RIVERS','HOME']);assert.equal(matches[0].word,'HOME');
+  assert.equal(wordWave(ordered,1,scoreMatches(ordered)).words.length,2);
 });
 test('hint preview names the actual post-swap words and their board locations in every mode',()=>{
   for(const mode of ['gentle','family','challenge']){

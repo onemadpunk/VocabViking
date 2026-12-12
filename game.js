@@ -1,11 +1,12 @@
 import {regionRuleFor,REGION_RULES} from './region-rules.js';
 import {startGameUpdates} from './app-updates.js';
+import {swipeTarget} from './swap-input.js';
 import { WORDS,RIDDLES } from './words.js';
 import { MODES,letterValue,adjacent,swap,findWords,findMove,makeBoard,collapse,scoreMatches,feedback,newGame,validSave,upgradeGame,applyClear,swapGame,refreshBoard,bestMove,goalComplete,objectiveSummary,objectiveLabel,objectiveValue,objectivePercent } from './gameplay.js';
 import { prepareJourney, completeQuest, activateNavigation, runeBalance, chapterFor, shipProgress, SHIP_UPGRADES, OUTFITS, availableOutfits, equippedOutfit, equipOutfit, questsCompleted, outfitProgress } from './journey.js';
 import {LEVEL_COUNT,levelDefinition} from './campaign.js';
 import {minimumWordLength,wordsFor,analyzeSwap,boardCounts,powerThresholds,needsVikingVibes,gridFor,treasureGuide} from './gameplay.js';
-import {wordWave,raidSummary,revealTiming,matchLocation,hintDescription} from './word-feedback.js';
+import {wordWave,raidSummary,revealTiming,matchLocation,hintDescription,directWordFirst} from './word-feedback.js';
 import {runStats,starGoals,earnedStars,recordStars,comboEffect,forgeOptions,lossAdvice,nextReward,finaleFor,LESSONS,lessonFor,powerDescription} from './achievements.js';
 import {dayKey,newExpedition,runRandom,completeExpedition,expeditionProgress,expeditionShare} from './expedition.js';
 import {SAILS,SHIELDS,styleUnlocked,equippedShipStyle,equipShipStyle,shipImage} from './ship-style.js';
@@ -116,7 +117,7 @@ function showTreasureHelp(){
 }
 $('#treasure-coach').addEventListener('click',showTreasureHelp);
 $('#treasure-demonstrate').addEventListener('click',()=>{if(busy)return;$('#treasure-dialog').close();const move=bestMove(game);if(move){selected=null;showHint(move);}else message('Use Shuffle to bring fresh letters.');});
-function paintSelection(){const options=planning&&selected!==null&&!busy?forgeOptions(game,selected):[];document.querySelectorAll('[data-cell]').forEach((tile,i)=>{const option=options.find(o=>o.index===i);tile.classList.toggle('selected',selected===i);tile.classList.toggle('hinted',hinted.includes(i));tile.classList.toggle('smash-target',smashArmed);tile.classList.toggle('forge-option',!!option?.power);tile.dataset.forge=option?.power?option.label:'';tile.setAttribute('aria-pressed',String(selected===i));tile.disabled=busy||game.status!=='playing';});$('#plan-note').hidden=!planning;$('#plan-note').textContent=selected===null?'Pick a stone. Power-making neighbours will be marked.':options.filter(o=>o.power).map(o=>`${o.label} at row ${Math.floor(o.index/gridFor(game).columns)+1}, column ${o.index%gridFor(game).columns+1}`).join(' · ')||'No power from this stone. Try another letter, or make a short word.';}
+function paintSelection(){const options=planning&&selected!==null&&!busy?forgeOptions(game,selected):[];document.querySelectorAll('[data-cell]').forEach((tile,i)=>{const option=options.find(o=>o.index===i);tile.classList.toggle('selected',selected===i);tile.classList.toggle('swap-neighbour',selected!==null&&adjacent(selected,i,game)&&game.board[i]!=='#'&&!busy);tile.classList.toggle('hinted',hinted.includes(i));tile.classList.toggle('smash-target',smashArmed);tile.classList.toggle('forge-option',!!option?.power);tile.dataset.forge=option?.power?option.label:'';tile.setAttribute('aria-pressed',String(selected===i));tile.disabled=busy||game.status!=='playing';});$('#plan-note').hidden=!planning;$('#plan-note').textContent=selected===null?'Pick a stone. Power-making neighbours will be marked.':options.filter(o=>o.power).map(o=>`${o.label} at row ${Math.floor(o.index/gridFor(game).columns)+1}, column ${o.index%gridFor(game).columns+1}`).join(' · ')||'No power from this stone. Try another letter, or make a short word.';}
 function mapUI(){
   const p=profile(),nav=prepareJourney(p),currentChapter=chapterFor(p.unlocked);
   const chapter=chapterFor(((viewedChapter??currentChapter.number)-1)*7+1);mapFirst=chapter.first;
@@ -218,7 +219,7 @@ async function clearMatches(matches,chain,options={}){
   for(const [index,match] of matches.entries()){
     $('#board').classList.add('reading-word');
     document.querySelectorAll('[data-cell]').forEach(tile=>tile.classList.toggle('word-glow',match.indices.includes(Number(tile.dataset.cell))));
-    showMovePreview(match.word,`${chain===1?'YOUR WORD':`CASCADE ${chain} · ×${wave.multiplier}`} · ${matchLocation(match,gridFor(game).columns)}${matches.length>1?` · ${index+1} of ${matches.length}`:''} · ${pointsText(wave.words[index].points)}`,result.effects?.join(' · ')||'These highlighted stones break next');
+    showMovePreview(match.word,`${chain===1?(index===0?'YOUR WORD':'CROSSING WORD'):`CASCADE ${chain} · ×${wave.multiplier}`} · ${matchLocation(match,gridFor(game).columns)} · ${pointsText(wave.words[index].points)}`,chain===1&&index===0?'Your swap made this word · watch the gold letters':result.effects?.join(' · ')||'These highlighted stones break next');
     await pause(timing.word);
   }
   if(!matches.length){result.removed.forEach(i=>document.querySelector(`[data-cell="${i}"]`)?.classList.add('word-glow'));showMovePreview(options.label||'RUNE COMBO',`${pointsText(points)} · power runes clear these stones`);await pause(timing.word);}
@@ -234,7 +235,7 @@ async function clearMatches(matches,chain,options={}){
 async function settle(matches,firstOptions={},openingWaves=[]){
   lastRaid=[...openingWaves];$('#combo-recap-button').hidden=true;
   let chain=1,options=firstOptions;
-  while((matches.length||options.forced?.length)&&chain<=8){await clearMatches(matches,chain,options);options={};chain++;matches=wordsFor(game);}
+  while((matches.length||options.forced?.length)&&chain<=8){await clearMatches(matches,chain,options);options={};chain++;matches=wordsFor(game);if(matches.length&&chain<=8){showMovePreview('BONUS CASCADE','The falling letters made another word');await pause(stored.cascadeSpeed==='read'?700:350);}}
   if(needsVikingVibes(game)){
     clearTimeout(calloutTimer);$('#combo-callout').classList.remove('show');
     showMovePreview('VIKING VIBES!','The earth shakes · fresh letters incoming · FREE');
@@ -255,12 +256,12 @@ async function attemptSwap(a,b){
   if(busy||game.status!=='playing'||!adjacent(a,b,game))return;
   if(game.board[a]==='#'||game.board[b]==='#'){selected=null;paintSelection();showTreasureHelp();return;}
   const move=analyzeSwap(game.board,a,b,game.specials,minimumWordLength(game));
-  if(!move){selected=null;paintSelection();tone('bad');message(`Swap blocked. Make a word of ${minimumWordLength(game)}+ letters, or combine two power runes. No move used.`);return;}
-  const combo=comboEffect(game,a,b),next=swapGame(game,a,b),matches=move.matches;
-  busy=true;selected=null;hinted=[];smashArmed=false;showMovePreview('SWAPPING…','Watch the highlighted letters make your word');updateHud();paintSelection();
+  if(!move){selected=a;hinted=[];paintSelection();tone('bad');showMovePreview('NO WORD YET',`${game.board[a]} ↔ ${game.board[b]} · no ${minimumWordLength(game)}+ letter word`,'No move used · choose another neighbour');message('No move used. Try another neighbouring letter.');return;}
+  const combo=comboEffect(game,a,b),next=swapGame(game,a,b),matches=directWordFirst(move.matches,a,b);
+  busy=true;selected=null;hinted=[];smashArmed=false;showMovePreview(`${game.board[a]} ↔ ${game.board[b]}`,`${matches.map(m=>m.word).join(' + ')||'POWER COMBO'} · watch these letters exchange`);updateHud();paintSelection();
   const first=document.querySelector(`[data-cell="${a}"]`),second=document.querySelector(`[data-cell="${b}"]`);
-  const dx=(b%gridFor(game).columns-a%gridFor(game).columns)*100,dy=(Math.floor(b/gridFor(game).columns)-Math.floor(a/gridFor(game).columns))*100;
-  first.style.transform=`translate(${dx}%,${dy}%)`;second.style.transform=`translate(${-dx}%,${-dy}%)`;first.classList.add('swapping');second.classList.add('swapping');tone();await pause(180);
+  const firstBox=first.getBoundingClientRect(),secondBox=second.getBoundingClientRect();
+  first.style.transform=`translate(${secondBox.left-firstBox.left}px,${secondBox.top-firstBox.top}px)`;second.style.transform=`translate(${firstBox.left-secondBox.left}px,${firstBox.top-secondBox.top}px)`;first.classList.add('swapping');second.classList.add('swapping');tone();await pause(320);
   game=next;game.moves--;game.stats={...runStats(game),movesUsed:runStats(game).movesUsed+1,powerCombos:runStats(game).powerCombos+Number(!!combo)};renderBoard();save();await settle(matches,{...combo,anchors:[b,a],deliberate:true});
 }
 function choose(index){
@@ -268,9 +269,9 @@ function choose(index){
   if(game.board[index]==='#'){selected=null;paintSelection();showTreasureHelp();return;}
   clearTimeout(calloutTimer);$('#combo-callout').classList.remove('show');
   if(smashArmed){performSmash(index);return;}
-  if(selected===index){selected=null;paintSelection();return;}
+  if(selected===index){selected=null;hideMovePreview();paintSelection();return;}
   if(selected!==null&&adjacent(selected,index,game)){attemptSwap(selected,index);return;}
-  selected=index;if(!hinted.includes(index)){hinted=[];hideMovePreview();}tone();paintSelection();message(hinted.length?'Now choose the other glowing stone to make the word shown above.':'Now choose a neighbour above, below, left or right.');
+  selected=index;if(!hinted.includes(index)){hinted=[];showMovePreview(`${game.board[index]} SELECTED`,'Tap a touching letter to swap with it','Above, below, left or right · or swipe in that direction');}tone();paintSelection();message(hinted.length?'Now choose the other glowing stone to make the word shown above.':'Now choose a neighbour above, below, left or right.');
 }
 async function performSmash(index){
   if(busy||game.status!=='playing'||(game.charge<5&&game.smashes<1))return;
@@ -482,8 +483,8 @@ $('#chapter-picker').innerHTML=Array.from({length:Math.ceil(LEVEL_COUNT/7)},(_,i
 $('#chapter-picker').addEventListener('change',()=>{if(busy)return;viewedChapter=Number($('#chapter-picker').value);mapUI();});
 $('#previous-region').addEventListener('click',()=>{if(busy)return;viewedChapter=chapterFor(mapFirst).number-1;mapUI();});
 $('#next-region').addEventListener('click',()=>{if(busy)return;viewedChapter=chapterFor(mapFirst).number+1;mapUI();});
-$('#board').addEventListener('pointerdown',e=>{const tile=e.target.closest('[data-cell]');if(tile&&(!e.button||e.pointerType!=='mouse')&&!busy){e.preventDefault();pointerStart={index:Number(tile.dataset.cell),x:e.clientX,y:e.clientY,id:e.pointerId};}});
-window.addEventListener('pointerup',e=>{if(!pointerStart||e.pointerId!==pointerStart.id)return;const start=pointerStart;pointerStart=null;const tile=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-cell]');if(!tile)return;const end=Number(tile.dataset.cell);if(end!==start.index&&adjacent(start.index,end,game)&&!smashArmed)attemptSwap(start.index,end);else if(end===start.index)choose(end);});
+$('#board').addEventListener('pointerdown',e=>{const tile=e.target.closest('[data-cell]');if(tile&&e.isPrimary!==false&&(!e.button||e.pointerType!=='mouse')&&!busy){e.preventDefault();pointerStart={index:Number(tile.dataset.cell),x:e.clientX,y:e.clientY,id:e.pointerId,threshold:Math.max(10,Math.min(18,tile.getBoundingClientRect().width*.25))};tile.setPointerCapture?.(e.pointerId);}});
+window.addEventListener('pointerup',e=>{if(!pointerStart||e.pointerId!==pointerStart.id)return;const start=pointerStart;pointerStart=null;const end=swipeTarget(start.index,e.clientX-start.x,e.clientY-start.y,game,start.threshold);if(end===start.index)choose(start.index);else if(end!==null&&!smashArmed)attemptSwap(start.index,end);else if(end===null)showMovePreview('SWIPE STRAIGHT TO SWAP','Use left, right, up or down','No move used · you can also tap two touching letters');});
 window.addEventListener('pointercancel',()=>pointerStart=null);window.addEventListener('blur',()=>pointerStart=null);
 $('#board').addEventListener('click',e=>{if(e.detail===0&&e.target.closest('[data-cell]'))choose(Number(e.target.closest('[data-cell]').dataset.cell));});
 $('#board').addEventListener('keydown',e=>{const tile=e.target.closest('[data-cell]');if(!tile)return;const index=Number(tile.dataset.cell);let next=index;

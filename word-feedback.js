@@ -2,8 +2,9 @@ import {scoreMatches} from './swap-engine.js';
 
 // Reading time is independent of animation: reduced motion must not rush words.
 export function revealTiming(speed='read',chain=1){
-  return {word:speed==='quick'?(chain===1?1200:900):(chain===1?2200:1800),break:180,fall:speed==='quick'?300:550};
+  return {word:speed==='quick'?(chain===1?1500:1000):(chain===1?3000:2200),break:220,fall:speed==='quick'?350:600};
 }
+export function directWordFirst(matches,a,b){return [...matches].sort((x,y)=>Number(y.indices.includes(a)&&y.indices.includes(b))-Number(x.indices.includes(a)&&x.indices.includes(b))||y.word.length-x.word.length);}
 export function matchLocation(match,columns=7){
   const first=match.indices[0];
   return match.direction==='down'?`Down column ${first%columns+1} ↓`:`Across row ${Math.floor(first/columns)+1} →`;
