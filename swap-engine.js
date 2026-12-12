@@ -1,3 +1,4 @@
+import {variedLetter} from './letter-quality.js';
 import {gridFor} from './board-layout.js';
 import { WORDS } from './words.js';
 export const COLS=7, ROWS=8, CELLS=COLS*ROWS;
@@ -37,8 +38,9 @@ export function collapse(board,removed,rng=Math.random){
   for(let col=0;col<COLS;col++){
     const survivors=[];
     for(let row=ROWS-1;row>=0;row--){const from=row*COLS+col;if(!gone.has(from))survivors.push({letter:board[from],from});}
-    for(let row=ROWS-1;row>=0;row--){const to=row*COLS+col,item=survivors[ROWS-1-row],distance=item?(to-item.from)/COLS:ROWS-survivors.length;next[to]=item?.letter??randomLetter(rng);drops.push({to,from:item?.from??(row-distance)*COLS+col,isNew:!item,distance});}
+    for(let row=ROWS-1;row>=0;row--){const to=row*COLS+col,item=survivors[ROWS-1-row],distance=item?(to-item.from)/COLS:ROWS-survivors.length;next[to]=item?.letter??null;drops.push({to,from:item?.from??(row-distance)*COLS+col,isNew:!item,distance});}
   }
+  for(const drop of drops.filter(d=>d.isNew).sort((a,b)=>a.to-b.to))next[drop.to]=variedLetter(next,drop.to,rng);
   return {board:next,drops};
 }
 export function scoreMatches(matches,cascade=1){

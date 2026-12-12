@@ -1,3 +1,4 @@
+import {variedLetter,letterClumps,createsNewClumps} from './letter-quality.js';
 import {gridFor} from './board-layout.js';
 import {regionRuleFor,regionalGoalLabel} from './region-rules.js';
 import {COMPACT_BOARDS} from './compact-boards.js';
@@ -41,12 +42,22 @@ export function boardCounts(game){
   return {words:wordsFor(game).length,wordSwaps:moves.filter(m=>m.matches.length).length,comboSwaps:moves.filter(m=>m.combo||m.matches.length>1).length,familiarSwaps:moves.filter(m=>m.matches.some(match=>FAMILIAR_WORDS.has(match.word))).length};
 }
 export function findMove(board,min=3,specials={}){return findMoves(board,1,specials,min)[0]||null;}
+export function treasureGuide(game){
+  const {columns,rows}=gridFor(game);
+  return game.board.flatMap((letter,index)=>letter==='#'?[{index,column:index%columns,rowsLeft:rows-1-Math.floor(index/columns),route:Array.from({length:rows-1-Math.floor(index/columns)},(_,i)=>index+(i+1)*columns),landing:(rows-1)*columns+index%columns}]:[]);
+}
+export function treasureImpact(game,move){
+  const before=treasureGuide(game);if(!before.length)return {rowsDropped:0,landed:0};
+  const switched=swapGame(game,move.a,move.b),result=applyClear(switched,move.matches,1,()=>.5,{deliberate:true,anchors:[move.b,move.a],forced:move.combo?[move.a,move.b]:[],skipRefill:true});
+  const after=treasureGuide(result.game),columns=gridFor(game).columns;
+  return {rowsDropped:before.reduce((n,chest)=>{const next=after.find(c=>c.column===chest.column);return n+(next?Math.max(0,(next.index-chest.index)/columns):chest.rowsLeft);},0),landed:result.collected};
+}
 export function makeBoard(level=1,rng=Math.random,options={}){
   const grid=gridFor(options.layout),{columns:COLS,rows:ROWS,cells:CELLS}=grid;
   const def=levelDefinition(level),min=options.minWordLength||3,tokens=new Set(options.relics||[]),fallback=seededRandom(def.seed^0xCA7);
   for(let attempt=0;attempt<180;attempt++){
-    const random=attempt<100?rng:fallback,board=Array.from({length:CELLS},()=>randomLetter(random)),locked=new Set(tokens),patterns=[];
-    tokens.forEach(i=>board[i]='#');
+    const random=attempt<100?rng:fallback,board=Array(CELLS).fill(null),locked=new Set(tokens),patterns=[];
+    tokens.forEach(i=>board[i]='#');for(let i=0;i<CELLS;i++)if(board[i]===null)board[i]=variedLetter(board,i,random);
     const pool=COMMON.filter(w=>w.length>=min&&w.length<=Math.min(def.maxWordLength,Math.max(COLS,ROWS))&&weakSpots(w,min).length);
     const vertical=def.orientation?def.orientation==='down':(level+attempt)%2===0;
     for(let band=0;band<3;band++){
@@ -67,11 +78,11 @@ export function makeBoard(level=1,rng=Math.random,options={}){
     if(patterns.length<3)continue;
     // Repair accidental words without disturbing any of the three intended swaps.
     for(let repair=0;repair<24;repair++){
-      const matches=findWords(board,min);if(!matches.length)break;
-      let changed=false;for(const match of matches){const cells=match.indices.filter(i=>!locked.has(i));if(cells.length){board[cells[Math.floor(random()*cells.length)]]=randomLetter(random);changed=true;}}
+      const matches=[...findWords(board,min),...letterClumps(board).map(indices=>({indices}))];if(!matches.length)break;
+      let changed=false;for(const match of matches){const cells=match.indices.filter(i=>!locked.has(i));if(cells.length){const index=cells[Math.floor(random()*cells.length)];board[index]=variedLetter(board,index,random);changed=true;}}
       if(!changed)break;
     }
-    if(findWords(board,min).length)continue;
+    if(findWords(board,min).length||letterClumps(board).length)continue;
     if(patterns.every(p=>findWords(swap(board,p.a,p.b),min).some(m=>m.word===p.word)))return board;
   }
   throw new Error(`Could not construct a quiet, playable board for level ${level}`);
@@ -122,7 +133,7 @@ function prepareRegion(game,definition){
   game.objectives.push({kind:'regional',goal:selected.length});return game;
 }
 export function goalComplete(game){return game.objectives.every(goal=>objectiveValue(game,goal)>=goal.goal);}
-export function objectiveLabel(goal,game){if(goal.kind==='regional')return `${regionalGoalLabel(game||{})} · ${goal.goal}`;return {score:`Score ${goal.goal.toLocaleString()} points`,ice:`Crack ${goal.goal} ice layers`,runes:`Unearth ${goal.goal} runes`,relics:`Land ${goal.goal} treasure${goal.goal===1?'':' chests'}`,long:`Make ${goal.goal} ${goal.minLength}+-letter words · your swaps`,words:`Make ${goal.goal} words with your swaps`,forge:`Forge ${goal.goal} power rune${goal.goal===1?'':'s'}`,powers:`Trigger ${goal.goal} power rune${goal.goal===1?'':'s'}`,combos:`Combine ${goal.goal} pair${goal.goal===1?'':'s'} of power runes`}[goal.kind];}
+export function objectiveLabel(goal,game){if(goal.kind==='regional')return `${regionalGoalLabel(game||{})} · ${goal.goal}`;return {score:`Score ${goal.goal.toLocaleString()} points`,ice:`Crack ${goal.goal} ice layers`,runes:`Unearth ${goal.goal} runes`,relics:`Drop ${goal.goal} chest${goal.goal===1?'':'s'} to the bottom`,long:`Make ${goal.goal} ${goal.minLength}+-letter words · your swaps`,words:`Make ${goal.goal} words with your swaps`,forge:`Forge ${goal.goal} power rune${goal.goal===1?'':'s'}`,powers:`Trigger ${goal.goal} power rune${goal.goal===1?'':'s'}`,combos:`Combine ${goal.goal} pair${goal.goal===1?'':'s'} of power runes`}[goal.kind];}
 export function objectiveSummary(game){return game.objectives.map(goal=>`${objectiveLabel(goal,game)} · ${Math.min(goal.goal,objectiveValue(game,goal))}/${goal.goal}`).join(' + ');}
 export function objectivePercent(game){return game.objectives.reduce((sum,goal)=>sum+Math.min(1,objectiveValue(game,goal)/goal.goal),0)/game.objectives.length*100;}
 export function swapGame(game,a,b){
@@ -190,7 +201,7 @@ export function applyClear(game,matches=[],chain=1,rng=Math.random,options={}){
   const points=scoreMatches(matches,chain)+(options.bonus||0)+triggered.length*80+collected*150+regionalBonus;
   next.stats.forged+=created.length;
   next.score+=points;
-  const supplied=smartRefill(next,drops,rng,{finishCascade:chain>=8});
+  const supplied=options.skipRefill?next:smartRefill(next,drops,rng,{finishCascade:chain>=8});
   const effects=[...new Set(regionalNotes),...created.map(p=>`${p.type==='blast'?'BLAST':p.type==='row'?'ROW':'COLUMN'} RUNE FORGED`),...(next.progress.ice>game.progress.ice?[`${next.progress.ice-game.progress.ice} ICE CRACKED`]:[]),...(next.progress.runes>game.progress.runes?[`${next.progress.runes-game.progress.runes} RUNE${next.progress.runes-game.progress.runes===1?'':'S'} UNEARTHED`]:[]),...(collected?[`${collected} TREASURE LANDED`]:[]),...(next.charge>=5&&game.charge<5?['VIKING FURY READY']:[])];
   return {game:supplied,smartRefilled:supplied!==next,removed,triggered,created,points,drops,collected,effects};
 }
@@ -209,7 +220,7 @@ export function smartRefill(game,drops,rng=Math.random,{finishCascade=false}={})
     const board=[...game.board],min=minimumWordLength(game);
     for(let attempt=0;attempt<60;attempt++){
       const matches=findWords(board,min);if(!matches.length)break;
-      for(const match of matches){const cells=match.indices.filter(i=>editable.has(i));if(!cells.length)return game;const cell=cells[Math.floor(rng()*cells.length)];board[cell]=randomLetter(rng);}
+      for(const match of matches){const cells=match.indices.filter(i=>editable.has(i));if(!cells.length)return game;const cell=cells[Math.floor(rng()*cells.length)];board[cell]=variedLetter(board,cell,rng);}
     }
     if(findWords(board,min).length)return game;
     best={...game,board};
@@ -237,7 +248,7 @@ export function smartRefill(game,drops,rng=Math.random,{finishCascade=false}={})
           if([...desired].some(([i,l])=>(!editable.has(i)||locked.has(i))&&best.board[i]!==l))continue;
           const board=[...best.board];let changed=false;
           for(const [i,l] of desired)if(board[i]!==l){board[i]=l;changed=true;}
-          if(!changed||findWords(board,min).length)continue;
+          if(!changed||createsNewClumps(best.board,board)||findWords(board,min).length)continue;
           const move=analyzeSwap(board,a,b,best.specials,min);
           if(!move?.matches.some(m=>m.word===word))continue;
           const candidate={...best,board},choices=familiarMoves(candidate,FAMILIAR_CHOICES).length;
@@ -258,11 +269,17 @@ export function bestMove(game){
   const {columns:COLS,cells:CELLS}=gridFor(game);
   const all=findMoves(game.board,Infinity,game.specials,minimumWordLength(game)),familiar=all.filter(move=>move.matches.some(match=>FAMILIAR_WORDS.has(match.word)));
   // Hints teach a recognisable word even when an obscure word would earn more.
-  const candidates=game.objectives.some(g=>g.kind==='combos'&&objectiveValue(game,g)<g.goal)?all.filter(m=>m.combo||m.matches.some(w=>FAMILIAR_WORDS.has(w.word))):familiar.length?familiar:all;let best=null,bestScore=-Infinity;
+  let candidates=game.objectives.some(g=>g.kind==='combos'&&objectiveValue(game,g)<g.goal)?all.filter(m=>m.combo||m.matches.some(w=>FAMILIAR_WORDS.has(w.word))):familiar.length?familiar:all;
+  if(game.board.includes('#')){
+    candidates=candidates.map(move=>({...move,treasure:treasureImpact(game,move)}));
+    const dropping=candidates.filter(move=>move.treasure.rowsDropped>0||move.treasure.landed>0);if(dropping.length)candidates=dropping;
+  }
+  let best=null,bestScore=-Infinity;
   for(const move of candidates){
     const switched=swapGame(game,move.a,move.b),cells=new Set(move.matches.flatMap(m=>m.indices));let value=scoreMatches(move.matches)/50+(move.combo?35:0);
     value+=move.matches.filter(m=>COMMON.includes(m.word)).length*3;
-    if(game.level<=3){const def=levelDefinition(game.level),teaching=game.mode==='gentle'?def.gentleWords:def.words;for(const match of move.matches){const index=teaching?.indexOf(match.word)??-1;if(index>=0)value+=30-index*5;}}
+    if(move.treasure)value+=move.treasure.rowsDropped*60+move.treasure.landed*150;
+    if(game.level<=3){const def=levelDefinition(game.level),teaching=game.mode==='gentle'?def.gentleWords:def.words;for(const match of move.matches){const index=teaching?.indexOf(match.word)??-1;if(index>=0)value+=300-index*100;}}
     for(const i of cells){if(game.runes[i])value+=12;for(const j of [i,...neighbours(i,game)])if(game.ice[j])value+=3;}
     if(game.objectives.some(g=>g.kind==='relics'))for(let i=0;i<CELLS;i++)if(switched.board[i]==='#')value+=[...cells].filter(j=>j%COLS===i%COLS&&j>i).length*10;
     if(game.region){value+=[...cells].filter(i=>game.region.marks[i]).length*40;if(game.region.kind==='volcano')value+=move.matches.filter(m=>m.word.length>=game.region.longLength).length*55;}

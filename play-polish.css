@@ -1,4 +1,17 @@
 .short-name{display:none}
+.speed-option{min-width:0;max-width:100%;grid-template-columns:minmax(0,1fr)}
+.speed-option select{min-width:0;width:100%;max-width:100%;box-sizing:border-box}
+.treasure-route{outline:2px solid #ffe19b;outline-offset:-2px;border-radius:7px}
+.treasure-route:before{content:'↓';position:absolute;right:1px;top:0;color:#fff0b3;font:900 11px/1 system-ui;z-index:3;pointer-events:none}
+.treasure-landing{outline:3px dashed #ffe18c;outline-offset:-3px}
+.treasure-docks{position:absolute;left:5px;right:5px;bottom:-9px;height:17px;z-index:8;pointer-events:none}
+.treasure-docks span{position:absolute;transform:translateX(-50%);display:grid;place-items:center;width:25px;height:17px;border:1px solid #55351a;border-radius:5px;background:#ffe49a;color:#173b4b;font:900 13px/1 system-ui}
+.treasure-coach{flex:1;min-width:0;min-height:43px;background:#193e50;color:#ffe3a0;border:1px solid #c7a867;border-radius:7px;padding:5px 6px;text-align:center;cursor:pointer;line-height:1.3}
+.treasure-coach b{display:block;font:400 13px/1.2 var(--title)}.treasure-coach small{font:700 10px/1.3 system-ui;color:#c8ebe6}
+.game-feedback:has(.treasure-coach:not([hidden])) #word-strip{display:none}
+.game-feedback:has(.treasure-coach:not([hidden])) #game-message{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.treasure-current-state{border:1px solid #e5c980;border-radius:9px;padding:12px;background:#122e42;color:#ffe5a6!important}
+.puzzle-zone:has(.treasure-coach:not([hidden])){--treasure-extra:14px}
 .board{grid-template-columns:repeat(var(--board-columns,7),minmax(0,1fr))}
 .region-mark{position:absolute;top:1px;left:1px;display:grid;place-items:center;min-width:15px;height:15px;border-radius:50%;background:#fce69c;color:#26364e;font:900 11px/1 system-ui;border:1px solid white;box-shadow:0 0 8px #ffd76a;z-index:2;pointer-events:none}
 .region-mark[data-kind=crystal]{background:#e0aaff}.region-mark[data-kind=snow]{background:#c9f5ff}.region-mark[data-kind=volcano]{background:#ffbc65}.region-mark[data-kind=aurora]{background:#91ffc2}.region-mark[data-kind=lagoon]{background:#8ffcf1}
@@ -13,12 +26,19 @@
 .ship-runes{display:flex;gap:5px;justify-content:center;margin:5px 0}.ship-runes i{font-style:normal;color:#657d89;font-size:14px}.ship-runes i.earned{color:#ffe293;text-shadow:0 0 5px #e5ae2d}
 .chapter-ship-change{display:flex;align-items:center;justify-content:center;gap:8px}.chapter-ship-change img{width:43%;height:145px;object-fit:contain;margin:0}.chapter-ship-change>span{color:#ffe095;font-size:30px}.chapter-region-rule{padding:10px;background:#0f2e44;border:1px solid #5e9eab;border-radius:10px;text-align:left}
 @media(max-width:670px){
- body[data-board-layout=compact] .board-frame{width:min(100%,max(240px,calc(100svh - var(--play-allowance) - var(--preview-space) - var(--goal-extra) - env(safe-area-inset-top) - env(safe-area-inset-bottom))))}
+ body:has(#play-screen:not([hidden])) .topbar{height:calc(40px + env(safe-area-inset-top));min-height:40px;padding:calc(3px + env(safe-area-inset-top)) 12px 3px}
+ .score-hud{height:48px!important;min-height:48px!important;margin:0!important;width:100%;padding:1px 8px!important;border-width:2px;gap:10px}
+ .score-hud .move-orb{display:grid;grid-template-rows:24px 8px;align-content:center;justify-items:center;gap:0;width:40px;height:40px;min-width:40px;border-width:2px;box-sizing:border-box;padding:0;overflow:hidden}
+ .score-hud .move-orb strong{font:400 24px/24px var(--title);display:block;margin:0;padding:0;transform:none}
+ .score-hud .move-orb small{font:900 8px/8px system-ui;display:block;margin:0;padding:0;letter-spacing:.2px;white-space:nowrap;transform:none}
+ .score-hud .score-line{margin-bottom:3px;line-height:1}.score-hud .score-track{height:9px}.score-hud .score-track>span{font-size:18px}
+ #tools-dialog{padding:22px;max-height:92svh}#tools-dialog h2{font-size:27px;margin:8px 0 13px}#tools-dialog p{font-size:12px;line-height:1.5;margin:11px 0}#tools-dialog .play-tools{margin:12px 0;gap:6px}#tools-dialog .play-tools button{min-height:36px;font-size:11px}#tools-dialog .speed-option{margin:13px 0;gap:7px}#tools-dialog .speed-option select{padding:10px;font-size:13px}
+ body[data-board-layout=compact] .board-frame{width:min(100%,max(240px,calc(100svh - var(--play-allowance) - var(--preview-space) - var(--goal-extra) - var(--treasure-extra,0px) - env(safe-area-inset-top) - env(safe-area-inset-bottom))))}
  body[data-board-layout=compact] .stone .letter{font-size:clamp(27px,8vw,34px)}
  .region-rule-button{font-size:9px;padding:4px;max-width:67px;overflow:hidden}
  .longship-dock .ship-runes{gap:3px}.longship-dock .ship-runes i{font-size:11px}
 }
-@media(min-width:671px) and (max-height:850px){body[data-board-layout=compact] .board-frame{width:min(100%,max(240px,calc(100svh - var(--desktop-allowance) - var(--preview-space) - var(--goal-extra))))}}
+@media(min-width:671px) and (max-height:850px){body[data-board-layout=compact] .board-frame{width:min(100%,max(240px,calc(100svh - var(--desktop-allowance) - var(--preview-space) - var(--goal-extra) - var(--treasure-extra,0px))))}}
 .move-preview{height:52px;min-width:0;margin:4px 0 6px;padding:5px 9px;box-sizing:border-box;text-align:center;background:#102f46;border:1px solid #dfbf74;border-radius:9px;display:flex;flex-direction:column;justify-content:center;gap:3px}
 .move-preview strong{font:400 23px/1 var(--title);color:#ffe59b;letter-spacing:1px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;max-width:100%}
 .move-preview small{font:700 11px/1.3 system-ui;color:#c5f4f0;white-space:nowrap;overflow-x:auto;overflow-y:hidden;max-width:100%}
@@ -65,7 +85,7 @@ body[data-cascade-speed="read"] .stone.falling{animation-duration:.45s}
   .puzzle-zone{--play-allowance:240px}
   .puzzle-zone:has(.finale-card:not([hidden])),.puzzle-zone:has(#plan-note:not([hidden])){--play-allowance:300px}
   .puzzle-zone:has(.finale-card:not([hidden])):has(#plan-note:not([hidden])){--play-allowance:328px}
-  .board-frame{padding:5px;width:min(100%,max(252px,calc((100svh - var(--play-allowance) - var(--preview-space) - var(--goal-extra) - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * .875)));margin:0 auto}
+  .board-frame{padding:5px;width:min(100%,max(252px,calc((100svh - var(--play-allowance) - var(--preview-space) - var(--goal-extra) - var(--treasure-extra,0px) - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * .875)));margin:0 auto}
   .board{gap:3px}.stone .letter{font-size:clamp(23px,6.5vw,28px)}.stone .letter-value{font-size:8px;right:7px;bottom:6px}
   .game-feedback{min-height:31px;gap:6px;margin:1px 0}.game-feedback .game-message{font-size:11px;line-height:1.3;min-height:28px;max-height:28px;overflow:auto;padding:3px 0}
   .word-strip{height:31px;padding:2px 0}.word-strip button{font-size:12px;padding:6px}.word-strip button small{font-size:9px;margin-left:4px}
@@ -90,7 +110,7 @@ body[data-cascade-speed="read"] .stone.falling{animation-duration:.45s}
   .objective-list{margin:4px 0}.quest-goal{min-height:29px;padding:4px 7px;gap:7px}.quest-goal>span{font-size:18px}.quest-goal>div{display:flex;align-items:center;justify-content:space-between;gap:8px}.quest-goal b{font-size:11px}.quest-goal small{font-size:10px;white-space:nowrap;margin:0}
   .finale-card{height:32px;min-height:32px;padding:3px 7px;gap:6px;margin:4px 0}.finale-copy small,.finale-copy p{display:none}.finale-copy>b{font-size:13px}.finale-seals{position:absolute;right:9px;top:7px}.finale-seals span{font-size:10px}#finale-art{width:28px}#finale-art svg{height:25px}
   .board-counts{height:29px;min-height:29px;margin:3px 0}.puzzle-zone{--desktop-allowance:340px}.puzzle-zone:has(.finale-card:not([hidden])),.puzzle-zone:has(#plan-note:not([hidden])){--desktop-allowance:372px}.puzzle-zone:has(.finale-card:not([hidden])):has(#plan-note:not([hidden])){--desktop-allowance:410px}
-  .board-frame{padding:5px;width:min(100%,max(252px,calc((100svh - var(--desktop-allowance) - var(--preview-space) - var(--goal-extra)) * .875)));margin:0 auto}.board{gap:3px}.stone .letter{font-size:26px}
+  .board-frame{padding:5px;width:min(100%,max(252px,calc((100svh - var(--desktop-allowance) - var(--preview-space) - var(--goal-extra) - var(--treasure-extra,0px)) * .875)));margin:0 auto}.board{gap:3px}.stone .letter{font-size:26px}
   .game-feedback{min-height:32px;gap:6px;margin:1px 0}.game-feedback .game-message{font-size:11px;line-height:1.3;max-height:29px;min-height:29px;overflow:auto;padding:3px 0}.word-strip{height:32px}.combo-recap-button{font-size:9px;padding:5px;min-width:48px}
   .power-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:3px}.power-button{width:auto;min-width:0;height:43px;display:grid;grid-template-columns:30px minmax(0,1fr);grid-template-rows:1fr 1fr;gap:0 5px;text-align:left;align-items:center}.power-button .power-icon{grid-column:1;grid-row:1/3;width:30px;height:34px;font-size:23px;border-radius:9px}.power-button b{grid-column:2;grid-row:1;align-self:end;font-size:10px;letter-spacing:0}.power-button>small{grid-column:2;grid-row:2;align-self:start;font-size:9px;line-height:1.2;margin-top:2px}
   .plan-note{font-size:11px;margin:3px 0;line-height:1.3;min-height:0}
@@ -98,7 +118,8 @@ body[data-cascade-speed="read"] .stone.falling{animation-duration:.45s}
 @media(prefers-reduced-motion:reduce){.fury-weapon{display:none}.smash-overlay.active>svg[data-warrior]{animation:none!important;opacity:0}.stone.falling{animation:none!important}.stone.word-glow{animation:none!important}}
 
 /* The guide replaces the small feedback row while reading, preserving phone board space. */
-.puzzle-zone:has(.move-preview:not([hidden])) .game-feedback{display:none}
+.puzzle-zone:has(.move-preview:not([hidden])) .game-feedback:not(:has(.treasure-coach:not([hidden]))){display:none}
+.puzzle-zone:has(.move-preview:not([hidden])):has(.treasure-coach:not([hidden])){--preview-space:123px}
 
 .board-frame.viking-vibes{animation:viking-earthquake .6s ease-in-out both}
 @keyframes viking-earthquake{15%,55%{transform:translate(-4px,2px) rotate(-.4deg)}35%,75%{transform:translate(4px,-2px) rotate(.4deg)}0%,100%{transform:none}}
@@ -108,3 +129,12 @@ body[data-cascade-speed="read"] .stone.falling{animation-duration:.45s}
 .shipyard-comparison.fully-restored{display:block}.shipyard-comparison.fully-restored .ship-dialog-art{width:230px;height:175px;margin:auto}
 
 .chapter-ship-change.no-ship-change #chapter-ship{width:230px;height:175px}
+@media(max-width:670px){
+ body:has(#play-screen:not([hidden])) .topbar{height:calc(40px + env(safe-area-inset-top));min-height:40px;padding:calc(3px + env(safe-area-inset-top)) 12px 3px}
+ #tools-dialog .play-tools{margin:12px 0;gap:6px}#tools-dialog .play-tools button{min-height:36px;font-size:11px}
+}
+@media(max-width:670px){
+ .score-hud .move-orb{grid-template-rows:22px 7px}
+ .score-hud .move-orb strong{font-size:22px;line-height:22px}
+ .score-hud .move-orb small{font-size:7px;line-height:7px}
+}

@@ -84,7 +84,7 @@ Campaign source and checks:
 - `node scripts/build-campaign.mjs`: regenerates and validates all 200 openings.
 - `node scripts/audit-campaign.mjs`: runs one seeded heuristic playthrough per board size/level/difficulty and writes `audits/campaign-simulation.json`.
 
-The recorded automated sample completed all 1,200 board-size/level/mode runs without runtime errors. Classic wins: 200/200 gentle, 198/200 family, 171/200 challenge. Compact wins: 200/200 gentle, 193/200 family, 172/200 challenge. All first twenty levels were completed in all six configurations. The bot uses full board knowledge, a fixed refill sample and an objective heuristic; its misses and wins are not proof of human solvability or difficulty.
+The recorded automated sample completed all 1,200 board-size/level/mode runs without runtime errors. Classic wins: 199/200 gentle, 198/200 family, 166/200 challenge. Compact wins: 200/200 gentle, 199/200 family, 170/200 challenge. All first twenty levels were completed in gentle/family and compact challenge; the classic challenge bot missed levels 2, 11 and 17. The bot uses full board knowledge, a fixed refill sample and an objective heuristic; its misses and wins are not proof of human solvability or difficulty.
 
 Adventure tests cover star thresholds, deliberate-swap accounting, combo geometry, the first ten teaching boards, daily seed/refill reproducibility, saved collections, campaign separation, rewards and offline cosmetic assets.
 
@@ -114,7 +114,7 @@ The full accepted dictionary remains available for swaps and cascades, including
 
 Smart refills aim for two familiar choices, modifying only newly falling letters and preserving surviving tiles, powers and terrain. Real automatic matches continue to cascade. At the eight-wave safety limit, incoming letters are chosen to settle the board where possible. If no familiar-word swap remains, or the chain still cannot settle, Viking Vibes shakes the board and supplies a free quiet opening. Score, moves, hints, shuffles, fury, treasure positions, objectives, ice, buried runes and charged powers are retained. Existing saves receive the same availability check. Daily changes remain deterministic across reloads.
 
-The same sample checked the familiar-choice guarantee after every resolved move. Viking Vibes was used 17 times in classic Explorers and four in compact Explorers; neither standard nor challenge sample needed it. These are seeded bot samples, not a promise about every player’s experience.
+The same sample checked the familiar-choice guarantee after every resolved move. Viking Vibes was used five times in classic Explorers and four in compact Explorers; neither standard nor challenge sample needed it. These are seeded bot samples, not a promise about every player’s experience.
 
 ### Compact play, region rules and shipyard
 
@@ -123,3 +123,11 @@ New phone quests default to 6×6; desktop defaults to classic 7×8. Tools → Bo
 The fjord teaches harbour salvage. Later regions add crystal echoes (double the word’s points), packed snow (two layers per marked seal), cooling lava vents (deliberate long words clear around a vent), aurora links (a matched sky rune awakens a partner) and steam bursts (a matched vent clears a column). Marked spaces stay fixed as letters fall. Each mechanic has a first-encounter explanation, an accessible marker and a reminder button; its goal is listed alongside the existing quest. Played older quests retain their previous goals until their next quest.
 
 The word reveal identifies the exact board word, its location and rewards before breaking. Power creation, ice, buried runes, treasure and regional bonuses appear in this feedback and in Recap. The shipyard compares the current ship with the next improvement and shows chapter rune progress. Later restorations add deck lanterns, cargo, golden rigging, a saga banner and an aurora wake. Chapter arrivals show the actual previous and newly restored ship, followed by the new region rule.
+
+### Letter variety and treasure guidance
+
+Openings and new falling letters avoid identical triples and 2×2 patches. Contextual weights discourage repeated neighbouring letters and long vowel runs while retaining ordinary doubles such as BOOK. Smart word placement also rejects new clumps. Gravity preserves surviving letters: an existing played board is not silently rewritten to remove its old repetitions.
+
+Treasure quests label their goal as dropping a chest to the bottom, mark the supporting column and landing square, and show the remaining rows below the board. Tap the chest for instructions about the current column and its letters. Level 4 provides a free demonstration hint without spending the player's hints. Treasure hints prefer familiar swaps whose simulated clear actually lowers or delivers a chest; they state that immediate benefit. Chest movement and delivery get their own reading pause.
+
+Phone checks cover the reported played 7×8 board and a fresh 6×6 board at 360×700 and 320×568. The move label stays inside its circle, the score header is tighter, and Tools selects remain inside their scrolling dialog. The current quest and saved progress are preserved.
