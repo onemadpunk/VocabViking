@@ -1,58 +1,94 @@
 [
   {
     "id": 1,
-    "title": "First Light",
-    "kind": "score",
+    "title": "Your First Words",
+    "kind": "words",
     "objective": {
-      "kind": "score",
-      "goal": 300
+      "kind": "words",
+      "goal": 2
     },
     "chapter": 1,
     "slot": 1,
-    "pattern": "diagonal",
+    "pattern": "islands",
     "seed": 342361,
     "moves": 12,
-    "maxWordLength": 4,
+    "maxWordLength": 6,
     "finale": false,
-    "recovery": true
+    "recovery": true,
+    "words": [
+      "WORD",
+      "HOME",
+      "SAIL"
+    ],
+    "gentleWords": [
+      "CAT",
+      "HOME",
+      "SUN"
+    ],
+    "orientation": "across",
+    "guide": "Swap the two glowing stones. Spell a word across or down. Stone colours do not need to match."
   },
   {
     "id": 2,
-    "title": "Frozen Footsteps",
+    "title": "Break the Ice",
     "kind": "ice",
     "objective": {
       "kind": "ice",
-      "goal": 5
+      "goal": 8
     },
     "chapter": 1,
     "slot": 2,
-    "pattern": "islands",
+    "pattern": "corners",
     "seed": 350280,
-    "moves": 20,
-    "maxWordLength": 4,
+    "moves": 17,
+    "maxWordLength": 6,
     "finale": false,
-    "recovery": false
+    "recovery": false,
+    "words": [
+      "COLD",
+      "SNOW",
+      "WARM"
+    ],
+    "gentleWords": [
+      "ICE",
+      "SNOW",
+      "HOT"
+    ],
+    "orientation": "across",
+    "guide": "Spell on or beside the frosty stones to crack the ice. Aim your next word at an icy patch."
   },
   {
     "id": 3,
-    "title": "Rune Gatherer",
-    "kind": "score",
+    "title": "The Rune Forge",
+    "kind": "forge",
     "objective": {
-      "kind": "score",
-      "goal": 650
+      "kind": "forge",
+      "goal": 1
     },
     "chapter": 1,
     "slot": 3,
     "pattern": "cross",
     "seed": 358199,
-    "moves": 20,
-    "maxWordLength": 5,
+    "moves": 17,
+    "maxWordLength": 6,
     "finale": false,
-    "recovery": false
+    "recovery": false,
+    "words": [
+      "STONE",
+      "FLAME",
+      "SHORE"
+    ],
+    "gentleWords": [
+      "STAR",
+      "DOG",
+      "MOON"
+    ],
+    "orientation": "down",
+    "guide": "Make a longer word to forge a power rune. Open Tools to choose whether its line clears across or down."
   },
   {
     "id": 4,
-    "title": "Sunken Treasure",
+    "title": "Treasure Below",
     "kind": "relics",
     "objective": {
       "kind": "relics",
@@ -62,288 +98,502 @@
     "slot": 4,
     "pattern": "river",
     "seed": 366118,
-    "moves": 20,
-    "maxWordLength": 5,
+    "moves": 18,
+    "maxWordLength": 6,
     "finale": false,
-    "recovery": false
+    "recovery": false,
+    "words": [
+      "BOAT",
+      "GOLD",
+      "LAND"
+    ],
+    "gentleWords": [
+      "SEA",
+      "GOLD",
+      "BOX"
+    ],
+    "orientation": "across",
+    "guide": "Make words below the chest. Gravity pulls it down; bring it to the bottom to collect it."
   },
   {
     "id": 5,
-    "title": "A Longer Spell",
+    "title": "Words of Power",
     "kind": "long",
     "objective": {
       "kind": "long",
       "goal": 2,
-      "minLength": 4
+      "minLength": 5
     },
     "chapter": 1,
     "slot": 5,
-    "pattern": "corners",
+    "pattern": "stairs",
     "seed": 374037,
-    "moves": 20,
-    "maxWordLength": 5,
+    "moves": 19,
+    "maxWordLength": 6,
     "finale": false,
-    "recovery": false
+    "recovery": false,
+    "words": [
+      "FROST",
+      "SHIELD",
+      "FLAME"
+    ],
+    "gentleWords": [
+      "ROCK",
+      "BIRD",
+      "SUN"
+    ],
+    "orientation": "across",
+    "guide": "The goal counts longer words you make with your own swaps. Cascades still earn points, but do not finish this lesson for you."
   },
   {
     "id": 6,
-    "title": "Two Paths",
-    "kind": "score",
+    "title": "Cross of Thunder",
+    "kind": "combos",
     "objective": {
-      "kind": "score",
-      "goal": 700
+      "kind": "combos",
+      "goal": 1
     },
     "chapter": 1,
     "slot": 6,
-    "pattern": "stairs",
+    "pattern": "cross",
     "seed": 381956,
-    "moves": 21,
-    "maxWordLength": 5,
+    "moves": 16,
+    "maxWordLength": 6,
     "finale": false,
-    "recovery": true
+    "recovery": true,
+    "words": [
+      "RUNE",
+      "STAR",
+      "WAVE"
+    ],
+    "gentleWords": [
+      "CAT",
+      "STAR",
+      "SUN"
+    ],
+    "specials": {
+      "24": "row",
+      "25": "column"
+    },
+    "orientation": "down",
+    "guide": "Two charged stones are side by side. Swap the marked pair to combine them into a cross-shaped blast."
   },
   {
     "id": 7,
-    "title": "The Chapter Gate",
+    "title": "Open the Harbour",
     "kind": "ice",
     "objective": {
       "kind": "ice",
-      "goal": 8
+      "goal": 12
     },
     "chapter": 1,
     "slot": 7,
     "pattern": "ring",
     "seed": 389875,
-    "moves": 23,
-    "maxWordLength": 5,
+    "moves": 21,
+    "maxWordLength": 6,
     "finale": true,
-    "recovery": false
+    "recovery": false,
+    "words": [
+      "FJORD",
+      "FROZEN",
+      "SAIL"
+    ],
+    "gentleWords": [
+      "ICE",
+      "BOAT",
+      "SUN"
+    ],
+    "orientation": "across",
+    "guide": "Your first chapter gate. Reach the icy edges, charge Skadi with your own words, and open the harbour."
   },
   {
     "id": 8,
-    "title": "First Light",
+    "title": "Buried Light",
     "kind": "runes",
     "objective": {
       "kind": "runes",
-      "goal": 6
+      "goal": 8
     },
     "chapter": 2,
     "slot": 1,
-    "pattern": "river",
+    "pattern": "diagonal",
     "seed": 397794,
-    "moves": 21,
-    "maxWordLength": 5,
+    "moves": 19,
+    "maxWordLength": 6,
     "finale": false,
-    "recovery": true
+    "recovery": true,
+    "words": [
+      "GLOW",
+      "LIGHT",
+      "GEMS"
+    ],
+    "gentleWords": [
+      "GEM",
+      "GLOW",
+      "RED"
+    ],
+    "orientation": "down",
+    "guide": "Buried runes need a direct hit on their marked letter. Make the word pass through the rune."
   },
   {
     "id": 9,
-    "title": "Frozen Footsteps",
-    "kind": "ice",
+    "title": "Wake the Hammer",
+    "kind": "powers",
     "objective": {
-      "kind": "ice",
-      "goal": 10
+      "kind": "powers",
+      "goal": 2
     },
     "chapter": 2,
     "slot": 2,
-    "pattern": "corners",
+    "pattern": "islands",
     "seed": 405713,
     "moves": 20,
-    "maxWordLength": 5,
+    "maxWordLength": 6,
     "finale": false,
-    "recovery": false
+    "recovery": false,
+    "words": [
+      "STONE",
+      "FLAME",
+      "SHORE"
+    ],
+    "gentleWords": [
+      "STAR",
+      "ROCK",
+      "DOG"
+    ],
+    "specials": {
+      "17": "row",
+      "38": "column"
+    },
+    "orientation": "across",
+    "guide": "Include a charged stone in a word to trigger its power. Its arrow shows the line it will clear."
   },
   {
     "id": 10,
-    "title": "Rune Gatherer",
-    "kind": "runes",
+    "title": "The Long Route",
+    "kind": "words",
     "objective": {
-      "kind": "runes",
-      "goal": 6
+      "kind": "words",
+      "goal": 5
     },
     "chapter": 2,
     "slot": 3,
     "pattern": "stairs",
     "seed": 413632,
-    "moves": 20,
-    "maxWordLength": 5,
+    "moves": 18,
+    "maxWordLength": 6,
     "finale": false,
-    "recovery": false
+    "recovery": false,
+    "words": [
+      "PATH",
+      "TRAIL",
+      "ROAD"
+    ],
+    "gentleWords": [
+      "MAP",
+      "PATH",
+      "RUN"
+    ],
+    "orientation": "down",
+    "guide": "Look for your next word before swapping. Five deliberate words beat five lucky cascades in this quest."
   },
   {
     "id": 11,
-    "title": "Sunken Treasure",
+    "title": "Twin Hoards",
     "kind": "relics",
     "objective": {
       "kind": "relics",
-      "goal": 1
+      "goal": 2
     },
     "chapter": 2,
     "slot": 4,
-    "pattern": "ring",
+    "pattern": "islands",
     "seed": 421551,
     "moves": 20,
-    "maxWordLength": 5,
+    "maxWordLength": 6,
     "finale": false,
-    "recovery": false
+    "recovery": false,
+    "words": [
+      "GOLD",
+      "CHEST",
+      "COIN"
+    ],
+    "gentleWords": [
+      "BAG",
+      "GOLD",
+      "SEA"
+    ],
+    "orientation": "across",
+    "guide": "Two treasure columns need attention. Choose the word that makes space beneath a chest."
   },
   {
     "id": 12,
-    "title": "A Longer Spell",
+    "title": "Split the Frost",
+    "kind": "mixed",
+    "objective": {
+      "kind": "mixed",
+      "ice": 12,
+      "runes": 4
+    },
+    "chapter": 2,
+    "slot": 5,
+    "pattern": "cross",
+    "seed": 429470,
+    "moves": 22,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false,
+    "words": [
+      "FROST",
+      "COLD",
+      "THAW"
+    ],
+    "gentleWords": [
+      "ICE",
+      "WARM",
+      "SUN"
+    ],
+    "orientation": "down",
+    "guide": "Crack the ice and unearth the runes. A power can reach places an ordinary word cannot."
+  },
+  {
+    "id": 13,
+    "title": "Blast Practice",
     "kind": "long",
     "objective": {
       "kind": "long",
       "goal": 2,
-      "minLength": 4
-    },
-    "chapter": 2,
-    "slot": 5,
-    "pattern": "scatter",
-    "seed": 429470,
-    "moves": 20,
-    "maxWordLength": 5,
-    "finale": false,
-    "recovery": false
-  },
-  {
-    "id": 13,
-    "title": "Two Paths",
-    "kind": "mixed",
-    "objective": {
-      "kind": "mixed",
-      "ice": 10,
-      "runes": 5
+      "minLength": 6
     },
     "chapter": 2,
     "slot": 6,
-    "pattern": "diagonal",
+    "pattern": "corners",
     "seed": 437389,
-    "moves": 21,
-    "maxWordLength": 5,
+    "moves": 22,
+    "maxWordLength": 6,
     "finale": false,
-    "recovery": true
+    "recovery": true,
+    "words": [
+      "SILVER",
+      "HAMMER",
+      "FOREST"
+    ],
+    "gentleWords": [
+      "FLAME",
+      "SHORE",
+      "CAT"
+    ],
+    "orientation": "across",
+    "guide": "Long words reward planning. Find the six-letter choices to forge blast runes in standard modes."
   },
   {
     "id": 14,
-    "title": "The Chapter Gate",
+    "title": "The Crystal Gate",
     "kind": "mixed",
     "objective": {
       "kind": "mixed",
-      "ice": 10,
+      "ice": 14,
       "runes": 5
     },
     "chapter": 2,
     "slot": 7,
-    "pattern": "islands",
+    "pattern": "ring",
     "seed": 445308,
     "moves": 23,
-    "maxWordLength": 5,
+    "maxWordLength": 6,
     "finale": true,
-    "recovery": false
+    "recovery": false,
+    "words": [
+      "CRYSTAL",
+      "SHINE",
+      "LIGHT"
+    ],
+    "gentleWords": [
+      "GEM",
+      "STAR",
+      "RED"
+    ],
+    "orientation": "down",
+    "guide": "Finish both goals to open the crystal passage. Save a power for the isolated seals."
   },
   {
     "id": 15,
-    "title": "First Light",
+    "title": "Snowbound Trails",
     "kind": "ice",
     "objective": {
       "kind": "ice",
-      "goal": 10
+      "goal": 16
     },
     "chapter": 3,
     "slot": 1,
-    "pattern": "ring",
+    "pattern": "stairs",
     "seed": 453227,
-    "moves": 21,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
-    "recovery": true
+    "recovery": true,
+    "words": [
+      "WINTER",
+      "SNOW",
+      "FROST"
+    ],
+    "gentleWords": [
+      "ICE",
+      "SNOW",
+      "HAT"
+    ],
+    "orientation": "across",
+    "guide": "Ice is spread between different rows. A column rune can reach several patches in one strike."
   },
   {
     "id": 16,
-    "title": "Frozen Footsteps",
-    "kind": "ice",
+    "title": "Runes on the River",
+    "kind": "runes",
     "objective": {
-      "kind": "ice",
+      "kind": "runes",
       "goal": 10
     },
     "chapter": 3,
     "slot": 2,
-    "pattern": "scatter",
+    "pattern": "river",
     "seed": 461146,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
-    "recovery": false
+    "recovery": false,
+    "words": [
+      "RIVER",
+      "SHORE",
+      "WATER"
+    ],
+    "gentleWords": [
+      "SEA",
+      "BOAT",
+      "WET"
+    ],
+    "orientation": "down",
+    "guide": "Follow the river of buried runes. Aim each swap at a marked letter instead of choosing only the highest score."
   },
   {
     "id": 17,
-    "title": "Rune Gatherer",
-    "kind": "runes",
+    "title": "Forge Ahead",
+    "kind": "forge",
     "objective": {
-      "kind": "runes",
-      "goal": 6
+      "kind": "forge",
+      "goal": 3
     },
     "chapter": 3,
     "slot": 3,
     "pattern": "diagonal",
     "seed": 469065,
-    "moves": 20,
+    "moves": 22,
     "maxWordLength": 6,
     "finale": false,
-    "recovery": false
+    "recovery": false,
+    "words": [
+      "STONE",
+      "FROST",
+      "SHIELD"
+    ],
+    "gentleWords": [
+      "STAR",
+      "ROCK",
+      "DOG"
+    ],
+    "orientation": "across",
+    "guide": "Forge three powers with your own words. Cascades score, but only your swaps create new power runes."
   },
   {
     "id": 18,
-    "title": "Sunken Treasure",
+    "title": "The Frozen Hold",
     "kind": "relics",
     "objective": {
       "kind": "relics",
-      "goal": 1
+      "goal": 2
     },
     "chapter": 3,
     "slot": 4,
-    "pattern": "islands",
+    "pattern": "corners",
     "seed": 476984,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
-    "recovery": false
+    "recovery": false,
+    "words": [
+      "CHEST",
+      "GOLD",
+      "SHIP"
+    ],
+    "gentleWords": [
+      "BOX",
+      "GOLD",
+      "SEA"
+    ],
+    "orientation": "down",
+    "guide": "Compare the two chest columns. Clear beneath the lower chest first to avoid wasting a useful power."
   },
   {
     "id": 19,
-    "title": "A Longer Spell",
-    "kind": "long",
+    "title": "A Captain’s Choice",
+    "kind": "words",
     "objective": {
-      "kind": "long",
-      "goal": 2,
-      "minLength": 4
+      "kind": "words",
+      "goal": 7
     },
     "chapter": 3,
     "slot": 5,
-    "pattern": "cross",
+    "pattern": "islands",
     "seed": 484903,
     "moves": 20,
     "maxWordLength": 6,
     "finale": false,
-    "recovery": false
+    "recovery": false,
+    "words": [
+      "SAIL",
+      "CREW",
+      "NORTH"
+    ],
+    "gentleWords": [
+      "OAR",
+      "BOAT",
+      "SUN"
+    ],
+    "orientation": "across",
+    "guide": "There are several valid moves. Choose one that leaves a useful letter or power ready for your next turn."
   },
   {
     "id": 20,
-    "title": "Two Paths",
-    "kind": "mixed",
+    "title": "Gather the Storm",
+    "kind": "powers",
     "objective": {
-      "kind": "mixed",
-      "ice": 10,
-      "runes": 5
+      "kind": "powers",
+      "goal": 3
     },
     "chapter": 3,
     "slot": 6,
-    "pattern": "river",
+    "pattern": "cross",
     "seed": 492822,
-    "moves": 21,
+    "moves": 23,
     "maxWordLength": 6,
     "finale": false,
-    "recovery": true
+    "recovery": true,
+    "words": [
+      "STORM",
+      "SILVER",
+      "THUNDER"
+    ],
+    "gentleWords": [
+      "WIND",
+      "STAR",
+      "DOG"
+    ],
+    "specials": {
+      "16": "row",
+      "39": "blast"
+    },
+    "orientation": "down",
+    "guide": "Use the starting powers, then forge another. Build toward the next chapter gate with deliberate word choices."
   },
   {
     "id": 21,
@@ -358,7 +608,7 @@
     "slot": 7,
     "pattern": "corners",
     "seed": 500741,
-    "moves": 23,
+    "moves": 24,
     "maxWordLength": 6,
     "finale": true,
     "recovery": false
@@ -369,13 +619,13 @@
     "kind": "score",
     "objective": {
       "kind": "score",
-      "goal": 1950
+      "goal": 2850
     },
     "chapter": 4,
     "slot": 1,
     "pattern": "islands",
     "seed": 508660,
-    "moves": 21,
+    "moves": 22,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -392,7 +642,7 @@
     "slot": 2,
     "pattern": "cross",
     "seed": 516579,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -409,7 +659,7 @@
     "slot": 3,
     "pattern": "river",
     "seed": 524498,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -426,7 +676,7 @@
     "slot": 4,
     "pattern": "corners",
     "seed": 532417,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -444,7 +694,7 @@
     "slot": 5,
     "pattern": "stairs",
     "seed": 540336,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -461,7 +711,7 @@
     "slot": 6,
     "pattern": "ring",
     "seed": 548255,
-    "moves": 21,
+    "moves": 22,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -479,7 +729,7 @@
     "slot": 7,
     "pattern": "scatter",
     "seed": 556174,
-    "moves": 23,
+    "moves": 24,
     "maxWordLength": 6,
     "finale": true,
     "recovery": false
@@ -496,7 +746,7 @@
     "slot": 1,
     "pattern": "corners",
     "seed": 564093,
-    "moves": 21,
+    "moves": 22,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -513,7 +763,7 @@
     "slot": 2,
     "pattern": "stairs",
     "seed": 572012,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -530,7 +780,7 @@
     "slot": 3,
     "pattern": "ring",
     "seed": 579931,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -547,7 +797,7 @@
     "slot": 4,
     "pattern": "scatter",
     "seed": 587850,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -565,7 +815,7 @@
     "slot": 5,
     "pattern": "diagonal",
     "seed": 595769,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -583,7 +833,7 @@
     "slot": 6,
     "pattern": "islands",
     "seed": 603688,
-    "moves": 21,
+    "moves": 22,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -601,7 +851,7 @@
     "slot": 7,
     "pattern": "cross",
     "seed": 611607,
-    "moves": 23,
+    "moves": 24,
     "maxWordLength": 6,
     "finale": true,
     "recovery": false
@@ -618,7 +868,7 @@
     "slot": 1,
     "pattern": "scatter",
     "seed": 619526,
-    "moves": 21,
+    "moves": 22,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -635,7 +885,7 @@
     "slot": 2,
     "pattern": "diagonal",
     "seed": 627445,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -652,7 +902,7 @@
     "slot": 3,
     "pattern": "islands",
     "seed": 635364,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -669,7 +919,7 @@
     "slot": 4,
     "pattern": "cross",
     "seed": 643283,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -687,7 +937,7 @@
     "slot": 5,
     "pattern": "river",
     "seed": 651202,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -705,7 +955,7 @@
     "slot": 6,
     "pattern": "corners",
     "seed": 659121,
-    "moves": 21,
+    "moves": 22,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -723,7 +973,7 @@
     "slot": 7,
     "pattern": "stairs",
     "seed": 667040,
-    "moves": 23,
+    "moves": 24,
     "maxWordLength": 6,
     "finale": true,
     "recovery": false
@@ -734,13 +984,13 @@
     "kind": "score",
     "objective": {
       "kind": "score",
-      "goal": 2200
+      "goal": 3200
     },
     "chapter": 7,
     "slot": 1,
     "pattern": "cross",
     "seed": 674959,
-    "moves": 21,
+    "moves": 22,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -757,7 +1007,7 @@
     "slot": 2,
     "pattern": "river",
     "seed": 682878,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -774,7 +1024,7 @@
     "slot": 3,
     "pattern": "corners",
     "seed": 690797,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -791,7 +1041,7 @@
     "slot": 4,
     "pattern": "stairs",
     "seed": 698716,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -809,7 +1059,7 @@
     "slot": 5,
     "pattern": "ring",
     "seed": 706635,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -826,7 +1076,7 @@
     "slot": 6,
     "pattern": "scatter",
     "seed": 714554,
-    "moves": 21,
+    "moves": 22,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -844,7 +1094,7 @@
     "slot": 7,
     "pattern": "diagonal",
     "seed": 722473,
-    "moves": 23,
+    "moves": 24,
     "maxWordLength": 6,
     "finale": true,
     "recovery": false
@@ -861,7 +1111,7 @@
     "slot": 1,
     "pattern": "stairs",
     "seed": 730392,
-    "moves": 21,
+    "moves": 22,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -878,7 +1128,7 @@
     "slot": 2,
     "pattern": "ring",
     "seed": 738311,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -895,7 +1145,7 @@
     "slot": 3,
     "pattern": "scatter",
     "seed": 746230,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -912,7 +1162,7 @@
     "slot": 4,
     "pattern": "diagonal",
     "seed": 754149,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -930,7 +1180,7 @@
     "slot": 5,
     "pattern": "islands",
     "seed": 762068,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -948,7 +1198,7 @@
     "slot": 6,
     "pattern": "cross",
     "seed": 769987,
-    "moves": 21,
+    "moves": 22,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -966,7 +1216,7 @@
     "slot": 7,
     "pattern": "river",
     "seed": 777906,
-    "moves": 23,
+    "moves": 24,
     "maxWordLength": 6,
     "finale": true,
     "recovery": false
@@ -983,7 +1233,7 @@
     "slot": 1,
     "pattern": "diagonal",
     "seed": 785825,
-    "moves": 21,
+    "moves": 22,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -1000,7 +1250,7 @@
     "slot": 2,
     "pattern": "islands",
     "seed": 793744,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -1017,7 +1267,7 @@
     "slot": 3,
     "pattern": "cross",
     "seed": 801663,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -1034,7 +1284,7 @@
     "slot": 4,
     "pattern": "river",
     "seed": 809582,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -1052,7 +1302,7 @@
     "slot": 5,
     "pattern": "corners",
     "seed": 817501,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -1070,7 +1320,7 @@
     "slot": 6,
     "pattern": "stairs",
     "seed": 825420,
-    "moves": 21,
+    "moves": 22,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -1088,7 +1338,7 @@
     "slot": 7,
     "pattern": "ring",
     "seed": 833339,
-    "moves": 23,
+    "moves": 24,
     "maxWordLength": 6,
     "finale": true,
     "recovery": false
@@ -1099,13 +1349,13 @@
     "kind": "score",
     "objective": {
       "kind": "score",
-      "goal": 2450
+      "goal": 3550
     },
     "chapter": 10,
     "slot": 1,
     "pattern": "river",
     "seed": 841258,
-    "moves": 21,
+    "moves": 22,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -1122,7 +1372,7 @@
     "slot": 2,
     "pattern": "corners",
     "seed": 849177,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -1139,7 +1389,7 @@
     "slot": 3,
     "pattern": "stairs",
     "seed": 857096,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -1156,7 +1406,7 @@
     "slot": 4,
     "pattern": "ring",
     "seed": 865015,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -1174,7 +1424,7 @@
     "slot": 5,
     "pattern": "scatter",
     "seed": 872934,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -1191,7 +1441,7 @@
     "slot": 6,
     "pattern": "diagonal",
     "seed": 880853,
-    "moves": 21,
+    "moves": 22,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -1209,7 +1459,7 @@
     "slot": 7,
     "pattern": "islands",
     "seed": 888772,
-    "moves": 23,
+    "moves": 24,
     "maxWordLength": 6,
     "finale": true,
     "recovery": false
@@ -1226,7 +1476,7 @@
     "slot": 1,
     "pattern": "ring",
     "seed": 896691,
-    "moves": 21,
+    "moves": 22,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -1243,7 +1493,7 @@
     "slot": 2,
     "pattern": "scatter",
     "seed": 904610,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -1260,7 +1510,7 @@
     "slot": 3,
     "pattern": "diagonal",
     "seed": 912529,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -1277,7 +1527,7 @@
     "slot": 4,
     "pattern": "islands",
     "seed": 920448,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -1295,7 +1545,7 @@
     "slot": 5,
     "pattern": "cross",
     "seed": 928367,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -1313,7 +1563,7 @@
     "slot": 6,
     "pattern": "river",
     "seed": 936286,
-    "moves": 21,
+    "moves": 22,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -1331,7 +1581,7 @@
     "slot": 7,
     "pattern": "corners",
     "seed": 944205,
-    "moves": 23,
+    "moves": 24,
     "maxWordLength": 6,
     "finale": true,
     "recovery": false
@@ -1348,7 +1598,7 @@
     "slot": 1,
     "pattern": "islands",
     "seed": 952124,
-    "moves": 21,
+    "moves": 22,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -1365,7 +1615,7 @@
     "slot": 2,
     "pattern": "cross",
     "seed": 960043,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -1382,7 +1632,7 @@
     "slot": 3,
     "pattern": "river",
     "seed": 967962,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -1399,7 +1649,7 @@
     "slot": 4,
     "pattern": "corners",
     "seed": 975881,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -1417,7 +1667,7 @@
     "slot": 5,
     "pattern": "stairs",
     "seed": 983800,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -1435,7 +1685,7 @@
     "slot": 6,
     "pattern": "ring",
     "seed": 991719,
-    "moves": 21,
+    "moves": 22,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -1453,7 +1703,7 @@
     "slot": 7,
     "pattern": "scatter",
     "seed": 999638,
-    "moves": 23,
+    "moves": 24,
     "maxWordLength": 6,
     "finale": true,
     "recovery": false
@@ -1464,13 +1714,13 @@
     "kind": "score",
     "objective": {
       "kind": "score",
-      "goal": 2700
+      "goal": 3900
     },
     "chapter": 13,
     "slot": 1,
     "pattern": "corners",
     "seed": 1007557,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -1487,7 +1737,7 @@
     "slot": 2,
     "pattern": "stairs",
     "seed": 1015476,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -1504,7 +1754,7 @@
     "slot": 3,
     "pattern": "ring",
     "seed": 1023395,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -1521,7 +1771,7 @@
     "slot": 4,
     "pattern": "scatter",
     "seed": 1031314,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -1539,7 +1789,7 @@
     "slot": 5,
     "pattern": "diagonal",
     "seed": 1039233,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -1556,7 +1806,7 @@
     "slot": 6,
     "pattern": "islands",
     "seed": 1047152,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -1574,7 +1824,7 @@
     "slot": 7,
     "pattern": "cross",
     "seed": 1055071,
-    "moves": 22,
+    "moves": 23,
     "maxWordLength": 6,
     "finale": true,
     "recovery": false
@@ -1591,7 +1841,7 @@
     "slot": 1,
     "pattern": "scatter",
     "seed": 1062990,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -1608,7 +1858,7 @@
     "slot": 2,
     "pattern": "diagonal",
     "seed": 1070909,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -1625,7 +1875,7 @@
     "slot": 3,
     "pattern": "islands",
     "seed": 1078828,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -1642,7 +1892,7 @@
     "slot": 4,
     "pattern": "cross",
     "seed": 1086747,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -1660,7 +1910,7 @@
     "slot": 5,
     "pattern": "river",
     "seed": 1094666,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -1678,7 +1928,7 @@
     "slot": 6,
     "pattern": "corners",
     "seed": 1102585,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -1696,7 +1946,7 @@
     "slot": 7,
     "pattern": "stairs",
     "seed": 1110504,
-    "moves": 22,
+    "moves": 23,
     "maxWordLength": 6,
     "finale": true,
     "recovery": false
@@ -1713,7 +1963,7 @@
     "slot": 1,
     "pattern": "cross",
     "seed": 1118423,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -1730,7 +1980,7 @@
     "slot": 2,
     "pattern": "river",
     "seed": 1126342,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -1747,7 +1997,7 @@
     "slot": 3,
     "pattern": "corners",
     "seed": 1134261,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -1764,7 +2014,7 @@
     "slot": 4,
     "pattern": "stairs",
     "seed": 1142180,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -1782,7 +2032,7 @@
     "slot": 5,
     "pattern": "ring",
     "seed": 1150099,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -1800,7 +2050,7 @@
     "slot": 6,
     "pattern": "scatter",
     "seed": 1158018,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -1818,7 +2068,7 @@
     "slot": 7,
     "pattern": "diagonal",
     "seed": 1165937,
-    "moves": 22,
+    "moves": 23,
     "maxWordLength": 6,
     "finale": true,
     "recovery": false
@@ -1829,13 +2079,13 @@
     "kind": "score",
     "objective": {
       "kind": "score",
-      "goal": 2950
+      "goal": 4250
     },
     "chapter": 16,
     "slot": 1,
     "pattern": "stairs",
     "seed": 1173856,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -1852,7 +2102,7 @@
     "slot": 2,
     "pattern": "ring",
     "seed": 1181775,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -1869,7 +2119,7 @@
     "slot": 3,
     "pattern": "scatter",
     "seed": 1189694,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -1886,7 +2136,7 @@
     "slot": 4,
     "pattern": "diagonal",
     "seed": 1197613,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -1904,7 +2154,7 @@
     "slot": 5,
     "pattern": "islands",
     "seed": 1205532,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -1921,7 +2171,7 @@
     "slot": 6,
     "pattern": "cross",
     "seed": 1213451,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -1939,7 +2189,7 @@
     "slot": 7,
     "pattern": "river",
     "seed": 1221370,
-    "moves": 22,
+    "moves": 23,
     "maxWordLength": 6,
     "finale": true,
     "recovery": false
@@ -1956,7 +2206,7 @@
     "slot": 1,
     "pattern": "diagonal",
     "seed": 1229289,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -1973,7 +2223,7 @@
     "slot": 2,
     "pattern": "islands",
     "seed": 1237208,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -1990,7 +2240,7 @@
     "slot": 3,
     "pattern": "cross",
     "seed": 1245127,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -2007,7 +2257,7 @@
     "slot": 4,
     "pattern": "river",
     "seed": 1253046,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -2025,7 +2275,7 @@
     "slot": 5,
     "pattern": "corners",
     "seed": 1260965,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -2043,7 +2293,7 @@
     "slot": 6,
     "pattern": "stairs",
     "seed": 1268884,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -2061,7 +2311,7 @@
     "slot": 7,
     "pattern": "ring",
     "seed": 1276803,
-    "moves": 22,
+    "moves": 23,
     "maxWordLength": 6,
     "finale": true,
     "recovery": false
@@ -2078,7 +2328,7 @@
     "slot": 1,
     "pattern": "river",
     "seed": 1284722,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -2095,7 +2345,7 @@
     "slot": 2,
     "pattern": "corners",
     "seed": 1292641,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -2112,7 +2362,7 @@
     "slot": 3,
     "pattern": "stairs",
     "seed": 1300560,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -2129,7 +2379,7 @@
     "slot": 4,
     "pattern": "ring",
     "seed": 1308479,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -2147,7 +2397,7 @@
     "slot": 5,
     "pattern": "scatter",
     "seed": 1316398,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -2165,7 +2415,7 @@
     "slot": 6,
     "pattern": "diagonal",
     "seed": 1324317,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -2183,7 +2433,7 @@
     "slot": 7,
     "pattern": "islands",
     "seed": 1332236,
-    "moves": 22,
+    "moves": 23,
     "maxWordLength": 6,
     "finale": true,
     "recovery": false
@@ -2194,13 +2444,13 @@
     "kind": "score",
     "objective": {
       "kind": "score",
-      "goal": 3200
+      "goal": 4600
     },
     "chapter": 19,
     "slot": 1,
     "pattern": "ring",
     "seed": 1340155,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -2217,7 +2467,7 @@
     "slot": 2,
     "pattern": "scatter",
     "seed": 1348074,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -2234,7 +2484,7 @@
     "slot": 3,
     "pattern": "diagonal",
     "seed": 1355993,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -2251,7 +2501,7 @@
     "slot": 4,
     "pattern": "islands",
     "seed": 1363912,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -2269,7 +2519,7 @@
     "slot": 5,
     "pattern": "cross",
     "seed": 1371831,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -2286,7 +2536,7 @@
     "slot": 6,
     "pattern": "river",
     "seed": 1379750,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -2304,7 +2554,7 @@
     "slot": 7,
     "pattern": "corners",
     "seed": 1387669,
-    "moves": 22,
+    "moves": 23,
     "maxWordLength": 6,
     "finale": true,
     "recovery": false
@@ -2321,7 +2571,7 @@
     "slot": 1,
     "pattern": "islands",
     "seed": 1395588,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -2338,7 +2588,7 @@
     "slot": 2,
     "pattern": "cross",
     "seed": 1403507,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -2355,7 +2605,7 @@
     "slot": 3,
     "pattern": "river",
     "seed": 1411426,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -2372,7 +2622,7 @@
     "slot": 4,
     "pattern": "corners",
     "seed": 1419345,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -2390,7 +2640,7 @@
     "slot": 5,
     "pattern": "stairs",
     "seed": 1427264,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -2408,7 +2658,7 @@
     "slot": 6,
     "pattern": "ring",
     "seed": 1435183,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -2426,7 +2676,7 @@
     "slot": 7,
     "pattern": "scatter",
     "seed": 1443102,
-    "moves": 22,
+    "moves": 23,
     "maxWordLength": 6,
     "finale": true,
     "recovery": false
@@ -2443,7 +2693,7 @@
     "slot": 1,
     "pattern": "corners",
     "seed": 1451021,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -2460,7 +2710,7 @@
     "slot": 2,
     "pattern": "stairs",
     "seed": 1458940,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -2477,7 +2727,7 @@
     "slot": 3,
     "pattern": "ring",
     "seed": 1466859,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -2494,7 +2744,7 @@
     "slot": 4,
     "pattern": "scatter",
     "seed": 1474778,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -2512,7 +2762,7 @@
     "slot": 5,
     "pattern": "diagonal",
     "seed": 1482697,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -2530,7 +2780,7 @@
     "slot": 6,
     "pattern": "islands",
     "seed": 1490616,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -2548,7 +2798,7 @@
     "slot": 7,
     "pattern": "cross",
     "seed": 1498535,
-    "moves": 22,
+    "moves": 23,
     "maxWordLength": 6,
     "finale": true,
     "recovery": false
@@ -2559,13 +2809,13 @@
     "kind": "score",
     "objective": {
       "kind": "score",
-      "goal": 3450
+      "goal": 4950
     },
     "chapter": 22,
     "slot": 1,
     "pattern": "scatter",
     "seed": 1506454,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -2582,7 +2832,7 @@
     "slot": 2,
     "pattern": "diagonal",
     "seed": 1514373,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -2599,7 +2849,7 @@
     "slot": 3,
     "pattern": "islands",
     "seed": 1522292,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -2616,7 +2866,7 @@
     "slot": 4,
     "pattern": "cross",
     "seed": 1530211,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -2634,7 +2884,7 @@
     "slot": 5,
     "pattern": "river",
     "seed": 1538130,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -2651,7 +2901,7 @@
     "slot": 6,
     "pattern": "corners",
     "seed": 1546049,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -2669,7 +2919,7 @@
     "slot": 7,
     "pattern": "stairs",
     "seed": 1553968,
-    "moves": 22,
+    "moves": 23,
     "maxWordLength": 6,
     "finale": true,
     "recovery": false
@@ -2686,7 +2936,7 @@
     "slot": 1,
     "pattern": "cross",
     "seed": 1561887,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -2703,7 +2953,7 @@
     "slot": 2,
     "pattern": "river",
     "seed": 1569806,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -2720,7 +2970,7 @@
     "slot": 3,
     "pattern": "corners",
     "seed": 1577725,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -2737,7 +2987,7 @@
     "slot": 4,
     "pattern": "stairs",
     "seed": 1585644,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -2755,7 +3005,7 @@
     "slot": 5,
     "pattern": "ring",
     "seed": 1593563,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -2773,7 +3023,7 @@
     "slot": 6,
     "pattern": "scatter",
     "seed": 1601482,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -2791,7 +3041,7 @@
     "slot": 7,
     "pattern": "diagonal",
     "seed": 1609401,
-    "moves": 22,
+    "moves": 23,
     "maxWordLength": 6,
     "finale": true,
     "recovery": false
@@ -2808,7 +3058,7 @@
     "slot": 1,
     "pattern": "stairs",
     "seed": 1617320,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -2825,7 +3075,7 @@
     "slot": 2,
     "pattern": "ring",
     "seed": 1625239,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -2842,7 +3092,7 @@
     "slot": 3,
     "pattern": "scatter",
     "seed": 1633158,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -2859,7 +3109,7 @@
     "slot": 4,
     "pattern": "diagonal",
     "seed": 1641077,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -2877,7 +3127,7 @@
     "slot": 5,
     "pattern": "islands",
     "seed": 1648996,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -2895,7 +3145,7 @@
     "slot": 6,
     "pattern": "cross",
     "seed": 1656915,
-    "moves": 20,
+    "moves": 21,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -2913,7 +3163,7 @@
     "slot": 7,
     "pattern": "river",
     "seed": 1664834,
-    "moves": 22,
+    "moves": 23,
     "maxWordLength": 6,
     "finale": true,
     "recovery": false
@@ -2924,13 +3174,13 @@
     "kind": "score",
     "objective": {
       "kind": "score",
-      "goal": 3700
+      "goal": 5300
     },
     "chapter": 25,
     "slot": 1,
     "pattern": "diagonal",
     "seed": 1672753,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -2947,7 +3197,7 @@
     "slot": 2,
     "pattern": "islands",
     "seed": 1680672,
-    "moves": 18,
+    "moves": 19,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -2964,7 +3214,7 @@
     "slot": 3,
     "pattern": "cross",
     "seed": 1688591,
-    "moves": 18,
+    "moves": 19,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -2981,7 +3231,7 @@
     "slot": 4,
     "pattern": "river",
     "seed": 1696510,
-    "moves": 18,
+    "moves": 19,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -2999,7 +3249,7 @@
     "slot": 5,
     "pattern": "corners",
     "seed": 1704429,
-    "moves": 18,
+    "moves": 19,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -3016,7 +3266,7 @@
     "slot": 6,
     "pattern": "stairs",
     "seed": 1712348,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -3034,7 +3284,7 @@
     "slot": 7,
     "pattern": "ring",
     "seed": 1720267,
-    "moves": 21,
+    "moves": 22,
     "maxWordLength": 6,
     "finale": true,
     "recovery": false
@@ -3051,7 +3301,7 @@
     "slot": 1,
     "pattern": "river",
     "seed": 1728186,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -3068,7 +3318,7 @@
     "slot": 2,
     "pattern": "corners",
     "seed": 1736105,
-    "moves": 18,
+    "moves": 19,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -3085,7 +3335,7 @@
     "slot": 3,
     "pattern": "stairs",
     "seed": 1744024,
-    "moves": 18,
+    "moves": 19,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -3102,7 +3352,7 @@
     "slot": 4,
     "pattern": "ring",
     "seed": 1751943,
-    "moves": 18,
+    "moves": 19,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -3120,7 +3370,7 @@
     "slot": 5,
     "pattern": "scatter",
     "seed": 1759862,
-    "moves": 18,
+    "moves": 19,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -3138,7 +3388,7 @@
     "slot": 6,
     "pattern": "diagonal",
     "seed": 1767781,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -3156,7 +3406,7 @@
     "slot": 7,
     "pattern": "islands",
     "seed": 1775700,
-    "moves": 21,
+    "moves": 22,
     "maxWordLength": 6,
     "finale": true,
     "recovery": false
@@ -3173,7 +3423,7 @@
     "slot": 1,
     "pattern": "ring",
     "seed": 1783619,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -3190,7 +3440,7 @@
     "slot": 2,
     "pattern": "scatter",
     "seed": 1791538,
-    "moves": 18,
+    "moves": 19,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -3207,7 +3457,7 @@
     "slot": 3,
     "pattern": "diagonal",
     "seed": 1799457,
-    "moves": 18,
+    "moves": 19,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -3224,7 +3474,7 @@
     "slot": 4,
     "pattern": "islands",
     "seed": 1807376,
-    "moves": 18,
+    "moves": 19,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -3242,7 +3492,7 @@
     "slot": 5,
     "pattern": "cross",
     "seed": 1815295,
-    "moves": 18,
+    "moves": 19,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -3260,7 +3510,7 @@
     "slot": 6,
     "pattern": "river",
     "seed": 1823214,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -3278,7 +3528,7 @@
     "slot": 7,
     "pattern": "corners",
     "seed": 1831133,
-    "moves": 21,
+    "moves": 22,
     "maxWordLength": 6,
     "finale": true,
     "recovery": false
@@ -3289,13 +3539,13 @@
     "kind": "score",
     "objective": {
       "kind": "score",
-      "goal": 3950
+      "goal": 5650
     },
     "chapter": 28,
     "slot": 1,
     "pattern": "islands",
     "seed": 1839052,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -3312,7 +3562,7 @@
     "slot": 2,
     "pattern": "cross",
     "seed": 1846971,
-    "moves": 18,
+    "moves": 19,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -3329,7 +3579,7 @@
     "slot": 3,
     "pattern": "river",
     "seed": 1854890,
-    "moves": 18,
+    "moves": 19,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -3346,7 +3596,7 @@
     "slot": 4,
     "pattern": "corners",
     "seed": 1862809,
-    "moves": 18,
+    "moves": 19,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -3364,7 +3614,7 @@
     "slot": 5,
     "pattern": "stairs",
     "seed": 1870728,
-    "moves": 18,
+    "moves": 19,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -3381,7 +3631,7 @@
     "slot": 6,
     "pattern": "ring",
     "seed": 1878647,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -3399,7 +3649,7 @@
     "slot": 7,
     "pattern": "scatter",
     "seed": 1886566,
-    "moves": 21,
+    "moves": 22,
     "maxWordLength": 6,
     "finale": true,
     "recovery": false
@@ -3416,7 +3666,7 @@
     "slot": 1,
     "pattern": "corners",
     "seed": 1894485,
-    "moves": 19,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true
@@ -3433,7 +3683,7 @@
     "slot": 2,
     "pattern": "stairs",
     "seed": 1902404,
-    "moves": 18,
+    "moves": 19,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -3450,7 +3700,7 @@
     "slot": 3,
     "pattern": "ring",
     "seed": 1910323,
-    "moves": 18,
+    "moves": 19,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false
@@ -3467,7 +3717,7 @@
     "slot": 4,
     "pattern": "scatter",
     "seed": 1918242,
-    "moves": 21,
+    "moves": 22,
     "maxWordLength": 6,
     "finale": true,
     "recovery": false

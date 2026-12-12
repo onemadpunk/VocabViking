@@ -1,0 +1,33 @@
+{
+  "method": "WebP encoding of existing original assets; stone texture resampled to 320 pixels, character atlas coordinates preserved.",
+  "assets": [
+    {
+      "source": "welcome-scene-v2.png",
+      "runtime": "welcome-scene-v2.webp",
+      "sourceBytes": 2710829,
+      "runtimeBytes": 303786,
+      "sha256": "7c947d64a5f7cb72aac196edac57c78e1bc23005ad0372cb078561fd07c04862"
+    },
+    {
+      "source": "skadi-outfits-v2.png",
+      "runtime": "skadi-outfits-v2.webp",
+      "sourceBytes": 1840559,
+      "runtimeBytes": 408898,
+      "sha256": "ba3f59c3be58b53a08f3164519d010b3143d028b0503c0c2b75387d3643e3f8a"
+    },
+    {
+      "source": "rune-stone-v2.png",
+      "runtime": "rune-stone-v2.webp",
+      "sourceBytes": 2979297,
+      "runtimeBytes": 30380,
+      "sha256": "d9439ca50928c15bed41e27352ec529a231d7b45ed434055f54aca97f918572d"
+    },
+    {
+      "source": "world.png",
+      "runtime": "world.webp",
+      "sourceBytes": 2597223,
+      "runtimeBytes": 282048,
+      "sha256": "71bc03ba21d63c9ae75a20ab41e8adff23e7898b9390c9d386f75f10b1efb1bd"
+    }
+  ]
+}

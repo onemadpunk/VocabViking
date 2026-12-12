@@ -17,6 +17,7 @@ tidied tidying untied untying shoelace shoelaces backpack backpacks snowman snow
 `.toUpperCase().trim().split(/\s+/);
 
 export const GLOSSES={
+  WORD:'A unit of language that carries a meaning.',TRAVEL:'To go from one place to another.',TRAVELS:'Journeys, or goes from place to place.',TRAVELLED:'Went from one place to another; the usual British spelling.',TRAVELED:'Went from one place to another; the usual American spelling.',PLAYERS:'People taking part in a game.',BRAVELY:'With courage, even when something feels difficult.',SMASHED:'Broke or struck something with a strong blow.',EXULT:'To show great happiness after a success.',NEIGHBOUR:'Someone or something next to you; the usual British spelling.',NEIGHBOR:'Someone or something next to you; the usual American spelling.',
   AFT:'Towards the back of a ship.',ARC:'A curved line or shape.',ARK:'A large boat or a safe shelter.',ASH:'The powder left after something burns; also a kind of tree.',AWE:'A feeling of wonder.',
   BOA:'A large snake.',BOG:'Wet, spongy ground.',BOW:'The front of a boat; also a bend or a curved weapon.',BUD:'A small new shoot or unopened flower.',
   CAD:'An old-fashioned word for someone who behaves badly.',COB:'The middle of an ear of corn; also a type of bread roll.',COD:'A sea fish.',COG:'A tooth on a gear wheel.',COO:'The soft sound made by a dove or pigeon.',COY:'Shy or reluctant to show feelings.',CUB:'A young bear, lion or similar animal.',CUE:'A signal to do something.',

@@ -1,6 +1,7 @@
 import {EXTRA_WORDS} from './wordbook.js';
-// Hand-curated everyday English vocabulary. No remote dictionary or personal data.
-// Deliberately bounded for this prototype; expand with a reviewed, licensed list.
+import {ENGLISH_WORDS,EXCLUDED_WORDS} from './dictionary.js';
+// Curated theme vocabulary plus licensed SCOWL common English word forms.
+// All lookup is local; source selection and notices are in assets/dictionary/.
 export const WORDS = new Set(`
 RUNE RUNES VIKING VIKINGS SNOW
 ace act add age ago aid aim air all and ant any ape app apt arc are ark arm art ash ask ate awe axe
@@ -104,6 +105,8 @@ adventurer astronauts background basketball blackboard blueprint bookshelf black
 `.toUpperCase().split(/\s+/).filter(word => /^[A-Z]{3,16}$/.test(word)));
 
 EXTRA_WORDS.forEach(word=>WORDS.add(word));
+ENGLISH_WORDS.forEach(word=>WORDS.add(word));
+EXCLUDED_WORDS.forEach(word=>WORDS.delete(word));
 
 export const STARTER_WORDS = `CAT DOG SUN RUN HAT MAP CAR RED BED BIG BAG CUP TOP PIG FOX SKY BOX SEA COW ANT BAT RAIN STAR MOON ROCK GOLD BIRD TREE FISH HOME CAKE BOOK BOAT SNOW BEAR LION KIND BLUE PLAY WORD GLOW MINT SAND JADE WAVE RUNE GATE LAMP LEAF WIND CAVE RING FIRE LIME POND GIFT BLUE SHIP COIN BALL DUCK FROG OWL HONEY APPLE BRAVE LIGHT MAGIC STONE WATER HAPPY GREEN WHITE CLOUD DREAM SMILE BEACH SHELL SWEET RIVER WINGS PLANT GRAPE PEACH CRISP TRAIL TRAIN QUEST CHARM SMART CROWN SHINE MIGHT HEART SPARK`.split(' ');
 

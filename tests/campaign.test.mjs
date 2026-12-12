@@ -7,26 +7,26 @@ import {minimumWordLength,wordsFor} from '../gameplay.js';
 import {completeQuest,activateNavigation} from '../journey.js';
 test('all 200 fixed campaign openings are distinct, quiet and offer three choices',()=>{
   assert.equal(LEVEL_COUNT,200);assert.equal(LEVELS.length,200);assert.equal(CAMPAIGN_BOARDS.length,200);assert.equal(new Set(CAMPAIGN_BOARDS).size,200);
-  for(const mode of ['gentle','family','challenge'])for(const def of LEVELS){const g=newGame(def.id),min=minimumWordLength(g);assert.equal(g.board.length,CELLS);assert.equal(wordsFor(g).length,0,`quiet ${mode} ${def.id}`);assert.ok(findMoves(g.board,3,{},min).length>=3,`choices ${mode} ${def.id}`);}
+  for(const mode of ['gentle','family','challenge'])for(const def of LEVELS){const g=newGame(def.id,mode),min=minimumWordLength(g);assert.equal(g.board.length,CELLS);assert.equal(wordsFor(g).length,0,`quiet ${mode} ${def.id}`);assert.ok(findMoves(g.board,3,{},min).length>=3,`choices ${mode} ${def.id}`);}
   assert.equal(EXPLORER_BOARDS.length,200);assert.equal(new Set(EXPLORER_BOARDS).size,200);
-  assert.equal(new Set(LEVELS.map(l=>l.kind)).size,6);assert.ok(LEVELS.some(l=>l.recovery));assert.ok(LEVELS.some(l=>l.finale));
+  assert.ok(new Set(LEVELS.map(l=>l.kind)).size>=10);assert.ok(LEVELS.some(l=>l.recovery));assert.ok(LEVELS.some(l=>l.finale));
 });
 test('all 600 level/difficulty combinations have valid goals and matching terrain',()=>{
   for(const mode of ['gentle','family','challenge'])for(let level=1;level<=200;level++){
-    const g=newGame(level,mode);assert.ok(validSave(g),`${mode} ${level}`);assert.ok(g.moves>=10);assert.equal(goalComplete(g),false);
+    const g=newGame(level,mode);assert.ok(validSave(g),`${mode} ${level}`);assert.ok(g.moves>=8);assert.equal(goalComplete(g),false);
     for(const goal of g.objectives){if(goal.kind==='ice')assert.equal(g.ice.reduce((a,b)=>a+b,0),goal.goal);if(goal.kind==='runes')assert.equal(g.runes.filter(Boolean).length,goal.goal);if(goal.kind==='relics')assert.equal(g.board.filter(l=>l==='#').length,goal.goal);}
   }
 });
-test('four-letter words create line runes that move with their stone',()=>{
-  const g=newGame(1);g.board=Array(CELLS).fill('Q');[...'STAR'].forEach((l,i)=>g.board[i]=l);
-  const result=applyClear(g,[{word:'STAR',indices:[0,1,2,3],direction:'across'}],1,()=>.1);
+test('Explorers can forge four-letter line runes that move with their stone',()=>{
+  const g=newGame(1,'gentle');g.board=Array(CELLS).fill('Q');[...'STAR'].forEach((l,i)=>g.board[i]=l);
+  const result=applyClear(g,[{word:'STAR',indices:[0,1,2,3],direction:'across'}],1,()=>.1,{deliberate:true});
   assert.equal(result.created[0].type,'row');const index=Number(Object.keys(result.game.specials)[0]);assert.equal(result.game.board[index],'R');assert.equal(result.game.specials[index],'row');assert.equal(result.removed.length,3);
   const moved=swapGame(result.game,index,index+COLS);assert.equal(moved.specials[index+COLS],'row');assert.equal(moved.specials[index],undefined);
 });
-test('five letters forge blasts, six letters charge the warrior',()=>{
-  const g=newGame(1);g.board=Array(CELLS).fill('Q');[...'STONE'].forEach((l,i)=>g.board[i]=l);
-  const blast=applyClear(g,[{word:'STONE',indices:[0,1,2,3,4],direction:'across'}],1,()=>.1);assert.equal(blast.created[0].type,'blast');
-  g.board=Array(CELLS).fill('Q');[...'SILVER'].forEach((l,i)=>g.board[i]=l);const fury=applyClear(g,[{word:'SILVER',indices:[0,1,2,3,4,5],direction:'across'}]);assert.equal(fury.game.charge,5);
+test('standard six-letter words forge blasts, seven-letter words charge the warrior',()=>{
+  const g=newGame(1);g.board=Array(CELLS).fill('Q');[...'SILVER'].forEach((l,i)=>g.board[i]=l);
+  const blast=applyClear(g,[{word:'SILVER',indices:[0,1,2,3,4,5],direction:'across'}],1,()=>.1,{deliberate:true});assert.equal(blast.created[0].type,'blast');
+  g.board=Array(CELLS).fill('Q');[...'THUNDER'].forEach((l,i)=>g.board[i]=l);const fury=applyClear(g,[{word:'THUNDER',indices:[0,1,2,3,4,5,6],direction:'across'}],1,()=>.1,{deliberate:true});assert.equal(fury.game.charge,5);
 });
 test('special combinations chain through other charged stones and do not spend objective progress',()=>{
   const g=newGame(2);g.board=Array(CELLS).fill('A');g.specials={8:'row',9:'blast',15:'column'};
@@ -52,8 +52,8 @@ test('refreshes preserve treasure, terrain and objective progress',()=>{
 });
 test('long-word goals count only words meeting the stated length',()=>{
   const g=newGame(5);g.objectives=[{kind:'long',goal:2,minLength:4}];
-  const first=applyClear(g,[{word:'CAT',indices:[0,1,2],direction:'across'},{word:'STAR',indices:[7,8,9,10],direction:'across'}]);assert.equal(first.game.progress.long,1);assert.equal(goalComplete(first.game),false);
-  const second=applyClear(first.game,[{word:'STONE',indices:[14,15,16,17,18],direction:'across'}]);assert.equal(goalComplete(second.game),true);
+  const first=applyClear(g,[{word:'CAT',indices:[0,1,2],direction:'across'},{word:'STAR',indices:[7,8,9,10],direction:'across'}],1,()=>.1,{deliberate:true});assert.equal(first.game.progress.long,1);assert.equal(goalComplete(first.game),false);
+  const second=applyClear(first.game,[{word:'STONE',indices:[14,15,16,17,18],direction:'across'}],1,()=>.1,{deliberate:true});assert.equal(goalComplete(second.game),true);
 });
 test('legacy score-based saves upgrade without resetting the board, moves or score',()=>{
   const g=newGame(1);const {objectives,progress,ice,runes,specials,specialsTriggered,campaignVersion,...old}=g;old.version=2;old.score=340;old.moves=16;

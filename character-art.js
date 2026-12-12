@@ -1,5 +1,5 @@
 // One consistent character sheet, clipped with SVG viewBoxes rather than six downloads.
-export const CHARACTER_ATLAS='./assets/skadi-outfits-v2.png';
+export const CHARACTER_ATLAS='./assets/skadi-outfits-v2.webp';
 export const CHARACTER_CELLS={raider:[0,0],stormguard:[1,0],ember:[2,0],winter:[0,1],ashrunner:[1,1],lagoon:[2,1]};
 const NS='http://www.w3.org/2000/svg';
 export function setCharacterArt(element,id='raider',label='Skadi, your Viking rune warrior'){

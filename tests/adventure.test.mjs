@@ -10,7 +10,7 @@ import {WORDS} from '../words.js';
 import {wordMeaning,EXTRA_WORDS} from '../wordbook.js';
 
 test('one-star wins progress, extra stars require score and deliberate skill',()=>{
-  const game=newGame(1),target=starGoals(game);game.score=game.objectives[0].goal;
+  const game=newGame(1),target=starGoals(game);game.objectives=[{kind:'score',goal:100}];game.score=100;
   assert.equal(earnedStars(game),1);
   const profile={unlocked:1,completed:{}};completeQuest(profile,1,game.score);recordStars(profile,game);
   assert.equal(profile.stars[1],1);assert.equal(activateNavigation(profile).to,2);
@@ -28,9 +28,9 @@ test('automatic cascades do not satisfy deliberate-word mastery',()=>{
   assert.equal(runStats(direct).directLong,1);assert.equal(runStats(direct).deliberateWords,1);
 });
 
-test('four-letter rune follows chosen direction and anchors on the chosen swapped letter',()=>{
-  const game=newGame(1);game.board=Array(CELLS).fill('Q');[...'STAR'].forEach((l,i)=>game.board[i]=l);game.forgeDirection='column';
-  const result=applyClear(game,[{word:'STAR',indices:[0,1,2,3],direction:'across'}],1,()=>.3,{anchors:[1],deliberate:true});
+test('five-letter rune follows chosen direction and anchors on the chosen swapped letter',()=>{
+  const game=newGame(1);game.board=Array(CELLS).fill('Q');[...'STONE'].forEach((l,i)=>game.board[i]=l);game.forgeDirection='column';
+  const result=applyClear(game,[{word:'STONE',indices:[0,1,2,3,4],direction:'across'}],1,()=>.3,{anchors:[1],deliberate:true});
   assert.equal(result.created[0].index,1);assert.equal(result.created[0].type,'column');
   assert.equal(result.game.stats.forged,1);assert.equal(game.stats.forged,0);
 });

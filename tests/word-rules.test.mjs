@@ -22,7 +22,7 @@ test('three-letter words cannot score, charge powers or clear objectives in eith
   for(const mode of ['gentle','family','challenge'])for(const chain of [1,2]){
     const game=newGame(2,mode);game.ice.fill(0);game.runes.fill(false);game.ice[1]=1;game.runes[1]=true;game.objectives=[{kind:'ice',goal:1}];
     const result=applyClear(game,[{word:'CAT',indices:[0,1,2],direction:'across'}],chain,()=>.2,{deliberate:chain===1});
-    if(mode==='gentle'){assert.ok(result.points>0);assert.equal(result.game.charge,1);assert.equal(result.game.progress.ice,1);assert.equal(result.game.progress.runes,1);}
+    if(mode==='gentle'){assert.ok(result.points>0);assert.equal(result.game.charge,chain===1?1:0);assert.equal(result.game.progress.ice,1);assert.equal(result.game.progress.runes,1);}
     else{assert.equal(result.points,0);assert.equal(result.game.charge,0);assert.equal(result.game.progress.ice,0);assert.equal(result.game.progress.runes,0);assert.equal(result.game.found.length,0);assert.deepEqual(result.removed,[]);}
   }
 });

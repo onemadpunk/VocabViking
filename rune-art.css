@@ -1,5 +1,5 @@
 /* Faceted stone faces and gold-lit alphabet engravings share the key art's materials. */
-.stone-skin{background-image:url('./assets/rune-stone-v2.png');inset:-1px;filter:var(--stone-filter);background-size:100% 100%}
+.stone-skin{background-image:url('./assets/rune-stone-v2.webp');inset:-1px;filter:var(--stone-filter);background-size:100% 100%}
 .amethyst{--stone-filter:saturate(.9)}
 .emerald{--stone-filter:hue-rotate(190deg) saturate(.8)}
 .sapphire{--stone-filter:hue-rotate(300deg) saturate(.85)}

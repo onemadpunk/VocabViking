@@ -1,4 +1,4 @@
-import {goalComplete,objectiveValue,adjacent,findMoves,swapGame,specialArea,minimumWordLength,COLS,CELLS} from './gameplay.js';
+import {goalComplete,objectiveValue,adjacent,findMoves,swapGame,specialArea,minimumWordLength,powerForWord,powerThresholds,COLS,CELLS} from './gameplay.js';
 import {levelDefinition} from './campaign.js';
 import {OUTFITS,outfitProgress,shipProgress,questsCompleted,chapterFor} from './journey.js';
 
@@ -6,11 +6,12 @@ export function runStats(game){
   return {directLong:0,directFive:0,deliberateWords:0,powerCombos:0,forged:0,movesUsed:0,...game.stats};
 }
 export function starGoals(game){
-  const early=game.level<=10,kind=game.mode==='gentle'||game.level<=3?'directLong':
+  const early=game.level<=10,kind=game.objectives.some(g=>g.kind==='combos')?'powerCombos':game.mode==='gentle'||game.level<=3?'directLong':
     ['directLong','directFive','powerCombos','deliberateWords'][(game.level-4)%4];
   const goal={directLong:early?1:2,directFive:1,powerCombos:1,deliberateWords:3}[kind];
   const label={directLong:`Make ${goal} four-letter-or-longer word${goal===1?'':'s'} with your swaps`,directFive:'Make a five-letter word with your swap',powerCombos:'Swap two charged runes together',deliberateWords:'Make 3 words with your swaps'}[kind];
-  return {score:Math.max(600,Math.round(game.target*1.5/50)*50),kind,goal,label};
+  const score=game.level===1?400:game.level===3?500:Math.max(600,Math.round(game.target*1.5/50)*50);
+  return {score,kind,goal,label};
 }
 export function earnedStars(game){
   if(!goalComplete(game))return 0;
@@ -42,14 +43,17 @@ export function forgeOptions(game,index){
   return findMoves(game.board,Infinity,game.specials,minimumWordLength(game)).filter(move=>move.a===index||move.b===index).map(move=>{
     const neighbour=move.a===index?move.b:move.a,combo=comboEffect(game,index,neighbour);
     const longest=Math.max(0,...move.matches.map(m=>m.word.length));
-    return {index:neighbour,label:combo?combo.label:longest>=6?'FURY':longest===5?'BLAST':longest===4?(game.forgeDirection==='column'?'COLUMN':'ROW'):'WORD',power:!!combo||longest>=4};
+    const power=powerForWord(game,longest);
+    return {index:neighbour,label:combo?combo.label:power==='fury'?'FURY':power==='blast'?'BLAST':power==='line'?(game.forgeDirection==='column'?'COLUMN':'ROW'):'WORD',power:!!combo||!!power};
   });
 }
 export function lossAdvice(game){
   const remaining=game.objectives.filter(goal=>objectiveValue(game,goal)<goal.goal).map(goal=>({...goal,left:goal.goal-objectiveValue(game,goal)}));
   const goal=remaining.find(g=>g.kind==='relics')||remaining[0];if(!goal)return 'Quest complete!';
-  return {relics:`${goal.left} treasure chest${goal.left===1?'':'s'} left. Clear words beneath the treasure to drop it; a blast cannot destroy a chest.`,ice:`${goal.left} ice layer${goal.left===1?'':'s'} left. Make words on or beside the ice; line runes can reach distant patches.`,runes:`${goal.left} buried rune${goal.left===1?'':'s'} left. Match the marked letter itself, or hit it with a power rune.`,long:`${goal.left} longer word${goal.left===1?'':'s'} left. Look for ${goal.minLength}-letter words; Rune Sight favours your quest goal.`,score:`${goal.left.toLocaleString()} points short. Longer words and combining charged runes can help on your next attempt.`}[goal.kind];
+  return {relics:`${goal.left} treasure chest${goal.left===1?'':'s'} left. Clear words beneath the treasure to drop it; a blast cannot destroy a chest.`,ice:`${goal.left} ice layer${goal.left===1?'':'s'} left. Make words on or beside the ice; line runes can reach distant patches.`,runes:`${goal.left} buried rune${goal.left===1?'':'s'} left. Match the marked letter itself, or hit it with a power rune.`,long:`${goal.left} longer word${goal.left===1?'':'s'} left. Look for ${goal.minLength}-letter words; Rune Sight favours your quest goal.`,score:`${goal.left.toLocaleString()} points short. Longer words and combining charged runes can help on your next attempt.`,words:`${goal.left} words left to make with your swaps. Cascades score, but only your choices count toward this goal.`,forge:`${goal.left} power runes left to forge. Aim for ${powerThresholds(game).line}+ letters with your swaps.`,powers:`${goal.left} power runes left to trigger. Make a word through a charged stone or combine two charged neighbours.`,combos:`${goal.left} power combinations left. Bring two charged stones together and swap them.`}[goal.kind];
 }
+export function lessonFor(game){return `${levelDefinition(game.level).guide||LESSONS[(game.level-1)%LESSONS.length]} ${game.mode==='challenge'?'Viking Legends adds tougher targets and layered ice.':''}`.trim();}
+export function powerDescription(game){const p=powerThresholds(game);return `${p.line} letters: line rune · ${p.blast}: blast rune · ${p.fury}+: instant fury. Your swaps forge powers; cascades earn points.`;}
 export function nextReward(profile){
   if(profile.campaignComplete)return {name:'Saga complete',image:'./assets/longship-5.svg',caption:'200 quests conquered · replay for stars'};
   const options=OUTFITS.map(outfit=>({outfit,...outfitProgress(profile,outfit)})).filter(item=>!item.unlocked).sort((a,b)=>a.remaining-b.remaining);
@@ -66,14 +70,14 @@ const FINALES={
 };
 export function finaleFor(game){return !game.daily&&levelDefinition(game.level).finale?FINALES[chapterFor(game.level).theme]:null;}
 export const LESSONS=[
-  'Swap to make a word. Four letters forge a line rune; one star opens the next stop.',
-  'Ice cracks when you make words on it or beside it. Plan a line rune to reach more ice.',
-  'Try choosing your line rune’s direction before you make a four-letter word.',
-  'Clear below treasure to make it fall. A five-letter word forges a blast rune.',
-  'Longer words are the goal. Turn on Plan to spot neighbours that can forge powers.',
-  'Save a charged stone until another is nearby. Swap two together for a bigger effect.',
-  'A chapter finale! Complete the quest to charge Skadi’s finishing smash.',
+  'Spell across or down. Stone colours are decorative; only the letters make a word.',
+  'Ice cracks when words hit on or beside it. Aim at an icy patch.',
+  'Longer words forge powers. Open Tools for the word lengths in your mode.',
+  'Clear below treasure to make it fall. Powers do not destroy chests.',
+  'Long-word goals count your own swaps. Cascades still earn points.',
+  'Save a charged stone until another is nearby, then swap them together.',
+  'Complete the chapter goal to summon Skadi’s finishing strike.',
   'Buried runes need a direct hit on their marked letters. Powers count too.',
-  'Choose a row or column rune to reach the remaining ice.',
-  'Every star is earned. Replay for a better score or an optional skill challenge.'
+  'Choose the direction of a line rune in Tools before forging it.',
+  'One star continues the adventure. Replay for extra stars when you want a challenge.'
 ];

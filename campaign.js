@@ -1,5 +1,6 @@
 export const LEVEL_COUNT = 200;
-export const CAMPAIGN_VERSION = 2;
+import {OPENING_LEVELS} from './opening-levels.js';
+export const CAMPAIGN_VERSION = 3;
 const TITLES = ['First Light','Frozen Footsteps','Rune Gatherer','Sunken Treasure','A Longer Spell','Two Paths','The Chapter Gate'];
 const PATTERNS = ['diagonal','islands','cross','river','corners','stairs','ring','scatter'];
 // Seven authored lesson slots, varied by chapter, layout and seeded opening.
@@ -14,10 +15,10 @@ export function levelDefinition(number) {
   if(chapter>2&&slot===5)kind=['relics','mixed','long'][chapter%3];
   const finale=slot===6||level===LEVEL_COUNT,recovery=slot===0||slot===5;
   const count=kind==='ice'?(chapter===0?5:10+tier)+(finale?3:0):kind==='runes'?(chapter===0?4:6+Math.floor(tier*.8)):kind==='relics'?Math.min(3,1+Math.floor(chapter/4)):kind==='long'?2+Math.floor(tier/4):0;
-  const objective=kind==='score'?{kind,goal:(level===1?300:level===3?650:level===6?700:1700)+tier*250+(finale?700:0)}:
+  const objective=kind==='score'?{kind,goal:2500+tier*350+(finale?700:0)}:
     kind==='long'?{kind,goal:count,minLength:chapter<3?4:5}:
     kind==='mixed'?{kind,ice:10+tier,runes:5+Math.floor(tier/2)}:{kind,goal:count};
-  return {id:level,title:level===200?'The Viking Legend':TITLES[slot],kind,objective,chapter:chapter+1,slot:slot+1,pattern:PATTERNS[(chapter*3+slot)%PATTERNS.length],seed:(0x51A6A+level*7919)>>>0,moves:(level===1?12:recovery?21:finale?23:20)-Math.floor(tier/4),maxWordLength:level<3?4:chapter<2?5:6,finale,recovery};
+  return {id:level,title:level===200?'The Viking Legend':TITLES[slot],kind,objective,chapter:chapter+1,slot:slot+1,pattern:PATTERNS[(chapter*3+slot)%PATTERNS.length],seed:(0x51A6A+level*7919)>>>0,moves:(recovery?22:finale?24:21)-Math.floor(tier/4),maxWordLength:6,finale,recovery,...OPENING_LEVELS[level-1]};
 }
 export const LEVELS=Object.freeze(Array.from({length:LEVEL_COUNT},(_,i)=>Object.freeze(levelDefinition(i+1))));
 export function seededRandom(seed){let state=seed>>>0;return()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296;};}
