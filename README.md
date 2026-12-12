@@ -14,6 +14,10 @@ npm run dev
 
 Open http://localhost:4173. Use a local web server rather than opening the HTML directly, because the game uses JavaScript modules.
 
+## Welcome
+
+The opening screen introduces word swaps, cascades, Skadi’s powers, the 200-quest voyage and earned cosmetics. Its small practice board lets players tap or swipe O and A to form STAR, then watch a word shatter and refill cascade. This demo is separate from saved quests and uses no moves or rewards. The main button starts a first quest, continues saved progress, or opens navigation when a travel rune is ready. The logo returns here; Rune Trail opens the level map.
+
 ## Rules
 
 - Swap orthogonal neighbours by tapping two stones or swiping between them.

@@ -1,17 +1,19 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><title>VocabViking · adventure checks</title>
 <style>body{font:18px system-ui;background:#122c47;color:#fff;padding:25px}button,a{font:inherit;padding:12px;margin:8px;color:inherit}button{background:#28526b}a{display:inline-block}</style>
 <h1>Adventure feature checks</h1><p>Separate localhost QA origin only. These use genuine campaign boards. The previous QA save is kept for restoration.</p>
-<button id="campaign">Fresh opening quest</button><button id="chapter">Real chapter finale</button><button id="cosmetics">Earned ship styles</button><button id="restore">Restore previous QA save</button><p id="status" role="status"></p><a href="../">Open game</a>
+<button id="campaign">Fresh opening quest</button><button id="navigation">Two wins, rune ready</button><button id="chapter">Real chapter finale</button><button id="cosmetics">Earned ship styles</button><button id="restore">Restore previous QA save</button><p id="status" role="status"></p><a href="../">Open game</a>
 <script type="module">
 import {newGame} from '../gameplay.js';
+import {completeQuest} from '../journey.js';
 const key='vocabviking-saga-v2',backup='vocabviking-adventure-backup';
-function load(level,cosmetics=false){
+function load(level,cosmetics=false,pending=false){
   if(!sessionStorage.getItem(backup))sessionStorage.setItem(backup,JSON.stringify({value:localStorage.getItem(key)}));
   const completed=Object.fromEntries(Array.from({length:level-1},(_,i)=>[i+1,2000]));
   const profile={unlocked:level,completed,bonuses:{},run:newGame(level,'family')};
+  if(pending)completeQuest(profile,level,2000);
   if(cosmetics)profile.expeditions={days:Object.fromEntries(Array.from({length:12},(_,i)=>[`2026-11-${String(i+1).padStart(2,'0')}`,{score:1500,stars:2,challenge:true}]))};
   localStorage.setItem(key,JSON.stringify({mode:'family',sound:false,profiles:{family:profile}}));document.querySelector('#status').textContent='Ready: genuine board at level '+level;
 }
-document.querySelector('#campaign').onclick=()=>load(1);document.querySelector('#chapter').onclick=()=>load(7);document.querySelector('#cosmetics').onclick=()=>load(15,true);
+document.querySelector('#campaign').onclick=()=>load(1);document.querySelector('#navigation').onclick=()=>load(2,false,true);document.querySelector('#chapter').onclick=()=>load(7);document.querySelector('#cosmetics').onclick=()=>load(15,true);
 document.querySelector('#restore').onclick=()=>{const saved=sessionStorage.getItem(backup);if(saved){const {value}=JSON.parse(saved);if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value);sessionStorage.removeItem(backup);}document.querySelector('#status').textContent='Previous QA save restored.';};
 </script></html>

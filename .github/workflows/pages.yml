@@ -24,7 +24,7 @@ jobs:
       - name: Prepare game files
         run: |
           mkdir _site
-          cp phone.css achievements.js expedition.js ship-style.js wordbook.js finale-art.js adventure.css index.html game.css game-responsive.css journey.css campaign.css word-feedback.css word-feedback.js game.js gameplay.js campaign.js campaign-boards.js swap-engine.js journey.js words.js sw.js manifest.webmanifest _site/
+          cp welcome.css welcome-demo.js phone.css achievements.js expedition.js ship-style.js wordbook.js finale-art.js adventure.css index.html game.css game-responsive.css journey.css campaign.css word-feedback.css word-feedback.js game.js gameplay.js campaign.js campaign-boards.js swap-engine.js journey.js words.js sw.js manifest.webmanifest _site/
           cp -r assets icons _site/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5

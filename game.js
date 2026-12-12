@@ -9,6 +9,7 @@ import {dayKey,newExpedition,runRandom,completeExpedition,expeditionProgress,exp
 import {SAILS,SHIELDS,styleUnlocked,equippedShipStyle,equipShipStyle,shipImage} from './ship-style.js';
 import {wordMeaning} from './wordbook.js';
 import {finaleArt} from './finale-art.js';
+import {setupWelcomeDemo} from './welcome-demo.js';
 const $=s=>document.querySelector(s), KEY='vocabviking-saga-v2', pause=ms=>new Promise(r=>setTimeout(r,ms));
 let stored={mode:'family',sound:true,profiles:{}}, storageOK=true;
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v==='object')stored={...stored,...v};}catch{storageOK=false;}
@@ -19,6 +20,7 @@ let viewedChapter=null;
 let lastRaid=[],recapLevel=null,planning=false,finaleKey='',boardCountKey='';
 const trailLocations=[[42,84],[70,77],[61,62],[31,54],[39,37],[70,28],[49,9]];
 const palette=['amethyst','emerald','sapphire','amber','ruby'];
+const resetWelcomeDemo=setupWelcomeDemo(tone);
 function save(){const p=profile();if(game.daily){p.expeditions??={};p.expeditions.run=game;}else p.run=game;try{localStorage.setItem(KEY,JSON.stringify(stored));storageOK=true;}catch{storageOK=false;}$('#save-status').textContent=storageOK?'◆ Adventure saved on this device':'◆ Progress lasts for this visit · storage unavailable';}
 function restoreCampaign(){if(game.daily){save();game=validSave(profile().run)?upgradeGame(profile().run):newGame(profile().unlocked,stored.mode);resetRecap();}}
 function message(text,type=''){$('#game-message').textContent=text;$('#game-message').className=`game-message ${type}`;}
@@ -89,10 +91,22 @@ function mapUI(){
   $('#bonus-label').textContent=bonus<1?'Unlock after level 3':p.bonuses[bonus]?.solved?'Ancient word discovered':'Bonus · +1 Viking Smash';
   renderRewardPreview();settingsUI();
 }
-function showMap(){if(busy)return;restoreCampaign();selected=null;hinted=[];smashArmed=false;viewedChapter=null;$('#play-screen').hidden=true;$('#map-screen').hidden=false;document.querySelectorAll('dialog[open]').forEach(d=>d.close());mapUI();save();window.scrollTo({top:0});}
+function showWelcome(){
+  if(busy)return;restoreCampaign();selected=null;hinted=[];smashArmed=false;
+  document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+  $('#map-screen').hidden=true;$('#play-screen').hidden=true;$('#welcome-screen').hidden=false;
+  const p=profile(),nav=prepareJourney(p),completed=questsCompleted(p);
+  const resume=game.status==='playing'&&(game.score>0||runStats(game).movesUsed>0);
+  const nextLevel=resume?game.level:p.unlocked;$('#welcome-play').dataset.level=String(nextLevel);
+  $('#welcome-play').innerHTML=nav.pending?'SET SAIL <span>ᚱ</span>':p.campaignComplete?'PLAY AGAIN <span>▶</span>':completed||resume?'CONTINUE <span>▶</span>':'LET’S PLAY <span>▶</span>';
+  $('#welcome-progress').textContent=nav.pending?`Your rune is ready. Sail to level ${nav.pending.to}!`:p.campaignComplete?'200 quests conquered. Your legend lives on.':completed||resume?`${completed} / 200 quests conquered · ${resume?'Resume':'Next up:'} level ${nextLevel}`:'Your first adventure starts here. 200 quests await.';
+  $('#welcome-mode').innerHTML=`${MODES[stored.mode].name.toUpperCase()} · ${minimumWordLength(game)}+ LETTERS <span>⌄</span>`;
+  paintRegion(chapterFor(p.unlocked));settingsUI();resetWelcomeDemo();save();window.scrollTo({top:0});
+}
+function showMap(){if(busy)return;resetWelcomeDemo();$('#welcome-screen').hidden=true;restoreCampaign();selected=null;hinted=[];smashArmed=false;viewedChapter=null;$('#play-screen').hidden=true;$('#map-screen').hidden=false;document.querySelectorAll('dialog[open]').forEach(d=>d.close());mapUI();save();window.scrollTo({top:0});}
 function playLevel(level=profile().unlocked){
   if(busy||level>profile().unlocked||level>LEVEL_COUNT)return;
-  restoreCampaign();
+  resetWelcomeDemo();$('#welcome-screen').hidden=true;restoreCampaign();
   const resume=game.level===level&&game.mode===stored.mode&&game.status==='playing';
   if(!resume)game=newGame(level,stored.mode);
   if(!resume||recapLevel!==`${game.mode}:${level}:${game.moves}`)resetRecap();
@@ -257,7 +271,7 @@ function showExpedition(){
   dialog('#expedition-dialog');
 }
 function startExpedition(date=dayKey(),fresh=false){
-  if(busy)return;save();const run=profile().expeditions?.run;
+  if(busy)return;resetWelcomeDemo();$('#welcome-screen').hidden=true;save();const run=profile().expeditions?.run;
   game=!fresh&&validSave(run)&&run.daily?.date===date&&run.mode===stored.mode&&run.status==='playing'?upgradeGame(run):newExpedition(date,stored.mode);
   resetRecap();selected=null;hinted=[];smashArmed=false;focusIndex=0;document.querySelectorAll('dialog[open]').forEach(d=>d.close());
   $('#map-screen').hidden=true;$('#play-screen').hidden=false;paintRegion(chapterFor(1));clearTimeout(calloutTimer);$('#combo-callout').classList.remove('show');updateHud();renderBoard();save();message('Today’s voyage: '+objectiveSummary(game)+'. Optional: make two 4+ letter words with your swaps.');window.scrollTo({top:0});
@@ -394,11 +408,13 @@ $('#hint-button').addEventListener('click',()=>{if(busy||!game.hints)return;cons
 $('#shuffle-button').addEventListener('click',async()=>{if(busy||!game.shuffles)return;busy=true;game.shuffles--;selected=null;hinted=[];game=refreshBoard(game,runRandom(game));updateHud();renderBoard(Array.from({length:CELLS},(_,to)=>({to,distance:ROWS,isNew:true})));tone('match');save();await pause(550);busy=false;paintSelection();updateHud();message('WHIRLWIND! Fresh stones. No move lost.','success');});
 $('#smash-button').addEventListener('click',()=>{if(busy)return;smashArmed=!smashArmed;selected=null;hinted=[];paintSelection();updateHud();message(smashArmed?'VIKING FURY! Pick a stone — Skadi will smash its row and column.':'Smash cancelled. Keep raiding.');});
 $('#play-button').addEventListener('click',()=>{if(prepareJourney(profile()).pending)showRune();else playLevel();});$('#trail-nodes').addEventListener('click',e=>{const node=e.target.closest('[data-level]');if(!node||node.disabled)return;const level=Number(node.dataset.level);if(level>profile().unlocked)showRune();else playLevel(level);});
-$('#home-button').addEventListener('click',showMap);$('#trail-button').addEventListener('click',showMap);$('#next-button').addEventListener('click',()=>{const won=game.status==='won'&&!game.daily;showMap();if(won&&prepareJourney(profile()).pending)showRune();});$('#retry-button').addEventListener('click',retryQuest);
+$('#welcome-play').addEventListener('click',()=>{if(prepareJourney(profile()).pending){showMap();showRune();}else playLevel(Number($('#welcome-play').dataset.level));});
+$('#welcome-trail').addEventListener('click',showMap);$('#welcome-mode').addEventListener('click',()=>dialog('#settings-dialog'));
+$('#home-button').addEventListener('click',showWelcome);$('#trail-button').addEventListener('click',showMap);$('#next-button').addEventListener('click',()=>{const won=game.status==='won'&&!game.daily;showMap();if(won&&prepareJourney(profile()).pending)showRune();});$('#retry-button').addEventListener('click',retryQuest);
 $('#board-counts').addEventListener('click',()=>{if(!busy)dialog('#board-counts-dialog');});
 $('#help-button').addEventListener('click',()=>{if(!busy)dialog('#help-dialog');});$('#settings-button').addEventListener('click',()=>{if(!busy)dialog('#settings-dialog');});document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
 $('#sound-button').addEventListener('click',()=>{stored.sound=!stored.sound;settingsUI();save();tone('match');});
-document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.mode!==stored.mode){save();resetRecap();stored.mode=b.dataset.mode;game=validSave(profile().run)?upgradeGame(profile().run):newGame(profile().unlocked,stored.mode);}$('#settings-dialog').close();showMap();}));
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{const fromWelcome=!$('#welcome-screen').hidden;if(b.dataset.mode!==stored.mode){save();resetRecap();stored.mode=b.dataset.mode;game=validSave(profile().run)?upgradeGame(profile().run):newGame(profile().unlocked,stored.mode);}$('#settings-dialog').close();if(fromWelcome)showWelcome();else showMap();}));
 $('#restart-button').addEventListener('click',retryQuest);
 let bonusID=0;
 function bonusState(){return profile().bonuses[bonusID]??=( {guesses:[],solved:false} );}
@@ -408,4 +424,4 @@ $('#bonus-stop').addEventListener('click',()=>{bonusID=Math.floor((profile().unl
 $('#guess-form').addEventListener('submit',e=>{e.preventDefault();const state=bonusState(),guess=$('#guess-input').value.trim().toUpperCase();if(state.solved||state.guesses.length>=6)return;if(!/^[A-Z]{5}$/.test(guess)||!WORDS.has(guess)){$('#guess-status').textContent='Try a five-letter word from our wordbook.';return;}if(state.guesses.includes(guess)){$('#guess-status').textContent='You’ve already tried that word.';return;}state.guesses.push(guess);$('#guess-input').value='';if(guess===RIDDLES[(bonusID-1)%RIDDLES.length][0]){state.solved=true;profile().reward++;tone('win');celebrate();}save();renderRiddle();mapUI();});
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('#install-button').hidden=false;});$('#install-button').addEventListener('click',async()=>{if(installPrompt){await installPrompt.prompt();const choice=await installPrompt.userChoice;if(choice.outcome==='accepted')$('#install-button').hidden=true;installPrompt=null;}});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
-showMap();
+showWelcome();
