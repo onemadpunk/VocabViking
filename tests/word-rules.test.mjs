@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {newGame,minimumWordLength,wordsFor,findMove,findMoves,bestMove,applyClear,upgradeGame,CELLS} from '../gameplay.js';
+import {newGame,minimumWordLength,wordsFor,findMove,findMoves,bestMove,applyClear,upgradeGame,familiarMoves,CELLS} from '../gameplay.js';
 
 test('Little Explorers accepts 3+ letters and other modes require 4+',()=>{
   for(const mode of ['gentle','family','challenge']){
@@ -28,7 +28,7 @@ test('three-letter words cannot score, charge powers or clear objectives in eith
 });
 
 test('a legacy board with only short swaps is repaired without spending moves or progress',()=>{
-  const game=newGame(4);game.board=Array(CELLS).fill('Q');game.board[0]='C';game.board[1]='A';game.board[2]='X';game.board[9]='T';game.board[30]='#';game.score=430;game.moves=9;game.progress.relics=1;game.ice[12]=2;
+  const game=newGame(4);game.board=Array(CELLS).fill('Q');game.board[0]='C';game.board[1]='A';game.board[2]='X';game.board[9]='T';game.board[30]='#';game.score=430;game.moves=9;game.progress.relics=1;game.objectives=[{kind:'relics',goal:2}];game.ice[12]=2;
   const updated=upgradeGame(game);
   assert.equal(updated.score,430);assert.equal(updated.moves,9);assert.deepEqual(updated.progress,game.progress);assert.deepEqual(updated.ice,game.ice);
   assert.equal(updated.board.filter(letter=>letter==='#').length,1);assert.equal(wordsFor(updated).length,0);assert.ok(findMoves(updated.board,3,updated.specials,4).length>=3);

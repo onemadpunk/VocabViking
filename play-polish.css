@@ -79,3 +79,8 @@ body[data-cascade-speed="read"] .stone.falling{animation-duration:.45s}
 
 /* The guide replaces the small feedback row while reading, preserving phone board space. */
 .puzzle-zone:has(.move-preview:not([hidden])) .game-feedback{display:none}
+
+.board-frame.viking-vibes{animation:viking-earthquake .6s ease-in-out both}
+@keyframes viking-earthquake{15%,55%{transform:translate(-4px,2px) rotate(-.4deg)}35%,75%{transform:translate(4px,-2px) rotate(.4deg)}0%,100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.board-frame.viking-vibes{animation:none;outline:3px solid #ffe298}}
+@media(max-width:670px){.board-counts{gap:4px;font-size:9px}.board-counts b{font-size:14px}}

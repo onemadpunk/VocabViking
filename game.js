@@ -2,7 +2,7 @@ import { WORDS,RIDDLES } from './words.js';
 import { COLS,ROWS,CELLS,MODES,letterValue,adjacent,swap,findWords,findMove,makeBoard,collapse,scoreMatches,feedback,newGame,validSave,upgradeGame,applyClear,swapGame,refreshBoard,bestMove,goalComplete,objectiveSummary,objectiveLabel,objectiveValue,objectivePercent } from './gameplay.js';
 import { prepareJourney, completeQuest, activateNavigation, runeBalance, chapterFor, shipProgress, SHIP_UPGRADES, OUTFITS, availableOutfits, equippedOutfit, equipOutfit, questsCompleted, outfitProgress } from './journey.js';
 import {LEVEL_COUNT,levelDefinition} from './campaign.js';
-import {minimumWordLength,wordsFor,analyzeSwap,boardCounts,powerThresholds} from './gameplay.js';
+import {minimumWordLength,wordsFor,analyzeSwap,boardCounts,powerThresholds,needsVikingVibes} from './gameplay.js';
 import {wordWave,raidSummary,revealTiming,matchLocation,hintDescription} from './word-feedback.js';
 import {runStats,starGoals,earnedStars,recordStars,comboEffect,forgeOptions,lossAdvice,nextReward,finaleFor,LESSONS,lessonFor,powerDescription} from './achievements.js';
 import {dayKey,newExpedition,runRandom,completeExpedition,expeditionProgress,expeditionShare} from './expedition.js';
@@ -36,8 +36,8 @@ function updateHud(){
   const countKey=JSON.stringify([game.board,game.specials,game.mode]);
   if(countKey!==boardCountKey){
     const counts=boardCounts(game);boardCountKey=countKey;
-    $('#board-word-count').textContent=counts.words;$('#word-swap-count').textContent=counts.wordSwaps;$('#combo-swap-count').textContent=counts.comboSwaps;
-    $('#board-counts').setAttribute('aria-label',`${counts.wordSwaps} playable swaps, ${counts.comboSwaps} combo swaps, ${counts.words} words currently formed. Tap for explanation.`);
+    $('#board-word-count').textContent=counts.words;$('#word-swap-count').textContent=counts.wordSwaps;$('#combo-swap-count').textContent=counts.comboSwaps;$('#familiar-swap-count').textContent=counts.familiarSwaps;
+    $('#board-counts').setAttribute('aria-label',`${counts.wordSwaps} playable swaps, including ${counts.familiarSwaps} familiar-word swaps, ${counts.comboSwaps} combo swaps, ${counts.words} words currently formed. Tap for explanation.`);
   }
   $('#word-strip').querySelectorAll('button').forEach(button=>button.disabled=busy);$('#board-counts').disabled=busy;$('#board-counts').setAttribute('aria-busy',String(busy));
   $('#board').setAttribute('aria-label',`Rune stones. Swap neighbouring letters to make words of ${minimumWordLength(game)} or more letters across or down.`);
@@ -204,8 +204,13 @@ async function settle(matches,firstOptions={},openingWaves=[]){
   lastRaid=[...openingWaves];$('#combo-recap-button').hidden=true;
   let chain=1,options=firstOptions;
   while((matches.length||options.forced?.length)&&chain<=8){await clearMatches(matches,chain,options);options={};chain++;matches=wordsFor(game);}
-  if((matches.length||!findMove(game.board,minimumWordLength(game),game.specials))&&!goalComplete(game)){
-    game=refreshBoard(game,runRandom(game));renderBoard(Array.from({length:CELLS},(_,to)=>({to,distance:ROWS,isNew:true})));message('Fresh runes tumble in. No move or booster used.');await pause(430);
+  if(needsVikingVibes(game)){
+    clearTimeout(calloutTimer);$('#combo-callout').classList.remove('show');
+    showMovePreview('VIKING VIBES!','The earth shakes · fresh letters incoming · FREE');
+    $('.board-frame').classList.add('viking-vibes');tone('smash');await pause(650);
+    game=refreshBoard(game,runRandom(game));$('.board-frame').classList.remove('viking-vibes');
+    renderBoard(Array.from({length:CELLS},(_,to)=>({to,distance:ROWS,isNew:true})));updateHud();save();
+    showMovePreview('VIKING VIBES!','Familiar words restored · no move or booster used');await pause(1600);
   }
   if(lastRaid.length){
     updateRecap();const summary=raidSummary(lastRaid);

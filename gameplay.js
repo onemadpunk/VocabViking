@@ -1,9 +1,13 @@
-import { WORDS,STARTER_WORDS } from './words.js';
+import { WORDS,FAMILIAR_WORDS } from './words.js';
 import {COLS,ROWS,CELLS,MODES,adjacent,swap,findWords,collapse,scoreMatches,letterValue,randomLetter,feedback} from './swap-engine.js';
 import {levelDefinition,layoutCells,seededRandom,CAMPAIGN_VERSION} from './campaign.js';
 import {CAMPAIGN_BOARDS,EXPLORER_BOARDS,CHALLENGE_BOARDS} from './campaign-boards.js';
 export {COLS,ROWS,CELLS,MODES,adjacent,swap,findWords,collapse,scoreMatches,letterValue,randomLetter,feedback};
-const COMMON=[...new Set([...STARTER_WORDS,'FROST','FLAME','LAVA','POOL','STEAM','SHORE','SHELL','SNOW','SILVER','HAMMER','FOREST','WINTER','SUMMER','DRAGON','ISLAND','FROZEN','SHIELD','SAIL','OARS','GEM','ICE','WARM','COLD'])].filter(w=>WORDS.has(w));
+const COMMON=[...FAMILIAR_WORDS];
+export const FAMILIAR_CHOICES=2;
+export function familiarMoves(game,limit=Infinity){return findMoves(game.board,Infinity,game.specials,minimumWordLength(game)).filter(move=>move.matches.some(match=>FAMILIAR_WORDS.has(match.word))).slice(0,limit);}
+export function needsVikingVibes(game){return !goalComplete(game)&&game.moves>0&&(wordsFor(game).length>0||familiarMoves(game,1).length===0);}
+export function ensureFamiliarBoard(game,rng=Math.random){return game.status==='playing'&&needsVikingVibes(game)?refreshBoard(game,rng):game;}
 export const minimumWordLength=gameOrMode=>(typeof gameOrMode==='string'?gameOrMode:gameOrMode.mode)==='gentle'?3:4;
 export const wordsFor=game=>findWords(game.board,minimumWordLength(game));
 export function powerThresholds(gameOrMode){const mode=typeof gameOrMode==='string'?gameOrMode:gameOrMode.mode;return mode==='gentle'?{line:4,blast:5,fury:6}:{line:5,blast:6,fury:7};}
@@ -29,7 +33,7 @@ export function findMoves(board,limit=Infinity,specials={},min=3){
 }
 export function boardCounts(game){
   const moves=findMoves(game.board,Infinity,game.specials,minimumWordLength(game));
-  return {words:wordsFor(game).length,wordSwaps:moves.filter(m=>m.matches.length).length,comboSwaps:moves.filter(m=>m.combo||m.matches.length>1).length};
+  return {words:wordsFor(game).length,wordSwaps:moves.filter(m=>m.matches.length).length,comboSwaps:moves.filter(m=>m.combo||m.matches.length>1).length,familiarSwaps:moves.filter(m=>m.matches.some(match=>FAMILIAR_WORDS.has(match.word))).length};
 }
 export function findMove(board,min=3,specials={}){return findMoves(board,1,specials,min)[0]||null;}
 export function makeBoard(level=1,rng=Math.random,options={}){
@@ -44,10 +48,10 @@ export function makeBoard(level=1,rng=Math.random,options={}){
       for(let tries=0;tries<30&&!planted;tries++){
         const teachingPool=def.kind==='long'&&band<2?pool.filter(w=>w.length>=def.objective.minLength):pool;
         const planned=(options.mode==='gentle'?def.gentleWords:def.words)?.[band];
-        const word=planned&&WORDS.has(planned)&&weakSpots(planned,min).length?planned:teachingPool[Math.floor(random()*teachingPool.length)],spots=weakSpots(word,min),spot=spots[Math.floor(random()*spots.length)];
+        const word=planned&&FAMILIAR_WORDS.has(planned)&&weakSpots(planned,min).length?planned:teachingPool[Math.floor(random()*teachingPool.length)],spots=weakSpots(word,min),spot=spots[Math.floor(random()*spots.length)];
         const start=Math.floor(random()*((vertical?ROWS:COLS)-word.length+1));
-        const line=band*3,indices=[...word].map((_,i)=>vertical?(start+i)*COLS+line:line*COLS+start+i);
-        const a=indices[spot],b=vertical?a+(line===6?-1:1):a+COLS;
+        const line=attempt<10?band*3:Math.floor(random()*(vertical?COLS:ROWS)),indices=[...word].map((_,i)=>vertical?(start+i)*COLS+line:line*COLS+start+i);
+        const a=indices[spot],b=vertical?a+(line===COLS-1?-1:1):a+(line===ROWS-1?-COLS:COLS);
         if(indices.some(i=>tokens.has(i))||tokens.has(b)||locked.has(b)||indices.some(i=>locked.has(i)))continue;
         indices.forEach((i,j)=>{board[i]=word[j];locked.add(i);});
         board[b]=word[spot];locked.add(b);let wrong=randomLetter(random);if(wrong===board[b])wrong=board[b]==='X'?'Z':'X';board[a]=wrong;
@@ -90,7 +94,7 @@ export function upgradeGame(game){
     const fresh=newGame(game.level,game.mode);
     return {...fresh,hints:Math.min(game.hints,fresh.hints),shuffles:Math.min(game.shuffles,fresh.shuffles),smashes:game.smashes,charge:game.charge,forgeDirection:game.forgeDirection||fresh.forgeDirection};
   }
-  if(game.status==='playing'&&(wordsFor(game).length||!findMove(game.board,minimumWordLength(game),game.specials)))return refreshBoard(game,seededRandom((game.daily?.rngState??levelDefinition(game.level).seed)^game.score^game.moves));
+  if(game.status==='playing'&&needsVikingVibes(game))return refreshBoard(game,seededRandom((game.daily?.rngState??levelDefinition(game.level).seed)^game.score^game.moves));
   return game;
 }
 export function objectiveValue(game,goal){return goal.kind==='score'?game.score:goal.kind==='words'?game.stats?.deliberateWords||0:goal.kind==='forge'?game.stats?.forged||0:goal.kind==='powers'?game.specialsTriggered||0:goal.kind==='combos'?game.stats?.powerCombos||0:game.progress?.[goal.kind]||0;}
@@ -147,14 +151,72 @@ export function applyClear(game,matches=[],chain=1,rng=Math.random,options={}){
   const points=scoreMatches(matches,chain)+(options.bonus||0)+triggered.length*80+collected*150;
   next.stats.forged+=created.length;
   next.score+=points;
-  return {game:next,removed,triggered,created,points,drops,collected};
+  const supplied=smartRefill(next,drops,rng,{finishCascade:chain>=8});
+  return {game:supplied,smartRefilled:supplied!==next,removed,triggered,created,points,drops,collected};
+}
+// Only new falling tiles may change. Surviving letters, powers, terrain and treasure stay put.
+// Existing automatic matches are left intact so genuine cascades still play out.
+export function smartRefill(game,drops,rng=Math.random,{finishCascade=false}={}){
+  if(game.moves<=0||goalComplete(game))return game;
+  const editable=new Set(drops.filter(d=>d.isNew&&game.board[d.to]!=='#'&&!game.specials[d.to]).map(d=>d.to));
+  if(!editable.size)return game;
+  let best=game;
+  if(wordsFor(game).length){
+    if(!finishCascade)return game;
+    // At the cascade safety limit, choose quiet incoming letters before they appear.
+    // This usually avoids a whole-board earthquake just to end a long Explorer chain.
+    const board=[...game.board],min=minimumWordLength(game);
+    for(let attempt=0;attempt<60;attempt++){
+      const matches=findWords(board,min);if(!matches.length)break;
+      for(const match of matches){const cells=match.indices.filter(i=>editable.has(i));if(!cells.length)return game;const cell=cells[Math.floor(rng()*cells.length)];board[cell]=randomLetter(rng);}
+    }
+    if(findWords(board,min).length)return game;
+    best={...game,board};
+  }
+  let count=familiarMoves(best,FAMILIAR_CHOICES).length;
+  if(count>=FAMILIAR_CHOICES)return best;
+  const near=new Set([...editable].flatMap(i=>[i,...neighbours(i)])),min=minimumWordLength(game);
+  const pool=COMMON.filter(w=>w.length>=min),offset=Math.floor(rng()*pool.length);
+  let examined=0;
+  for(let pass=0;pass<FAMILIAR_CHOICES&&count<FAMILIAR_CHOICES;pass++){
+    const locked=new Set(familiarMoves(best,FAMILIAR_CHOICES).flatMap(move=>[move.a,move.b,...move.matches.filter(m=>FAMILIAR_WORDS.has(m.word)).flatMap(m=>m.indices)]));
+    let improved=false;
+    search:for(let wi=0;wi<pool.length;wi++){
+      const word=pool[(wi+offset)%pool.length];
+      for(const vertical of [false,true])for(let line=0;line<(vertical?COLS:ROWS);line++)for(let start=0;start<=(vertical?ROWS:COLS)-word.length;start++){
+        const cells=[...word].map((_,i)=>vertical?(start+i)*COLS+line:line*COLS+start+i);
+        if(!cells.some(i=>near.has(i))||cells.some(i=>best.board[i]==='#'))continue;
+        if(cells.filter((i,k)=>(!editable.has(i)||locked.has(i))&&best.board[i]!==word[k]).length>2)continue;
+        for(let spot=0;spot<cells.length;spot++)for(const b of neighbours(cells[spot])){
+          if(++examined>60000)return best;
+          const a=cells[spot],other=cells.indexOf(b);if(best.board[b]==='#')continue;
+          const desired=new Map(cells.map((i,k)=>[i,word[k]]));
+          if(other>=0){if(word[spot]===word[other])continue;desired.set(a,word[other]);desired.set(b,word[spot]);}
+          else{if(best.board[a]===word[spot])continue;desired.delete(a);desired.set(b,word[spot]);}
+          if([...desired].some(([i,l])=>(!editable.has(i)||locked.has(i))&&best.board[i]!==l))continue;
+          const board=[...best.board];let changed=false;
+          for(const [i,l] of desired)if(board[i]!==l){board[i]=l;changed=true;}
+          if(!changed||findWords(board,min).length)continue;
+          const move=analyzeSwap(board,a,b,best.specials,min);
+          if(!move?.matches.some(m=>m.word===word))continue;
+          const candidate={...best,board},choices=familiarMoves(candidate,FAMILIAR_CHOICES).length;
+          if(choices<=count)continue;
+          best=candidate;count=choices;improved=true;break search;
+        }
+      }
+    }
+    if(!improved)break;
+  }
+  return best;
 }
 export function refreshBoard(game,rng=Math.random){
   const relics=game.board.map((l,i)=>l==='#'?i:-1).filter(i=>i>=0);
   return {...game,board:makeBoard(game.level,rng,{relics,minWordLength:minimumWordLength(game),mode:game.mode})};
 }
 export function bestMove(game){
-  const candidates=findMoves(game.board,Infinity,game.specials,minimumWordLength(game));let best=null,bestScore=-Infinity;
+  const all=findMoves(game.board,Infinity,game.specials,minimumWordLength(game)),familiar=all.filter(move=>move.matches.some(match=>FAMILIAR_WORDS.has(match.word)));
+  // Hints teach a recognisable word even when an obscure word would earn more.
+  const candidates=familiar.length?familiar:all;let best=null,bestScore=-Infinity;
   for(const move of candidates){
     const switched=swapGame(game,move.a,move.b),cells=new Set(move.matches.flatMap(m=>m.indices));let value=scoreMatches(move.matches)/50+(move.combo?35:0);
     value+=move.matches.filter(m=>COMMON.includes(m.word)).length*3;
@@ -165,7 +227,7 @@ export function bestMove(game){
     if(game.objectives.some(g=>g.kind==='forge'))value+=move.matches.filter(m=>['line','blast'].includes(powerForWord(game,m.word.length))).length*40;
     if(game.objectives.some(g=>g.kind==='powers'))value+=[...cells].filter(i=>game.specials[i]).length*45;
     if(game.objectives.some(g=>g.kind==='combos')&&move.combo)value+=100;
-    if(value>bestScore){bestScore=value;best=move;}
+    if(value>bestScore){bestScore=value;best={...move,matches:[...move.matches].sort((a,b)=>Number(FAMILIAR_WORDS.has(b.word))-Number(FAMILIAR_WORDS.has(a.word)))};}
   }
   return best;
 }

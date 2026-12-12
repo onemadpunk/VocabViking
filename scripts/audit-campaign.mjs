@@ -1,9 +1,10 @@
 import {writeFile,mkdir} from 'node:fs/promises';
 import {newGame,bestMove,findWords,applyClear,swapGame,refreshBoard,goalComplete,objectiveSummary,COLS,CELLS} from '../gameplay.js';
 import {seededRandom,LEVEL_COUNT} from '../campaign.js';
-import {wordsFor} from '../gameplay.js';
+import {wordsFor,needsVikingVibes,familiarMoves} from '../gameplay.js';
 import {comboEffect,runStats} from '../achievements.js';
 const results=[];
+let refillAudit;
 function hammerTarget(g){
   let best=0,high=-1;
   for(let target=0;target<CELLS;target++){
@@ -14,14 +15,16 @@ function hammerTarget(g){
   return best;
 }
 function settle(g,matches,random,options={}){
-  let chain=1;while((matches.length||options.forced?.length)&&chain<=8){g=applyClear(g,matches,chain,random,options).game;options={};matches=wordsFor(g);chain++;}
-  if(matches.length&&!goalComplete(g))g=refreshBoard(g,random);
+  let chain=1;while((matches.length||options.forced?.length)&&chain<=8){const started=performance.now(),result=applyClear(g,matches,chain,random,options);refillAudit.maxResolutionMs=Math.max(refillAudit.maxResolutionMs,performance.now()-started);refillAudit.waves++;if(result.smartRefilled)refillAudit.smartRefills++;g=result.game;options={};matches=wordsFor(g);chain++;}
+  if(needsVikingVibes(g)){g=refreshBoard(g,random);refillAudit.vibes++;}
+  if(!goalComplete(g)&&g.moves>0&&familiarMoves(g,1).length===0)throw new Error('Settled board lacks a familiar choice');
   return g;
 }
 for(const mode of ['gentle','family','challenge']){
   let won=0;
   for(let level=1;level<=LEVEL_COUNT;level++){
     const random=seededRandom(level*7123+mode.length*123),start=newGame(level,mode);let g=start,steps=0,refreshes=0,error=null,stale=0,lastLong=0;
+    refillAudit={waves:0,smartRefills:0,vibes:0,maxResolutionMs:0};
     try{
       while(!goalComplete(g)&&g.moves>0&&steps++<60){
         if(g.objectives.some(o=>o.kind==='long')){stale=g.progress.long===lastLong?stale+1:0;lastLong=g.progress.long;if(stale>=3&&g.shuffles>0){g=refreshBoard({...g,shuffles:g.shuffles-1},random);stale=0;}}
@@ -32,7 +35,7 @@ for(const mode of ['gentle','family','challenge']){
       }
     }catch(e){error=e.message;}
     const complete=!error&&goalComplete(g);if(complete)won++;
-    results.push({mode,level,won:complete,movesUsed:start.moves-g.moves,movesRemaining:g.moves,refreshes,score:g.score,objectives:objectiveSummary(g),error});
+    results.push({mode,level,won:complete,movesUsed:start.moves-g.moves,movesRemaining:g.moves,refreshes,...refillAudit,score:g.score,objectives:objectiveSummary(g),error});
     if(level%50===0)console.log(`${mode}: ${level}/200 sampled, ${won} wins`);
   }
 }

@@ -18,7 +18,7 @@ test('paired power runes authorize a wordless swap including equal letters; one 
   const game=newGame(1);game.board=blank();game.specials={16:'row',17:'blast'};
   assert.equal(analyzeSwap(game.board,16,17,game.specials,4).combo,true);
   assert.equal(analyzeSwap(game.board,16,23,game.specials,4),null);
-  assert.deepEqual(boardCounts(game),{words:0,wordSwaps:0,comboSwaps:1});
+  assert.deepEqual(boardCounts(game),{words:0,wordSwaps:0,comboSwaps:1,familiarSwaps:0});
 });
 test('counters count unique pairs, multi-word swaps once, and words on the current board',()=>{
   const game=newGame(1);game.board=blank();
@@ -27,9 +27,9 @@ test('counters count unique pairs, multi-word swaps once, and words on the curre
   const move=analyzeSwap(game.board,1,8,{},4);
   assert.deepEqual(move.matches.map(m=>m.word).sort(),['EXAM','STAR']);
   assert.deepEqual(findMoves(game.board,Infinity,{},4).map(m=>[m.a,m.b]),[[1,8],[7,8]]);
-  assert.deepEqual(boardCounts(game),{words:0,wordSwaps:2,comboSwaps:1});
+  assert.deepEqual(boardCounts(game),{words:0,wordSwaps:2,comboSwaps:1,familiarSwaps:2});
   game.specials={1:'row',8:'blast'};
-  assert.deepEqual(boardCounts(game),{words:0,wordSwaps:2,comboSwaps:1});
+  assert.deepEqual(boardCounts(game),{words:0,wordSwaps:2,comboSwaps:1,familiarSwaps:2});
   [game.board[1],game.board[8]]=[game.board[8],game.board[1]];
   assert.equal(boardCounts(game).words,2);
 });

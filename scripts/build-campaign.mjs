@@ -1,6 +1,6 @@
 import {writeFile} from 'node:fs/promises';
 import {LEVELS,seededRandom} from '../campaign.js';
-import {makeBoard,findMoves,findWords,COLS} from '../gameplay.js';
+import {makeBoard,findMoves,findWords,familiarMoves,COLS} from '../gameplay.js';
 const banks={};
 for(const mode of ['gentle','family','challenge']){
   const min=mode==='gentle'?3:4;
@@ -15,7 +15,7 @@ for(const mode of ['gentle','family','challenge']){
       if(min===4||def.id>10||moves.some(move=>move.matches.some(m=>m.word.length>=4))&&moves.some(move=>move.matches.some(m=>m.word.length===3)))break;
       if(attempt===199)throw new Error(`No teaching choices at ${def.id}`);
     }
-    if(findWords(board,min).length||findMoves(board,3,{},min).length<3)throw new Error(`Invalid ${min}+ opening at level ${def.id}`);
+    if(findWords(board,min).length||findMoves(board,3,{},min).length<3||familiarMoves({board,specials:{},mode},3).length<3)throw new Error(`Invalid ${min}+ opening at level ${def.id}`);
     boards.push(board.join(''));
     if(def.id%50===0)console.log(`Prepared ${def.id} / 200 openings for ${min}+ letters`);
   }
