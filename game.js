@@ -9,7 +9,7 @@ import {dayKey,newExpedition,runRandom,completeExpedition,expeditionProgress,exp
 import {SAILS,SHIELDS,styleUnlocked,equippedShipStyle,equipShipStyle,shipImage} from './ship-style.js';
 import {wordMeaning} from './wordbook.js';
 import {finaleArt} from './finale-art.js';
-import {setupWelcomeDemo} from './welcome-demo.js';
+import {setCharacterArt,characterMarkup} from './character-art.js';
 const $=s=>document.querySelector(s), KEY='vocabviking-saga-v2', pause=ms=>new Promise(r=>setTimeout(r,ms));
 let stored={mode:'family',sound:true,profiles:{}}, storageOK=true;
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v==='object')stored={...stored,...v};}catch{storageOK=false;}
@@ -20,7 +20,6 @@ let viewedChapter=null;
 let lastRaid=[],recapLevel=null,planning=false,finaleKey='',boardCountKey='';
 const trailLocations=[[42,84],[70,77],[61,62],[31,54],[39,37],[70,28],[49,9]];
 const palette=['amethyst','emerald','sapphire','amber','ruby'];
-const resetWelcomeDemo=setupWelcomeDemo(tone);
 function save(){const p=profile();if(game.daily){p.expeditions??={};p.expeditions.run=game;}else p.run=game;try{localStorage.setItem(KEY,JSON.stringify(stored));storageOK=true;}catch{storageOK=false;}$('#save-status').textContent=storageOK?'◆ Adventure saved on this device':'◆ Progress lasts for this visit · storage unavailable';}
 function restoreCampaign(){if(game.daily){save();game=validSave(profile().run)?upgradeGame(profile().run):newGame(profile().unlocked,stored.mode);resetRecap();}}
 function message(text,type=''){$('#game-message').textContent=text;$('#game-message').className=`game-message ${type}`;}
@@ -101,12 +100,12 @@ function showWelcome(){
   $('#welcome-play').innerHTML=nav.pending?'SET SAIL <span>ᚱ</span>':p.campaignComplete?'PLAY AGAIN <span>▶</span>':completed||resume?'CONTINUE <span>▶</span>':'LET’S PLAY <span>▶</span>';
   $('#welcome-progress').textContent=nav.pending?`Your rune is ready. Sail to level ${nav.pending.to}!`:p.campaignComplete?'200 quests conquered. Your legend lives on.':completed||resume?`${completed} / 200 quests conquered · ${resume?'Resume':'Next up:'} level ${nextLevel}`:'Your first adventure starts here. 200 quests await.';
   $('#welcome-mode').innerHTML=`${MODES[stored.mode].name.toUpperCase()} · ${minimumWordLength(game)}+ LETTERS <span>⌄</span>`;
-  paintRegion(chapterFor(p.unlocked));settingsUI();resetWelcomeDemo();save();window.scrollTo({top:0});
+  paintRegion(chapterFor(p.unlocked));settingsUI();save();window.scrollTo({top:0});
 }
-function showMap(){if(busy)return;resetWelcomeDemo();$('#welcome-screen').hidden=true;restoreCampaign();selected=null;hinted=[];smashArmed=false;viewedChapter=null;$('#play-screen').hidden=true;$('#map-screen').hidden=false;document.querySelectorAll('dialog[open]').forEach(d=>d.close());mapUI();save();window.scrollTo({top:0});}
+function showMap(){if(busy)return;$('#welcome-screen').hidden=true;restoreCampaign();selected=null;hinted=[];smashArmed=false;viewedChapter=null;$('#play-screen').hidden=true;$('#map-screen').hidden=false;document.querySelectorAll('dialog[open]').forEach(d=>d.close());mapUI();save();window.scrollTo({top:0});}
 function playLevel(level=profile().unlocked){
   if(busy||level>profile().unlocked||level>LEVEL_COUNT)return;
-  resetWelcomeDemo();$('#welcome-screen').hidden=true;restoreCampaign();
+  $('#welcome-screen').hidden=true;restoreCampaign();
   const resume=game.level===level&&game.mode===stored.mode&&game.status==='playing';
   if(!resume)game=newGame(level,stored.mode);
   if(!resume||recapLevel!==`${game.mode}:${level}:${game.moves}`)resetRecap();
@@ -258,7 +257,7 @@ async function finishFinale(){
   $('#smash-overlay').classList.remove('active','final-strike');$('#smash-overlay>div').innerHTML='VIKING<br><strong>SMASH!</strong>';
 }
 function renderRewardPreview(){
-  const reward=nextReward(profile());$('#next-reward-image').src=reward.image;$('#next-reward-name').textContent=reward.name;$('#next-reward-caption').textContent=reward.caption;
+  const reward=nextReward(profile()),art=$('#next-reward-image');if(reward.outfit)setCharacterArt(art,reward.outfit.id,'Next cosmetic reward');else{art.setAttribute('viewBox','0 0 100 100');art.setAttribute('aria-label','Next longship reward');art.innerHTML=`<image href="${reward.image}" width="100" height="100" preserveAspectRatio="xMidYMid meet"/>`;}$('#next-reward-name').textContent=reward.name;$('#next-reward-caption').textContent=reward.caption;
   const done=profile().expeditions?.days?.[dayKey()];$('#daily-launch-status').textContent=done?'BEST SCORE SAVED · REPLAY':'A FRESH PUZZLE EVERY DAY';
 }
 function showExpedition(){
@@ -271,7 +270,7 @@ function showExpedition(){
   dialog('#expedition-dialog');
 }
 function startExpedition(date=dayKey(),fresh=false){
-  if(busy)return;resetWelcomeDemo();$('#welcome-screen').hidden=true;save();const run=profile().expeditions?.run;
+  if(busy)return;$('#welcome-screen').hidden=true;save();const run=profile().expeditions?.run;
   game=!fresh&&validSave(run)&&run.daily?.date===date&&run.mode===stored.mode&&run.status==='playing'?upgradeGame(run):newExpedition(date,stored.mode);
   resetRecap();selected=null;hinted=[];smashArmed=false;focusIndex=0;document.querySelectorAll('dialog[open]').forEach(d=>d.close());
   $('#map-screen').hidden=true;$('#play-screen').hidden=false;paintRegion(chapterFor(1));clearTimeout(calloutTimer);$('#combo-callout').classList.remove('show');updateHud();renderBoard();save();message('Today’s voyage: '+objectiveSummary(game)+'. Optional: make two 4+ letter words with your swaps.');window.scrollTo({top:0});
@@ -347,7 +346,7 @@ async function sailToNextStop(){
     $('#ship-upgrade-description').textContent=route.ship.detail;
     $('#chapter-ship').src=shipImage(profile(),route.ship.stage);
     const outfit=route.outfits?.[0];$('#chapter-outfit-reward').hidden=!outfit;
-    if(outfit){$('#chapter-outfit-reward').dataset.outfit=outfit.id;$('#chapter-outfit-reward').innerHTML=`<img src="${outfit.image}" alt="${outfit.name} outfit"><span><small>REGIONAL OUTFIT UNLOCKED</small><b>${outfit.name}</b><strong>TRY IT ON</strong></span>`;}
+    if(outfit){$('#chapter-outfit-reward').dataset.outfit=outfit.id;$('#chapter-outfit-reward').innerHTML=`${characterMarkup(outfit.id,`${outfit.name} outfit`)}<span><small>REGIONAL OUTFIT UNLOCKED</small><b>${outfit.name}</b><strong>TRY IT ON</strong></span>`;}
     celebrate();dialog('#chapter-dialog');
   }else $('#play-button').focus();
 }
@@ -365,7 +364,7 @@ function renderShipStyles(){
 $('#ship-style-options').addEventListener('click',event=>{const button=event.target.closest('[data-ship-style]');if(button&&equipShipStyle(profile(),button.dataset.shipPart,button.dataset.shipStyle)){save();renderLongship();$('#ship-dialog-art').src=shipImage(profile());renderShipStyles();}});
 function applyAppearance(){
   const outfit=equippedOutfit(profile());
-  document.querySelectorAll('[data-warrior]').forEach(image=>{if(image.getAttribute('src')!==outfit.image)image.src=outfit.image;});
+  document.querySelectorAll('[data-warrior]').forEach(image=>setCharacterArt(image,outfit.id));
   $('#equipped-outfit-label').textContent=outfit.name;
 }
 let previewOutfit='raider',outfitFilter='all';
@@ -374,7 +373,7 @@ function renderWardrobe(){
   if(!choices.some(o=>o.id===previewOutfit))previewOutfit=choices[0].id;
   const outfit=choices.find(o=>o.id===previewOutfit),progress=outfitProgress(p,outfit);
   const unlocked=availableOutfits(p).some(o=>o.id===outfit.id);
-  $('#outfit-preview-art').src=outfit.image;$('#outfit-preview-art').alt=`Skadi wearing ${outfit.name}`;$('#outfit-preview-name').textContent=outfit.name;
+  setCharacterArt($('#outfit-preview-art'),outfit.id,`Skadi wearing ${outfit.name}`);$('#outfit-preview-name').textContent=outfit.name;
   $('#outfit-preview-name').style.color=outfit.colour;
   $('#outfit-choices').innerHTML=choices.map(o=>{const state=outfitProgress(p,o);return `<button data-outfit="${o.id}" class="${o.id===outfit.id?'selected':''}" aria-pressed="${o.id===outfit.id}" style="--outfit-colour:${o.colour}"><span>${o.id==='winter'?'❄':o.id==='lagoon'?'≈':o.id==='ashrunner'?'♨':'ᛉ'}</span><div><strong>${o.name}</strong><small>${o.id===equipped.id?'EQUIPPED':state.unlocked?'UNLOCKED':state.requirement.toUpperCase()}</small></div>${state.unlocked?'<b>✓</b>':'<b>⌑</b>'}</button>`;}).join('');
   $('#outfit-description').textContent=outfit.detail;$('#equip-outfit-button').disabled=!unlocked||outfit.id===equipped.id;$('#equip-outfit-button').textContent=outfit.id===equipped.id?'EQUIPPED':unlocked?'EQUIP OUTFIT':'KEEP ADVENTURING';
@@ -409,6 +408,7 @@ $('#shuffle-button').addEventListener('click',async()=>{if(busy||!game.shuffles)
 $('#smash-button').addEventListener('click',()=>{if(busy)return;smashArmed=!smashArmed;selected=null;hinted=[];paintSelection();updateHud();message(smashArmed?'VIKING FURY! Pick a stone — Skadi will smash its row and column.':'Smash cancelled. Keep raiding.');});
 $('#play-button').addEventListener('click',()=>{if(prepareJourney(profile()).pending)showRune();else playLevel();});$('#trail-nodes').addEventListener('click',e=>{const node=e.target.closest('[data-level]');if(!node||node.disabled)return;const level=Number(node.dataset.level);if(level>profile().unlocked)showRune();else playLevel(level);});
 $('#welcome-play').addEventListener('click',()=>{if(prepareJourney(profile()).pending){showMap();showRune();}else playLevel(Number($('#welcome-play').dataset.level));});
+$('#welcome-how').addEventListener('click',()=>dialog('#help-dialog'));
 $('#welcome-trail').addEventListener('click',showMap);$('#welcome-mode').addEventListener('click',()=>dialog('#settings-dialog'));
 $('#home-button').addEventListener('click',showWelcome);$('#trail-button').addEventListener('click',showMap);$('#next-button').addEventListener('click',()=>{const won=game.status==='won'&&!game.daily;showMap();if(won&&prepareJourney(profile()).pending)showRune();});$('#retry-button').addEventListener('click',retryQuest);
 $('#board-counts').addEventListener('click',()=>{if(!busy)dialog('#board-counts-dialog');});

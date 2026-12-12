@@ -17,12 +17,12 @@ export const SHIP_UPGRADES = [
   { name: 'The Northern Star', part: 'Rune core awakened', detail: 'Your restored longship shines with ancient navigation magic.' }
 ];
 export const OUTFITS = [
-  { id:'raider', name:'Fjord Raider', quests:0, image:'./assets/heroine.png', colour:'#bc9665', detail:'Worn leather, braided hair and a saga waiting to happen.' },
-  { id:'stormguard', name:'Stormguard', quests:3, image:'./assets/outfit-stormguard.png', colour:'#6fe0e0', detail:'Teal cloak and silver-trimmed armour, earned through your first three victories.' },
-  { id:'ember', name:'Ember Raider', quests:10, image:'./assets/outfit-ember.png', colour:'#ffad71', detail:'Rust-red leather and hammered bronze for a seasoned rune warrior.' },
-  { id:'winter', name:'Winter Huntress', arrivalLevel:15, region:'Stormbreak Ridge', image:'./assets/outfit-winter.png', colour:'#d7e9f5', detail:'Mottled reindeer pelt, layered wool and fur-lined boots for the snowy mountain passes.' },
-  { id:'ashrunner', name:'Ashrunner', arrivalLevel:22, region:'Emberhold Ruins', image:'./assets/outfit-ashrunner.png', colour:'#ffbd78', detail:'Light summer linen, bronze details and strapped sandals for the heat of the volcanic trails.' },
-  { id:'lagoon', name:'Lagoon Wanderer', arrivalLevel:36, region:'Blue Lagoon', image:'./assets/outfit-lagoon.png', colour:'#86f6ed', detail:'A turquoise Nordic swimming costume and sandals for a well-earned dip in the thermal pools.' }
+  { id:'raider', name:'Fjord Raider', quests:0, image:'./assets/skadi-outfits-v2.png', colour:'#bc9665', detail:'Copper braids, asymmetric bronze armour and a saga waiting to happen.' },
+  { id:'stormguard', name:'Stormguard', quests:3, image:'./assets/skadi-outfits-v2.png', colour:'#6fe0e0', detail:'Teal cloak and silver-trimmed armour, earned through your first three victories.' },
+  { id:'ember', name:'Ember Raider', quests:10, image:'./assets/skadi-outfits-v2.png', colour:'#ffad71', detail:'Rust-red leather and hammered bronze for a seasoned rune warrior.' },
+  { id:'winter', name:'Winter Huntress', arrivalLevel:15, region:'Stormbreak Ridge', image:'./assets/skadi-outfits-v2.png', colour:'#d7e9f5', detail:'Mottled reindeer pelt, layered wool and fur-lined boots for the snowy mountain passes.' },
+  { id:'ashrunner', name:'Ashrunner', arrivalLevel:22, region:'Emberhold Ruins', image:'./assets/skadi-outfits-v2.png', colour:'#ffbd78', detail:'Light summer linen, bronze details and strapped sandals for the heat of the volcanic trails.' },
+  { id:'lagoon', name:'Lagoon Wanderer', arrivalLevel:36, region:'Blue Lagoon', image:'./assets/skadi-outfits-v2.png', colour:'#86f6ed', detail:'A turquoise Nordic swimming costume and sandals for a well-earned dip in the thermal pools.' }
 ];
 export function questsCompleted(profile) {
   return Math.max(profile.unlocked-1,Object.keys(profile.completed||{}).filter(key=>Number.isSafeInteger(Number(key))&&Number(key)>=1&&Number(key)<=profile.unlocked&&profile.completed[key]>0).length);

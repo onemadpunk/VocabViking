@@ -16,7 +16,9 @@ Open http://localhost:4173. Use a local web server rather than opening the HTML 
 
 ## Welcome
 
-The opening screen introduces word swaps, cascades, Skadi’s powers, the 200-quest voyage and earned cosmetics. Its small practice board lets players tap or swipe O and A to form STAR, then watch a word shatter and refill cascade. This demo is separate from saved quests and uses no moves or rewards. The main button starts a first quest, continues saved progress, or opens navigation when a travel rune is ready. The logo returns here; Rune Trail opens the level map.
+The opening screen uses one illustrated fjord scene with Skadi, the longship and faceted rune stones. It explains the word adventure and links to How to Play rather than presenting an unexplained letter grid. The main button starts a first quest, continues saved progress, or opens navigation when a travel rune is ready. The logo returns here; Rune Trail opens the level map.
+
+The board uses chipped, bevelled stone faces and separately rendered gold-lit English letters. Skadi has a distinct copper-haired rune-smith design, with six consistent wardrobe variations in one transparent atlas. Inline SVG viewBoxes display each outfit on the trail, board, wardrobe and smash animation. New artwork was made with the built-in image generation tool; the exact prompts and asset list are in [assets/art-direction-v2.json](assets/art-direction-v2.json).
 
 ## Rules
 

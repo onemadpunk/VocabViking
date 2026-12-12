@@ -1,0 +1,18 @@
+/* Faceted stone faces and gold-lit alphabet engravings share the key art's materials. */
+.stone-skin{background-image:url('./assets/rune-stone-v2.png');inset:-1px;filter:var(--stone-filter);background-size:100% 100%}
+.amethyst{--stone-filter:saturate(.9)}
+.emerald{--stone-filter:hue-rotate(190deg) saturate(.8)}
+.sapphire{--stone-filter:hue-rotate(300deg) saturate(.85)}
+.amber{--stone-filter:hue-rotate(112deg) saturate(.9) brightness(1.1)}
+.ruby{--stone-filter:hue-rotate(55deg) saturate(.95)}
+.stone .letter{color:#ffe8a0;font:700 27px/1 Georgia,serif;transform:translate(-1px,-1px);text-shadow:0 -1px #fff5c5,0 1px #643213,0 0 4px #ffc43799}
+.stone .letter-value{color:#ffe6a2;text-shadow:0 1px 2px #2d1603;font-weight:700;right:8px;bottom:6px}
+.stone.selected .stone-skin{filter:var(--stone-filter) brightness(1.35) drop-shadow(0 0 6px #ffe297)}
+.stone.word-glow .letter{color:#fff7c5;-webkit-text-stroke:.35px #ffdd62;text-shadow:0 0 4px white,0 0 10px #ffce38,0 0 18px #ff9f20}
+.stone.word-glow .stone-skin{filter:var(--stone-filter) brightness(1.45) drop-shadow(0 0 7px #ffc753)}
+.stone.charged-stone .special-marker{color:#ffe9a0;text-shadow:0 0 5px #ffbb38}
+svg[data-warrior],#outfit-preview-art{overflow:hidden}
+.reward-preview>svg{width:44px;height:58px;flex-shrink:0}
+.map-hero>svg{display:block;width:100%;filter:drop-shadow(0 10px 12px #00152c99)}
+.warrior-art{overflow:hidden}
+@media(max-width:670px){.stone .letter{font-size:clamp(22px,6.4vw,27px)}.stone .letter-value{right:6px;bottom:5px;font-size:7px}.adventure-hub .reward-preview>svg{width:27px;height:42px}}
