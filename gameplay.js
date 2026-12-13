@@ -19,15 +19,18 @@ export const minimumWordLength=gameOrMode=>(typeof gameOrMode==='string'?gameOrM
 export const wordsFor=game=>findWords(game.board,minimumWordLength(game));
 export function powerThresholds(gameOrMode){const mode=typeof gameOrMode==='string'?gameOrMode:gameOrMode.mode;return mode==='gentle'?{line:4,blast:5,fury:6}:{line:5,blast:6,fury:7};}
 export function powerForWord(gameOrMode,length){const p=powerThresholds(gameOrMode);return length>=p.fury?'fury':length>=p.blast?'blast':length>=p.line?'line':null;}
+const weakSpotCache=new Map();
 function weakSpots(word,min=3){
+  const key=`${min}:${word}`,cached=weakSpotCache.get(key);if(cached)return cached;
   const parts=[];for(let start=0;start<=word.length-min;start++)for(let end=start+min;end<=word.length;end++)if(WORDS.has(word.slice(start,end)))parts.push([start,end]);
-  return [...word].map((_,i)=>i).filter(i=>parts.every(([start,end])=>i>=start&&i<end));
+  const spots=[...word].map((_,i)=>i).filter(i=>parts.every(([start,end])=>i>=start&&i<end));
+  weakSpotCache.set(key,spots);return spots;
 }
 export function analyzeSwap(board,a,b,specials={},min=3){
   if(!adjacent(a,b,board)||board[a]==='#'||board[b]==='#')return null;
   const combo=!!(specials[a]&&specials[b]);
   if(board[a]===board[b]&&!combo)return null;
-  const matches=findWords(swap(board,a,b),min).filter(m=>m.indices.includes(a)||m.indices.includes(b));
+  const matches=findWords(swap(board,a,b),min,[a,b]);
   return matches.length||combo?{a,b,matches,combo}:null;
 }
 export function findMoves(board,limit=Infinity,specials={},min=3){
@@ -96,16 +99,22 @@ export function questFocus(game){
 export function makeBoard(level=1,rng=Math.random,options={}){
   const grid=gridFor(options.layout),{columns:COLS,rows:ROWS,cells:CELLS}=grid;
   const def=levelDefinition(level),min=options.minWordLength||3,tokens=new Set(options.relics||[]),fallback=seededRandom(def.seed^0xCA7);
+  // These depend on the quest, not the random attempt. Preserve their original
+  // order so identical random inputs still select exactly the same letters.
+  const pool=COMMON.filter(w=>w.length>=min&&w.length<=Math.min(def.maxWordLength,Math.max(COLS,ROWS))&&weakSpots(w,min).length);
+  const teachingPools=Array.from({length:3},(_,band)=>{
+    const required=band===0?options.requiredWordLength||min:min;
+    return (def.kind==='long'&&band<2?pool.filter(w=>w.length>=def.objective.minLength):pool).filter(w=>w.length>=required&&(!options.exactLength||band!==0||w.length===required));
+  });
   for(let attempt=0;attempt<180;attempt++){
     const random=attempt<100?rng:fallback,board=Array(CELLS).fill(null),locked=new Set(tokens),patterns=[];
     tokens.forEach(i=>board[i]='#');for(let i=0;i<CELLS;i++)if(board[i]===null)board[i]=variedLetter(board,i,random);
-    const pool=COMMON.filter(w=>w.length>=min&&w.length<=Math.min(def.maxWordLength,Math.max(COLS,ROWS))&&weakSpots(w,min).length);
     const baseVertical=def.orientation?def.orientation==='down':(level+attempt)%2===0;
     for(let band=0;band<3;band++){
       let planted=false;
       for(let tries=0;tries<30&&!planted;tries++){
         const required=band===0?options.requiredWordLength||min:min;
-        const teachingPool=(def.kind==='long'&&band<2?pool.filter(w=>w.length>=def.objective.minLength):pool).filter(w=>w.length>=required&&(!options.exactLength||band!==0||w.length===required));
+        const teachingPool=teachingPools[band];
         const target=band===0&&options.goalCells?.length?options.goalCells[Math.floor(random()*options.goalCells.length)]:undefined,vertical=target===undefined?baseVertical:false;
         const planned=(options.mode==='gentle'?def.gentleWords:def.words)?.[band];
         const word=planned&&planned.length>=required&&(!options.exactLength||band!==0||planned.length===required)&&planned.length<=Math.max(COLS,ROWS)&&FAMILIAR_WORDS.has(planned)&&weakSpots(planned,min).length?planned:teachingPool[Math.floor(random()*teachingPool.length)];if(!word)continue;

@@ -9,25 +9,43 @@ export const letterValue=letter=>VALUES[letter]||0;
 export const randomLetter=(rng=Math.random)=>BAG[Math.floor(rng()*BAG.length)];
 export function adjacent(a,b,shape){const {columns:COLS,rows:ROWS,cells:CELLS}=gridFor(shape);return Number.isInteger(a)&&Number.isInteger(b)&&a>=0&&b>=0&&a<CELLS&&b<CELLS&&Math.abs(Math.floor(a/COLS)-Math.floor(b/COLS))+Math.abs(a%COLS-b%COLS)===1;}
 export function swap(board,a,b){const copy=[...board];[copy[a],copy[b]]=[copy[b],copy[a]];return copy;}
-export function findWords(board,min=3){
+// Refills and move counters revisit many unchanged lines. Cache only dictionary
+// spans, never boards or games, and cap retention during long sessions.
+const lineWordCache=new Map(),LINE_CACHE_LIMIT=2048;
+function lineWords(text,offsets,min){
+  const length=offsets.length-1,cacheable=offsets.every((offset,i)=>offset===i),key=cacheable?`${min}:${text}`:null;
+  const cached=key&&lineWordCache.get(key);if(cached)return cached;
+  const spans=[];
+  for(let start=0;start<=length-min;start++)for(let end=Math.min(length,start+8);end>=start+min;end--){
+    const word=text.slice(offsets[start],offsets[end]);if(WORDS.has(word))spans.push({word,start,end});
+  }
+  if(key){if(lineWordCache.size>=LINE_CACHE_LIMIT)lineWordCache.delete(lineWordCache.keys().next().value);lineWordCache.set(key,spans);}
+  return spans;
+}
+// Passing touched cells limits a swap check to its affected lines. Full-board
+// cascade scans retain the same ordering and longest-word ownership rule.
+export function findWords(board,min=3,through=null){
   const {columns:COLS,rows:ROWS}=gridFor(board);
   const matches=[];
   for(const direction of ['across','down']){
     const lines=direction==='across'?ROWS:COLS,length=direction==='across'?COLS:ROWS;
+    const affected=through&&new Set(through.map(i=>direction==='across'?Math.floor(i/COLS):i%COLS));
     for(let line=0;line<lines;line++){
+      if(affected&&!affected.has(line))continue;
       const cells=Array.from({length},(_,i)=>direction==='across'?line*COLS+i:i*COLS+line);
-      for(let start=0;start<=length-min;start++)for(let end=Math.min(length,start+8);end>=start+min;end--){
-        const indices=cells.slice(start,end),word=indices.map(i=>board[i]).join('');
-        if(WORDS.has(word))matches.push({word,indices,direction});
-      }
+      // Build the line once. Most candidate substrings are not words, so avoid
+      // allocating an indices array and joining its letters for every attempt.
+      // Offsets also retain the old join behaviour for empty/non-letter cells.
+      let text='';const offsets=[0];for(const i of cells){text+=String(board[i]??'');offsets.push(text.length);}
+      for(const {word,start,end} of lineWords(text,offsets,min))matches.push({word,indices:cells.slice(start,end),direction});
     }
   }
-  return matches.filter(match=>!matches.some(other=>other!==match&&other.direction===match.direction&&other.indices.length>match.indices.length&&match.indices.every(i=>other.indices.includes(i))));
+  return matches.filter(match=>(!through||through.some(i=>match.indices.includes(i)))&&!matches.some(other=>other!==match&&other.direction===match.direction&&other.indices.length>match.indices.length&&match.indices.every(i=>other.indices.includes(i))));
 }
 export function findMove(board,min=3){
   const {columns:COLS,cells:CELLS}=gridFor(board);
   for(let a=0;a<CELLS;a++)for(const b of [a+1,a+COLS])if(adjacent(a,b,board)&&board[a]!==board[b]){
-    const matches=findWords(swap(board,a,b),min).filter(match=>match.indices.includes(a)||match.indices.includes(b));
+    const matches=findWords(swap(board,a,b),min,[a,b]);
     if(matches.length)return {a,b,matches};
   }
   return null;

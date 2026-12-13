@@ -13,7 +13,8 @@
 - Browser error logs were empty in the observed run. The separate localhost QA adventure was restored and temporary viewport changes reset. The user's 127.0.0.1 adventure and public campaign were not played.
 - Android Debug Bridge reported no attached devices. Physical Android performance, touch and offline installation are **not verified**.
 - Practice began at level 1 while a separate main adventure remained at level 22; the main quest fingerprint was identical after returning. The latest word-form lookup showed “HOPPED — Verb form of hop: Jump lightly.”
-- The isolated offline-server attempt could not be reached by the browser. A native Chrome DevTools attempt also did not reach its offline control; no offline setting was applied. End-to-end offline operation remains a manual check. The service-worker fallback, complete offline resource manifest and failed-update preservation tests passed.
+- Follow-up on 13 December: Chrome DevTools' per-tab Network control was visibly set to Offline. The cached practice voyage reopened, a WORD swap and WADS cascade settled at 660 points / 11 moves / 1 of 2 deliberate words, and a fresh lazy-loaded BICYCLE lookup returned its WordNet definition. Another offline reload and Continue restored the same board, score and moves. Failed network requests were visible alongside service-worker responses. The control was restored to No throttling. This is desktop offline browser evidence, not Android installation evidence.
+- The real Windows file picker selected the downloaded synthetic QA backup by filename. The game displayed its saved timestamp and review before Restore; Continue then showed 240 points and 11 moves. Undo Last Restore returned to the pre-restore practice game at 660 points and 11 moves. The main adventure was not replaced or played.
 
 ## Unaided first-player trial — not performed
 

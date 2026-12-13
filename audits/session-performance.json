@@ -1,0 +1,564 @@
+{
+  "description": "Two passes through 72 representative recorded winning routes, including early, middle and final quests. Actual engine with counters and hints before every action. Timings are local Node CPU work, exclude animation waits and DOM rendering, and do not establish Android performance or human difficulty.",
+  "node": "v26.13.0",
+  "platform": "win32",
+  "levels": [
+    1,
+    4,
+    7,
+    22,
+    35,
+    49,
+    70,
+    98,
+    126,
+    154,
+    182,
+    200
+  ],
+  "quests": 144,
+  "actions": 686,
+  "elapsedMs": 11061,
+  "timings": {
+    "opening": {
+      "samples": 144,
+      "medianMs": 2.16,
+      "p95Ms": 6.35,
+      "maxMs": 15.6
+    },
+    "counts": {
+      "samples": 686,
+      "medianMs": 0.23,
+      "p95Ms": 0.53,
+      "maxMs": 1.48
+    },
+    "hint": {
+      "samples": 686,
+      "medianMs": 0.31,
+      "p95Ms": 0.96,
+      "maxMs": 3.25
+    },
+    "action": {
+      "samples": 686,
+      "medianMs": 3.14,
+      "p95Ms": 51.69,
+      "maxMs": 606.04
+    }
+  },
+  "gcAvailable": true,
+  "heap": [
+    {
+      "round": 1,
+      "layout": "compact",
+      "mode": "gentle",
+      "quests": 12,
+      "heapUsedMiB": 12.69
+    },
+    {
+      "round": 1,
+      "layout": "compact",
+      "mode": "family",
+      "quests": 24,
+      "heapUsedMiB": 13.32
+    },
+    {
+      "round": 1,
+      "layout": "compact",
+      "mode": "challenge",
+      "quests": 36,
+      "heapUsedMiB": 13.37
+    },
+    {
+      "round": 1,
+      "layout": "classic",
+      "mode": "gentle",
+      "quests": 48,
+      "heapUsedMiB": 13.29
+    },
+    {
+      "round": 1,
+      "layout": "classic",
+      "mode": "family",
+      "quests": 60,
+      "heapUsedMiB": 13.41
+    },
+    {
+      "round": 1,
+      "layout": "classic",
+      "mode": "challenge",
+      "quests": 72,
+      "heapUsedMiB": 13.4
+    },
+    {
+      "round": 2,
+      "layout": "compact",
+      "mode": "gentle",
+      "quests": 84,
+      "heapUsedMiB": 13.32
+    },
+    {
+      "round": 2,
+      "layout": "compact",
+      "mode": "family",
+      "quests": 96,
+      "heapUsedMiB": 13.37
+    },
+    {
+      "round": 2,
+      "layout": "compact",
+      "mode": "challenge",
+      "quests": 108,
+      "heapUsedMiB": 13.36
+    },
+    {
+      "round": 2,
+      "layout": "classic",
+      "mode": "gentle",
+      "quests": 120,
+      "heapUsedMiB": 13.59
+    },
+    {
+      "round": 2,
+      "layout": "classic",
+      "mode": "family",
+      "quests": 132,
+      "heapUsedMiB": 13.45
+    },
+    {
+      "round": 2,
+      "layout": "classic",
+      "mode": "challenge",
+      "quests": 144,
+      "heapUsedMiB": 13.45
+    }
+  ],
+  "slowActions": [
+    {
+      "round": 1,
+      "id": "compact/family/200",
+      "action": [
+        1,
+        0
+      ],
+      "ms": 606.04,
+      "waves": 1,
+      "vibes": 1
+    },
+    {
+      "round": 2,
+      "id": "classic/family/200",
+      "action": [
+        1,
+        54
+      ],
+      "ms": 531.39,
+      "waves": 1,
+      "vibes": 1
+    },
+    {
+      "round": 1,
+      "id": "classic/family/200",
+      "action": [
+        1,
+        54
+      ],
+      "ms": 499.17,
+      "waves": 1,
+      "vibes": 1
+    },
+    {
+      "round": 2,
+      "id": "compact/family/200",
+      "action": [
+        1,
+        0
+      ],
+      "ms": 467.54,
+      "waves": 1,
+      "vibes": 1
+    },
+    {
+      "round": 2,
+      "id": "classic/family/200",
+      "action": [
+        0,
+        43,
+        50
+      ],
+      "ms": 358.78,
+      "waves": 1,
+      "vibes": 1
+    },
+    {
+      "round": 1,
+      "id": "classic/family/200",
+      "action": [
+        0,
+        43,
+        50
+      ],
+      "ms": 339.95,
+      "waves": 1,
+      "vibes": 1
+    },
+    {
+      "round": 1,
+      "id": "compact/family/35",
+      "action": [
+        0,
+        16,
+        17
+      ],
+      "ms": 294.75,
+      "waves": 1,
+      "vibes": 1
+    },
+    {
+      "round": 2,
+      "id": "compact/family/35",
+      "action": [
+        0,
+        16,
+        17
+      ],
+      "ms": 271.81,
+      "waves": 1,
+      "vibes": 1
+    },
+    {
+      "round": 1,
+      "id": "classic/family/200",
+      "action": [
+        0,
+        38,
+        45
+      ],
+      "ms": 229.56,
+      "waves": 1,
+      "vibes": 1
+    },
+    {
+      "round": 2,
+      "id": "classic/family/200",
+      "action": [
+        0,
+        38,
+        45
+      ],
+      "ms": 220.67,
+      "waves": 1,
+      "vibes": 1
+    },
+    {
+      "round": 2,
+      "id": "classic/challenge/4",
+      "action": [
+        0,
+        43,
+        50
+      ],
+      "ms": 175.38,
+      "waves": 2,
+      "vibes": 1
+    },
+    {
+      "round": 1,
+      "id": "classic/challenge/4",
+      "action": [
+        0,
+        43,
+        50
+      ],
+      "ms": 170.33,
+      "waves": 2,
+      "vibes": 1
+    },
+    {
+      "round": 1,
+      "id": "compact/family/4",
+      "action": [
+        0,
+        22,
+        28
+      ],
+      "ms": 129.73,
+      "waves": 1,
+      "vibes": 1
+    },
+    {
+      "round": 2,
+      "id": "classic/family/200",
+      "action": [
+        0,
+        46,
+        53
+      ],
+      "ms": 126.21,
+      "waves": 1,
+      "vibes": 1
+    },
+    {
+      "round": 2,
+      "id": "compact/family/4",
+      "action": [
+        0,
+        22,
+        28
+      ],
+      "ms": 118.74,
+      "waves": 1,
+      "vibes": 1
+    },
+    {
+      "round": 1,
+      "id": "classic/family/98",
+      "action": [
+        1,
+        26
+      ],
+      "ms": 114.3,
+      "waves": 2,
+      "vibes": 1
+    },
+    {
+      "round": 2,
+      "id": "classic/family/98",
+      "action": [
+        1,
+        26
+      ],
+      "ms": 109.65,
+      "waves": 2,
+      "vibes": 1
+    },
+    {
+      "round": 1,
+      "id": "classic/family/200",
+      "action": [
+        0,
+        46,
+        53
+      ],
+      "ms": 107.51,
+      "waves": 1,
+      "vibes": 1
+    },
+    {
+      "round": 1,
+      "id": "compact/gentle/4",
+      "action": [
+        0,
+        26,
+        32
+      ],
+      "ms": 87.88,
+      "waves": 3,
+      "vibes": 1
+    },
+    {
+      "round": 1,
+      "id": "classic/family/70",
+      "action": [
+        0,
+        38,
+        39
+      ],
+      "ms": 86.36,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/gentle/4",
+      "action": [
+        0,
+        43,
+        50
+      ],
+      "ms": 83.77,
+      "waves": 2,
+      "vibes": 1
+    },
+    {
+      "round": 2,
+      "id": "classic/family/4",
+      "action": [
+        0,
+        43,
+        50
+      ],
+      "ms": 78.98,
+      "waves": 4,
+      "vibes": 1
+    },
+    {
+      "round": 2,
+      "id": "classic/family/70",
+      "action": [
+        0,
+        38,
+        39
+      ],
+      "ms": 77.27,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/gentle/98",
+      "action": [
+        0,
+        45,
+        52
+      ],
+      "ms": 74.12,
+      "waves": 7,
+      "vibes": 1
+    },
+    {
+      "round": 2,
+      "id": "classic/gentle/98",
+      "action": [
+        0,
+        45,
+        52
+      ],
+      "ms": 64.63,
+      "waves": 7,
+      "vibes": 1
+    },
+    {
+      "round": 1,
+      "id": "classic/family/4",
+      "action": [
+        0,
+        43,
+        50
+      ],
+      "ms": 64.53,
+      "waves": 4,
+      "vibes": 1
+    },
+    {
+      "round": 2,
+      "id": "compact/gentle/4",
+      "action": [
+        0,
+        26,
+        32
+      ],
+      "ms": 60.27,
+      "waves": 3,
+      "vibes": 1
+    },
+    {
+      "round": 1,
+      "id": "classic/gentle/49",
+      "action": [
+        0,
+        10,
+        11
+      ],
+      "ms": 56.04,
+      "waves": 1,
+      "vibes": 1
+    },
+    {
+      "round": 1,
+      "id": "classic/family/7",
+      "action": [
+        0,
+        21,
+        22
+      ],
+      "ms": 56,
+      "waves": 2,
+      "vibes": 1
+    },
+    {
+      "round": 2,
+      "id": "classic/gentle/4",
+      "action": [
+        0,
+        43,
+        50
+      ],
+      "ms": 54.95,
+      "waves": 2,
+      "vibes": 1
+    },
+    {
+      "round": 1,
+      "id": "compact/family/7",
+      "action": [
+        0,
+        14,
+        20
+      ],
+      "ms": 53.9,
+      "waves": 1,
+      "vibes": 1
+    },
+    {
+      "round": 2,
+      "id": "classic/family/7",
+      "action": [
+        0,
+        21,
+        22
+      ],
+      "ms": 53.82,
+      "waves": 2,
+      "vibes": 1
+    },
+    {
+      "round": 1,
+      "id": "compact/gentle/200",
+      "action": [
+        0,
+        34,
+        35
+      ],
+      "ms": 53.56,
+      "waves": 2,
+      "vibes": 1
+    },
+    {
+      "round": 2,
+      "id": "classic/family/49",
+      "action": [
+        0,
+        43,
+        50
+      ],
+      "ms": 53.14,
+      "waves": 1,
+      "vibes": 1
+    },
+    {
+      "round": 1,
+      "id": "compact/challenge/4",
+      "action": [
+        0,
+        25,
+        31
+      ],
+      "ms": 51.69,
+      "waves": 2,
+      "vibes": 1
+    },
+    {
+      "round": 2,
+      "id": "compact/challenge/4",
+      "action": [
+        0,
+        25,
+        31
+      ],
+      "ms": 51.34,
+      "waves": 2,
+      "vibes": 1
+    }
+  ],
+  "errors": []
+}
