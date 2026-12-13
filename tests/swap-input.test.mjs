@@ -1,8 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {swipeTarget} from '../swap-input.js';
+import {swipeTarget,swapDirection} from '../swap-input.js';
 import {newGame,analyzeSwap,swap,applyClear,swapGame} from '../gameplay.js';
 import {seededRandom} from '../campaign.js';
+
+test('hint arrows follow the actual neighbouring swap in either layout, without row wrapping',()=>{
+  for(const [layout,columns,cells] of [['compact',6,36],['classic',7,56]]){
+    assert.deepEqual(swapDirection(1,1+columns,layout),{word:'below',arrow:'↓'});
+    assert.deepEqual(swapDirection(1+columns,1,layout),{word:'above',arrow:'↑'});
+    assert.deepEqual(swapDirection(1,2,layout),{word:'right',arrow:'→'});
+    assert.deepEqual(swapDirection(2,1,layout),{word:'left',arrow:'←'});
+    for(const [a,b] of [[columns-1,columns],[1,1],[1,2+columns],[-1,0],[cells-1,cells],[NaN,1]])assert.equal(swapDirection(a,b,layout),null);
+  }
+});
 
 test('a short or overshooting horizontal swipe always chooses the nearest neighbour',()=>{
   for(const distance of [13,38,80,170])assert.equal(swipeTarget(1,distance,2,'compact'),2);

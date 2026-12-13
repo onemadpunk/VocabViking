@@ -1,4 +1,5 @@
 import {scoreMatches} from './swap-engine.js';
+import {swapDirection} from './swap-input.js';
 
 // Flow reveals a whole wave together; the word strip keeps every word readable afterwards.
 export function revealTiming(speed='quick',chain=1){
@@ -14,8 +15,10 @@ export function matchLocation(match,columns=7){
 }
 export function hintDescription(move,board){
   const columns=board.length===36?6:7;
-  const letters=`${board[move.a]} ↔ ${board[move.b]}`;
-  return {title:move.combo?'POWER COMBO':`MAKE ${move.matches.map(m=>m.word).join(' + ')}`,detail:move.combo?`Swap ${letters} · combine the glowing power runes`:`Swap ${letters} · ${move.matches.map(m=>matchLocation(m,columns)).join(' · ')}`};
+  const direction=swapDirection(move.a,move.b,board);
+  return {title:move.combo?'POWER COMBO':`MAKE ${move.matches.map(m=>m.word).join(' + ')}`,
+    detail:`Swap ${board[move.a]} with ${board[move.b]} ${direction?.word||'next to it'} ${direction?.arrow||''}`.trim(),
+    location:move.matches.map(m=>matchLocation(m,columns)).join(' · ')};
 }
 
 // Keep each occurrence: the same word can score again in a later cascade.

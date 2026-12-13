@@ -53,6 +53,14 @@ export function lossAdvice(game){
   const goal=remaining.find(g=>g.kind==='relics')||remaining[0];if(!goal)return 'Quest complete!';
   return {relics:`${goal.left} treasure chest${goal.left===1?'':'s'} left. Clear words beneath the treasure to drop it; a blast cannot destroy a chest.`,ice:`${goal.left} ice layer${goal.left===1?'':'s'} left. Make words on or beside the ice; line runes can reach distant patches.`,runes:`${goal.left} buried rune${goal.left===1?'':'s'} left. Match the marked letter itself, or hit it with a power rune.`,long:`${goal.left} longer word${goal.left===1?'':'s'} left. Look for ${goal.minLength}-letter words; Rune Sight favours your quest goal.`,score:`${goal.left.toLocaleString()} points short. Longer words and combining charged runes can help on your next attempt.`,words:`${goal.left} words left to make with your swaps. Cascades score, but only your choices count toward this goal.`,forge:`${goal.left} power runes left to forge. Aim for ${powerThresholds(game).line}+ letters with your swaps.`,powers:`${goal.left} power runes left to trigger. Make a word through a charged stone or combine two charged neighbours.`,combos:`${goal.left} power combinations left. Bring two charged stones together and swap them.`,regional:`${goal.left} region marks left. Open the region button above the board for the rule.`}[goal.kind];
 }
+export function victorySummary(game){
+  if(!goalComplete(game))return '';
+  if(game.objectives.length>1)return `${game.objectives.length} goals conquered.`;
+  const goal=game.objectives[0],value=objectiveValue(game,goal),s=value===1?'':'s';
+  return {score:'Score target smashed.',ice:`${value} ice layer${s} cracked.`,runes:`${value} buried rune${s} found.`,
+    relics:`${value} treasure chest${s} delivered.`,long:`${value} long word${s} made with your swaps.`,words:`${value} word${s} made with your swaps.`,
+    forge:`${value} power rune${s} forged.`,powers:`${value} power rune${s} fired.`,combos:`${value} power combo${s} unleashed.`,regional:'Regional challenge conquered.'}[goal.kind]||'Quest conquered.';
+}
 export function lessonFor(game){return `${levelDefinition(game.level).guide||LESSONS[(game.level-1)%LESSONS.length]} ${game.mode==='challenge'?'Viking Legends adds tougher targets and layered ice.':''}`.trim();}
 export function powerDescription(game){const p=powerThresholds(game);return `${p.line} letters: line rune · ${p.blast}: blast rune · ${gridFor(game).rows>=p.fury?`${p.fury}+: instant fury.`:'Five words from your swaps: fury.'} Your swaps forge powers; cascades earn points.`;}
 export function nextReward(profile){

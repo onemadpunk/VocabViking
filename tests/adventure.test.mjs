@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {minimumWordLength,wordsFor,newGame,findMoves,findWords,swapGame,applyClear,validSave,upgradeGame,refreshBoard,CELLS,COLS} from '../gameplay.js';
-import {earnedStars,starGoals,recordStars,runStats,comboEffect,forgeOptions,lossAdvice,nextReward,finaleFor} from '../achievements.js';
+import {earnedStars,starGoals,recordStars,runStats,comboEffect,forgeOptions,lossAdvice,victorySummary,nextReward,finaleFor} from '../achievements.js';
 import {dayKey,daySeed,newExpedition,runRandom,completeExpedition,expeditionProgress,expeditionShare} from '../expedition.js';
 import {SAILS,SHIELDS,equipShipStyle,shipImage,styleUnlocked} from '../ship-style.js';
 import {completeQuest,activateNavigation,prepareJourney} from '../journey.js';
@@ -18,6 +18,14 @@ test('one-star wins progress, extra stars require score and deliberate skill',()
   game.stats.directLong=target.goal;assert.equal(earnedStars(game),3);recordStars(profile,game);
   game.score=game.objectives[0].goal;game.stats.directLong=0;recordStars(profile,game);assert.equal(profile.stars[1],3);
   game.score=0;assert.equal(earnedStars(game),0);
+});
+
+test('victory celebrates the finished goal, including a wordless power win and every part of a mixed quest',()=>{
+  const game=newGame(6,'family','compact');assert.equal(victorySummary(game),'');
+  game.stats.powerCombos=1;assert.equal(victorySummary(game),'1 power combo unleashed.');assert.equal(game.found.length,0);
+  game.objectives=[{kind:'relics',goal:1}];game.progress.relics=1;assert.equal(victorySummary(game),'1 treasure chest delivered.');
+  game.objectives=[{kind:'ice',goal:1},{kind:'runes',goal:1}];game.progress.ice=1;assert.equal(victorySummary(game),'');
+  game.progress.runes=1;assert.equal(victorySummary(game),'2 goals conquered.');
 });
 
 test('automatic cascades do not satisfy deliberate-word mastery',()=>{

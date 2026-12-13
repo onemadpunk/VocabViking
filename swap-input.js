@@ -1,5 +1,14 @@
 import {gridFor} from './board-layout.js';
 
+// The direction of the exchanged stones is independent of the resulting word.
+export function swapDirection(from,to,shape){
+  const {columns,cells}=gridFor(shape);
+  if(![from,to].every(i=>Number.isInteger(i)&&i>=0&&i<cells))return null;
+  const row=Math.floor(to/columns)-Math.floor(from/columns),col=to%columns-from%columns;
+  if(Math.abs(row)+Math.abs(col)!==1)return null;
+  return row<0?{word:'above',arrow:'↑'}:row>0?{word:'below',arrow:'↓'}:col<0?{word:'left',arrow:'←'}:{word:'right',arrow:'→'};
+}
+
 // A swipe chooses the nearest neighbour in its direction, wherever the finger lifts.
 export function swipeTarget(index,dx,dy,shape,threshold=12){
   const {columns,rows,cells}=gridFor(shape);

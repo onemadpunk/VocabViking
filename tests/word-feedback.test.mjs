@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {wordWave,raidSummary,revealTiming,revealGroups,matchLocation,hintDescription,directWordFirst} from '../word-feedback.js';
 import {scoreMatches} from '../swap-engine.js';
-import {newGame,bestMove,swapGame} from '../gameplay.js';
+import {newGame,bestMove,swapGame,analyzeSwap} from '../gameplay.js';
 
 test('flow gives the deliberate word a readable beat and keeps cascades short; Reader is optional',()=>{
   assert.equal(revealTiming().word,650);
@@ -31,13 +31,20 @@ test('hint preview names the actual post-swap words and their board locations in
     const game=newGame(1,mode),move=bestMove(game),next=swapGame(game,move.a,move.b),preview=hintDescription(move,game.board);
     for(const match of move.matches){
       assert.equal(match.indices.map(i=>next.board[i]).join(''),match.word);
-      assert.ok(preview.title.includes(match.word));assert.ok(preview.detail.includes(matchLocation(match)));
+      assert.ok(preview.title.includes(match.word));assert.ok(preview.location.includes(matchLocation(match)));
     }
-    assert.ok(preview.detail.includes(`${game.board[move.a]} ↔ ${game.board[move.b]}`));
+    assert.ok(preview.detail.includes(`Swap ${game.board[move.a]} with ${game.board[move.b]}`));
   }
   assert.equal(matchLocation({indices:[17,24,31,38],direction:'down'}),'Down column 4 ↓');
   assert.equal(matchLocation({indices:[8,9,10,11],direction:'across'}),'Across row 2 →');
   assert.equal(hintDescription({a:0,b:1,combo:true,matches:[]},['A','B']).title,'POWER COMBO');
+});
+
+test('a vertical treasure swap is described as below even when LAND reads across the board',()=>{
+  const game=newGame(4,'family','compact'),move=analyzeSwap(game.board,22,28,game.specials,4);
+  assert.equal(hintDescription(move,game.board).title,'MAKE LAND');
+  assert.equal(hintDescription(move,game.board).detail,'Swap D with W below ↓');
+  assert.equal(hintDescription(move,game.board).location,'Across row 5 →');
 });
 
 test('every word in a simultaneous match gets its own correct cascade score',()=>{
