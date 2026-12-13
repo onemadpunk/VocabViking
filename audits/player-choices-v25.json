@@ -1,0 +1,1266 @@
+{
+  "description": "Independent choices without reading the recorded route. Two policies on the first ten levels, three modes, both board sizes. Local simulation, not a human playtest.",
+  "runs": [
+    {
+      "layout": "compact",
+      "mode": "gentle",
+      "policy": "familiar-choice",
+      "wins": 9,
+      "losses": 1,
+      "swaps": 51,
+      "refreshes": 2,
+      "clumpedBoards": 0,
+      "settledBoards": 59,
+      "minFamiliar": 2,
+      "maxWaves": 8,
+      "levels": [
+        {
+          "level": 1,
+          "seed": 365485,
+          "status": "won",
+          "movesUsed": 2,
+          "movesLeft": 16,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 2,
+          "seed": 389820,
+          "status": "won",
+          "movesUsed": 2,
+          "movesLeft": 21,
+          "progress": 100,
+          "refreshes": 1
+        },
+        {
+          "level": 3,
+          "seed": 384451,
+          "status": "won",
+          "movesUsed": 3,
+          "movesLeft": 20,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 4,
+          "seed": 343250,
+          "status": "won",
+          "movesUsed": 2,
+          "movesLeft": 22,
+          "progress": 100,
+          "refreshes": 1
+        },
+        {
+          "level": 5,
+          "seed": 335841,
+          "status": "won",
+          "movesUsed": 4,
+          "movesLeft": 21,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 6,
+          "seed": 360176,
+          "status": "lost",
+          "movesUsed": 22,
+          "movesLeft": 0,
+          "progress": 0,
+          "refreshes": 0
+        },
+        {
+          "level": 7,
+          "seed": 350215,
+          "status": "won",
+          "movesUsed": 5,
+          "movesLeft": 22,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 8,
+          "seed": 441110,
+          "status": "won",
+          "movesUsed": 6,
+          "movesLeft": 19,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 9,
+          "seed": 432677,
+          "status": "won",
+          "movesUsed": 2,
+          "movesLeft": 24,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 10,
+          "seed": 451892,
+          "status": "won",
+          "movesUsed": 3,
+          "movesLeft": 21,
+          "progress": 100,
+          "refreshes": 0
+        }
+      ]
+    },
+    {
+      "layout": "compact",
+      "mode": "gentle",
+      "policy": "visible-goal",
+      "wins": 10,
+      "losses": 0,
+      "swaps": 21,
+      "refreshes": 2,
+      "clumpedBoards": 0,
+      "settledBoards": 23,
+      "minFamiliar": 1,
+      "maxWaves": 8,
+      "levels": [
+        {
+          "level": 1,
+          "seed": 365485,
+          "status": "won",
+          "movesUsed": 1,
+          "movesLeft": 17,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 2,
+          "seed": 389820,
+          "status": "won",
+          "movesUsed": 3,
+          "movesLeft": 20,
+          "progress": 100,
+          "refreshes": 1
+        },
+        {
+          "level": 3,
+          "seed": 384451,
+          "status": "won",
+          "movesUsed": 1,
+          "movesLeft": 22,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 4,
+          "seed": 343250,
+          "status": "won",
+          "movesUsed": 2,
+          "movesLeft": 22,
+          "progress": 100,
+          "refreshes": 1
+        },
+        {
+          "level": 5,
+          "seed": 335841,
+          "status": "won",
+          "movesUsed": 2,
+          "movesLeft": 23,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 6,
+          "seed": 360176,
+          "status": "won",
+          "movesUsed": 1,
+          "movesLeft": 21,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 7,
+          "seed": 350215,
+          "status": "won",
+          "movesUsed": 2,
+          "movesLeft": 25,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 8,
+          "seed": 441110,
+          "status": "won",
+          "movesUsed": 3,
+          "movesLeft": 22,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 9,
+          "seed": 432677,
+          "status": "won",
+          "movesUsed": 2,
+          "movesLeft": 24,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 10,
+          "seed": 451892,
+          "status": "won",
+          "movesUsed": 4,
+          "movesLeft": 20,
+          "progress": 100,
+          "refreshes": 0
+        }
+      ]
+    },
+    {
+      "layout": "compact",
+      "mode": "family",
+      "policy": "familiar-choice",
+      "wins": 10,
+      "losses": 0,
+      "swaps": 51,
+      "refreshes": 7,
+      "clumpedBoards": 1,
+      "settledBoards": 58,
+      "minFamiliar": 1,
+      "maxWaves": 4,
+      "levels": [
+        {
+          "level": 1,
+          "seed": 365485,
+          "status": "won",
+          "movesUsed": 2,
+          "movesLeft": 10,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 2,
+          "seed": 389820,
+          "status": "won",
+          "movesUsed": 6,
+          "movesLeft": 11,
+          "progress": 100,
+          "refreshes": 2
+        },
+        {
+          "level": 3,
+          "seed": 384451,
+          "status": "won",
+          "movesUsed": 6,
+          "movesLeft": 11,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 4,
+          "seed": 343250,
+          "status": "won",
+          "movesUsed": 2,
+          "movesLeft": 16,
+          "progress": 100,
+          "refreshes": 1
+        },
+        {
+          "level": 5,
+          "seed": 335841,
+          "status": "won",
+          "movesUsed": 3,
+          "movesLeft": 16,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 6,
+          "seed": 360176,
+          "status": "won",
+          "movesUsed": 8,
+          "movesLeft": 8,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 7,
+          "seed": 350215,
+          "status": "won",
+          "movesUsed": 7,
+          "movesLeft": 14,
+          "progress": 100,
+          "refreshes": 1
+        },
+        {
+          "level": 8,
+          "seed": 441110,
+          "status": "won",
+          "movesUsed": 12,
+          "movesLeft": 7,
+          "progress": 100,
+          "refreshes": 3
+        },
+        {
+          "level": 9,
+          "seed": 432677,
+          "status": "won",
+          "movesUsed": 1,
+          "movesLeft": 19,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 10,
+          "seed": 451892,
+          "status": "won",
+          "movesUsed": 4,
+          "movesLeft": 14,
+          "progress": 100,
+          "refreshes": 0
+        }
+      ]
+    },
+    {
+      "layout": "compact",
+      "mode": "family",
+      "policy": "visible-goal",
+      "wins": 10,
+      "losses": 0,
+      "swaps": 28,
+      "refreshes": 4,
+      "clumpedBoards": 0,
+      "settledBoards": 30,
+      "minFamiliar": 1,
+      "maxWaves": 3,
+      "levels": [
+        {
+          "level": 1,
+          "seed": 365485,
+          "status": "won",
+          "movesUsed": 2,
+          "movesLeft": 10,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 2,
+          "seed": 389820,
+          "status": "won",
+          "movesUsed": 4,
+          "movesLeft": 13,
+          "progress": 100,
+          "refreshes": 1
+        },
+        {
+          "level": 3,
+          "seed": 384451,
+          "status": "won",
+          "movesUsed": 1,
+          "movesLeft": 16,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 4,
+          "seed": 343250,
+          "status": "won",
+          "movesUsed": 2,
+          "movesLeft": 16,
+          "progress": 100,
+          "refreshes": 1
+        },
+        {
+          "level": 5,
+          "seed": 335841,
+          "status": "won",
+          "movesUsed": 2,
+          "movesLeft": 17,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 6,
+          "seed": 360176,
+          "status": "won",
+          "movesUsed": 1,
+          "movesLeft": 15,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 7,
+          "seed": 350215,
+          "status": "won",
+          "movesUsed": 4,
+          "movesLeft": 17,
+          "progress": 100,
+          "refreshes": 1
+        },
+        {
+          "level": 8,
+          "seed": 441110,
+          "status": "won",
+          "movesUsed": 5,
+          "movesLeft": 14,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 9,
+          "seed": 432677,
+          "status": "won",
+          "movesUsed": 2,
+          "movesLeft": 18,
+          "progress": 100,
+          "refreshes": 1
+        },
+        {
+          "level": 10,
+          "seed": 451892,
+          "status": "won",
+          "movesUsed": 5,
+          "movesLeft": 13,
+          "progress": 100,
+          "refreshes": 0
+        }
+      ]
+    },
+    {
+      "layout": "compact",
+      "mode": "challenge",
+      "policy": "familiar-choice",
+      "wins": 10,
+      "losses": 0,
+      "swaps": 57,
+      "refreshes": 3,
+      "clumpedBoards": 2,
+      "settledBoards": 64,
+      "minFamiliar": 1,
+      "maxWaves": 3,
+      "levels": [
+        {
+          "level": 1,
+          "seed": 380724,
+          "status": "won",
+          "movesUsed": 3,
+          "movesLeft": 6,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 2,
+          "seed": 372261,
+          "status": "won",
+          "movesUsed": 7,
+          "movesLeft": 7,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 3,
+          "seed": 360794,
+          "status": "won",
+          "movesUsed": 5,
+          "movesLeft": 9,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 4,
+          "seed": 352331,
+          "status": "won",
+          "movesUsed": 5,
+          "movesLeft": 10,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 5,
+          "seed": 344952,
+          "status": "won",
+          "movesUsed": 4,
+          "movesLeft": 12,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 6,
+          "seed": 336489,
+          "status": "won",
+          "movesUsed": 9,
+          "movesLeft": 4,
+          "progress": 100,
+          "refreshes": 1
+        },
+        {
+          "level": 7,
+          "seed": 328862,
+          "status": "won",
+          "movesUsed": 8,
+          "movesLeft": 10,
+          "progress": 100,
+          "refreshes": 1
+        },
+        {
+          "level": 8,
+          "seed": 452495,
+          "status": "won",
+          "movesUsed": 7,
+          "movesLeft": 9,
+          "progress": 100,
+          "refreshes": 1
+        },
+        {
+          "level": 9,
+          "seed": 444092,
+          "status": "won",
+          "movesUsed": 3,
+          "movesLeft": 14,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 10,
+          "seed": 440749,
+          "status": "won",
+          "movesUsed": 6,
+          "movesLeft": 9,
+          "progress": 100,
+          "refreshes": 0
+        }
+      ]
+    },
+    {
+      "layout": "compact",
+      "mode": "challenge",
+      "policy": "visible-goal",
+      "wins": 10,
+      "losses": 0,
+      "swaps": 32,
+      "refreshes": 5,
+      "clumpedBoards": 0,
+      "settledBoards": 34,
+      "minFamiliar": 1,
+      "maxWaves": 5,
+      "levels": [
+        {
+          "level": 1,
+          "seed": 380724,
+          "status": "won",
+          "movesUsed": 3,
+          "movesLeft": 6,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 2,
+          "seed": 372261,
+          "status": "won",
+          "movesUsed": 6,
+          "movesLeft": 8,
+          "progress": 100,
+          "refreshes": 2
+        },
+        {
+          "level": 3,
+          "seed": 360794,
+          "status": "won",
+          "movesUsed": 2,
+          "movesLeft": 12,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 4,
+          "seed": 352331,
+          "status": "won",
+          "movesUsed": 2,
+          "movesLeft": 13,
+          "progress": 100,
+          "refreshes": 1
+        },
+        {
+          "level": 5,
+          "seed": 344952,
+          "status": "won",
+          "movesUsed": 3,
+          "movesLeft": 13,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 6,
+          "seed": 336489,
+          "status": "won",
+          "movesUsed": 1,
+          "movesLeft": 12,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 7,
+          "seed": 328862,
+          "status": "won",
+          "movesUsed": 3,
+          "movesLeft": 15,
+          "progress": 100,
+          "refreshes": 1
+        },
+        {
+          "level": 8,
+          "seed": 452495,
+          "status": "won",
+          "movesUsed": 5,
+          "movesLeft": 11,
+          "progress": 100,
+          "refreshes": 1
+        },
+        {
+          "level": 9,
+          "seed": 444092,
+          "status": "won",
+          "movesUsed": 2,
+          "movesLeft": 15,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 10,
+          "seed": 440749,
+          "status": "won",
+          "movesUsed": 5,
+          "movesLeft": 10,
+          "progress": 100,
+          "refreshes": 0
+        }
+      ]
+    },
+    {
+      "layout": "classic",
+      "mode": "gentle",
+      "policy": "familiar-choice",
+      "wins": 9,
+      "losses": 1,
+      "swaps": 69,
+      "refreshes": 4,
+      "clumpedBoards": 0,
+      "settledBoards": 83,
+      "minFamiliar": 2,
+      "maxWaves": 8,
+      "levels": [
+        {
+          "level": 1,
+          "seed": 368555,
+          "status": "won",
+          "movesUsed": 2,
+          "movesLeft": 16,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 2,
+          "seed": 392890,
+          "status": "won",
+          "movesUsed": 2,
+          "movesLeft": 21,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 3,
+          "seed": 381381,
+          "status": "won",
+          "movesUsed": 1,
+          "movesLeft": 22,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 4,
+          "seed": 340180,
+          "status": "won",
+          "movesUsed": 4,
+          "movesLeft": 20,
+          "progress": 100,
+          "refreshes": 1
+        },
+        {
+          "level": 5,
+          "seed": 332775,
+          "status": "won",
+          "movesUsed": 14,
+          "movesLeft": 11,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 6,
+          "seed": 357110,
+          "status": "lost",
+          "movesUsed": 22,
+          "movesLeft": 0,
+          "progress": 0,
+          "refreshes": 0
+        },
+        {
+          "level": 7,
+          "seed": 349185,
+          "status": "won",
+          "movesUsed": 3,
+          "movesLeft": 24,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 8,
+          "seed": 440080,
+          "status": "won",
+          "movesUsed": 11,
+          "movesLeft": 14,
+          "progress": 100,
+          "refreshes": 2
+        },
+        {
+          "level": 9,
+          "seed": 431651,
+          "status": "won",
+          "movesUsed": 8,
+          "movesLeft": 18,
+          "progress": 100,
+          "refreshes": 1
+        },
+        {
+          "level": 10,
+          "seed": 452914,
+          "status": "won",
+          "movesUsed": 2,
+          "movesLeft": 22,
+          "progress": 100,
+          "refreshes": 0
+        }
+      ]
+    },
+    {
+      "layout": "classic",
+      "mode": "gentle",
+      "policy": "visible-goal",
+      "wins": 10,
+      "losses": 0,
+      "swaps": 21,
+      "refreshes": 2,
+      "clumpedBoards": 0,
+      "settledBoards": 23,
+      "minFamiliar": 4,
+      "maxWaves": 8,
+      "levels": [
+        {
+          "level": 1,
+          "seed": 368555,
+          "status": "won",
+          "movesUsed": 2,
+          "movesLeft": 16,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 2,
+          "seed": 392890,
+          "status": "won",
+          "movesUsed": 2,
+          "movesLeft": 21,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 3,
+          "seed": 381381,
+          "status": "won",
+          "movesUsed": 1,
+          "movesLeft": 22,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 4,
+          "seed": 340180,
+          "status": "won",
+          "movesUsed": 2,
+          "movesLeft": 22,
+          "progress": 100,
+          "refreshes": 1
+        },
+        {
+          "level": 5,
+          "seed": 332775,
+          "status": "won",
+          "movesUsed": 2,
+          "movesLeft": 23,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 6,
+          "seed": 357110,
+          "status": "won",
+          "movesUsed": 1,
+          "movesLeft": 21,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 7,
+          "seed": 349185,
+          "status": "won",
+          "movesUsed": 2,
+          "movesLeft": 25,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 8,
+          "seed": 440080,
+          "status": "won",
+          "movesUsed": 4,
+          "movesLeft": 21,
+          "progress": 100,
+          "refreshes": 1
+        },
+        {
+          "level": 9,
+          "seed": 431651,
+          "status": "won",
+          "movesUsed": 2,
+          "movesLeft": 24,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 10,
+          "seed": 452914,
+          "status": "won",
+          "movesUsed": 3,
+          "movesLeft": 21,
+          "progress": 100,
+          "refreshes": 0
+        }
+      ]
+    },
+    {
+      "layout": "classic",
+      "mode": "family",
+      "policy": "familiar-choice",
+      "wins": 9,
+      "losses": 1,
+      "swaps": 67,
+      "refreshes": 6,
+      "clumpedBoards": 0,
+      "settledBoards": 75,
+      "minFamiliar": 1,
+      "maxWaves": 4,
+      "levels": [
+        {
+          "level": 1,
+          "seed": 368555,
+          "status": "won",
+          "movesUsed": 2,
+          "movesLeft": 10,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 2,
+          "seed": 392890,
+          "status": "won",
+          "movesUsed": 9,
+          "movesLeft": 8,
+          "progress": 100,
+          "refreshes": 1
+        },
+        {
+          "level": 3,
+          "seed": 381381,
+          "status": "won",
+          "movesUsed": 1,
+          "movesLeft": 16,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 4,
+          "seed": 340180,
+          "status": "won",
+          "movesUsed": 4,
+          "movesLeft": 14,
+          "progress": 100,
+          "refreshes": 1
+        },
+        {
+          "level": 5,
+          "seed": 332775,
+          "status": "won",
+          "movesUsed": 3,
+          "movesLeft": 16,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 6,
+          "seed": 357110,
+          "status": "lost",
+          "movesUsed": 16,
+          "movesLeft": 0,
+          "progress": 0,
+          "refreshes": 0
+        },
+        {
+          "level": 7,
+          "seed": 349185,
+          "status": "won",
+          "movesUsed": 10,
+          "movesLeft": 11,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 8,
+          "seed": 440080,
+          "status": "won",
+          "movesUsed": 11,
+          "movesLeft": 8,
+          "progress": 100,
+          "refreshes": 3
+        },
+        {
+          "level": 9,
+          "seed": 431651,
+          "status": "won",
+          "movesUsed": 7,
+          "movesLeft": 13,
+          "progress": 100,
+          "refreshes": 1
+        },
+        {
+          "level": 10,
+          "seed": 452914,
+          "status": "won",
+          "movesUsed": 4,
+          "movesLeft": 14,
+          "progress": 100,
+          "refreshes": 0
+        }
+      ]
+    },
+    {
+      "layout": "classic",
+      "mode": "family",
+      "policy": "visible-goal",
+      "wins": 10,
+      "losses": 0,
+      "swaps": 30,
+      "refreshes": 6,
+      "clumpedBoards": 0,
+      "settledBoards": 31,
+      "minFamiliar": 2,
+      "maxWaves": 4,
+      "levels": [
+        {
+          "level": 1,
+          "seed": 368555,
+          "status": "won",
+          "movesUsed": 2,
+          "movesLeft": 10,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 2,
+          "seed": 392890,
+          "status": "won",
+          "movesUsed": 4,
+          "movesLeft": 13,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 3,
+          "seed": 381381,
+          "status": "won",
+          "movesUsed": 1,
+          "movesLeft": 16,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 4,
+          "seed": 340180,
+          "status": "won",
+          "movesUsed": 2,
+          "movesLeft": 16,
+          "progress": 100,
+          "refreshes": 1
+        },
+        {
+          "level": 5,
+          "seed": 332775,
+          "status": "won",
+          "movesUsed": 2,
+          "movesLeft": 17,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 6,
+          "seed": 357110,
+          "status": "won",
+          "movesUsed": 1,
+          "movesLeft": 15,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 7,
+          "seed": 349185,
+          "status": "won",
+          "movesUsed": 4,
+          "movesLeft": 17,
+          "progress": 100,
+          "refreshes": 1
+        },
+        {
+          "level": 8,
+          "seed": 440080,
+          "status": "won",
+          "movesUsed": 8,
+          "movesLeft": 11,
+          "progress": 100,
+          "refreshes": 3
+        },
+        {
+          "level": 9,
+          "seed": 431651,
+          "status": "won",
+          "movesUsed": 3,
+          "movesLeft": 17,
+          "progress": 100,
+          "refreshes": 1
+        },
+        {
+          "level": 10,
+          "seed": 452914,
+          "status": "won",
+          "movesUsed": 3,
+          "movesLeft": 15,
+          "progress": 100,
+          "refreshes": 0
+        }
+      ]
+    },
+    {
+      "layout": "classic",
+      "mode": "challenge",
+      "policy": "familiar-choice",
+      "wins": 10,
+      "losses": 0,
+      "swaps": 77,
+      "refreshes": 9,
+      "clumpedBoards": 0,
+      "settledBoards": 87,
+      "minFamiliar": 2,
+      "maxWaves": 4,
+      "levels": [
+        {
+          "level": 1,
+          "seed": 377650,
+          "status": "won",
+          "movesUsed": 3,
+          "movesLeft": 6,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 2,
+          "seed": 369187,
+          "status": "won",
+          "movesUsed": 14,
+          "movesLeft": 0,
+          "progress": 100,
+          "refreshes": 3
+        },
+        {
+          "level": 3,
+          "seed": 363868,
+          "status": "won",
+          "movesUsed": 4,
+          "movesLeft": 10,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 4,
+          "seed": 355405,
+          "status": "won",
+          "movesUsed": 5,
+          "movesLeft": 10,
+          "progress": 100,
+          "refreshes": 1
+        },
+        {
+          "level": 5,
+          "seed": 348030,
+          "status": "won",
+          "movesUsed": 5,
+          "movesLeft": 11,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 6,
+          "seed": 339567,
+          "status": "won",
+          "movesUsed": 4,
+          "movesLeft": 9,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 7,
+          "seed": 329880,
+          "status": "won",
+          "movesUsed": 8,
+          "movesLeft": 10,
+          "progress": 100,
+          "refreshes": 1
+        },
+        {
+          "level": 8,
+          "seed": 453513,
+          "status": "won",
+          "movesUsed": 13,
+          "movesLeft": 3,
+          "progress": 100,
+          "refreshes": 1
+        },
+        {
+          "level": 9,
+          "seed": 445114,
+          "status": "won",
+          "movesUsed": 12,
+          "movesLeft": 5,
+          "progress": 100,
+          "refreshes": 2
+        },
+        {
+          "level": 10,
+          "seed": 439723,
+          "status": "won",
+          "movesUsed": 9,
+          "movesLeft": 6,
+          "progress": 100,
+          "refreshes": 1
+        }
+      ]
+    },
+    {
+      "layout": "classic",
+      "mode": "challenge",
+      "policy": "visible-goal",
+      "wins": 10,
+      "losses": 0,
+      "swaps": 38,
+      "refreshes": 6,
+      "clumpedBoards": 0,
+      "settledBoards": 41,
+      "minFamiliar": 2,
+      "maxWaves": 4,
+      "levels": [
+        {
+          "level": 1,
+          "seed": 377650,
+          "status": "won",
+          "movesUsed": 3,
+          "movesLeft": 6,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 2,
+          "seed": 369187,
+          "status": "won",
+          "movesUsed": 8,
+          "movesLeft": 6,
+          "progress": 100,
+          "refreshes": 2
+        },
+        {
+          "level": 3,
+          "seed": 363868,
+          "status": "won",
+          "movesUsed": 2,
+          "movesLeft": 12,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 4,
+          "seed": 355405,
+          "status": "won",
+          "movesUsed": 2,
+          "movesLeft": 13,
+          "progress": 100,
+          "refreshes": 1
+        },
+        {
+          "level": 5,
+          "seed": 348030,
+          "status": "won",
+          "movesUsed": 3,
+          "movesLeft": 13,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 6,
+          "seed": 339567,
+          "status": "won",
+          "movesUsed": 1,
+          "movesLeft": 12,
+          "progress": 100,
+          "refreshes": 0
+        },
+        {
+          "level": 7,
+          "seed": 329880,
+          "status": "won",
+          "movesUsed": 5,
+          "movesLeft": 13,
+          "progress": 100,
+          "refreshes": 1
+        },
+        {
+          "level": 8,
+          "seed": 453513,
+          "status": "won",
+          "movesUsed": 6,
+          "movesLeft": 10,
+          "progress": 100,
+          "refreshes": 1
+        },
+        {
+          "level": 9,
+          "seed": 445114,
+          "status": "won",
+          "movesUsed": 4,
+          "movesLeft": 13,
+          "progress": 100,
+          "refreshes": 1
+        },
+        {
+          "level": 10,
+          "seed": 439723,
+          "status": "won",
+          "movesUsed": 4,
+          "movesLeft": 11,
+          "progress": 100,
+          "refreshes": 0
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

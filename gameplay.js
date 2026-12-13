@@ -150,7 +150,7 @@ export function newGame(level=1,mode='family',layout='classic'){
   const bank=grid.id==='compact'?COMPACT_BOARDS[mode]:mode==='gentle'?EXPLORER_BOARDS:mode==='challenge'?CHALLENGE_BOARDS:CAMPAIGN_BOARDS;
   const board=bank[def.id-1]?.split('')||makeBoard(def.id,seededRandom(def.seed),{relics,minWordLength:minimumWordLength(mode),mode,layout:grid.id});
   const specials=Object.fromEntries(Object.entries(def.specials||{}).map(([cell,type])=>[grid.id==='compact'?Math.round(Math.floor(Number(cell)/7)*5/7)*6+Math.min(5,Number(cell)%7):cell,type]));
-  const game={layout:grid.id,version:3,campaignVersion:CAMPAIGN_VERSION,level:def.id,mode,board,score:0,target,moves:def.moves+(mode==='gentle'?6:mode==='challenge'?-3:0),charge:0,hints:mode==='gentle'?5:3,shuffles:2,smashes:0,found:[],bestCascade:0,status:'playing',objectives:goals,progress:{ice:0,runes:0,relics:0,long:0},ice,runes,specials,specialsTriggered:0,forgeDirection:'row',stats:{directLong:0,directFive:0,deliberateWords:0,powerCombos:0,forged:0,movesUsed:0}};
+  const game={layout:grid.id,refillVersion:2,version:3,campaignVersion:CAMPAIGN_VERSION,level:def.id,mode,board,score:0,target,moves:def.moves+(mode==='gentle'?6:mode==='challenge'?-3:0),charge:0,hints:mode==='gentle'?5:3,shuffles:2,smashes:0,found:[],bestCascade:0,status:'playing',objectives:goals,progress:{ice:0,runes:0,relics:0,long:0},ice,runes,specials,specialsTriggered:0,forgeDirection:'row',stats:{directLong:0,directFive:0,deliberateWords:0,powerCombos:0,forged:0,movesUsed:0}};
   const seed=CAMPAIGN_ROUTES[`${grid.id}/${mode}/${def.id}`]?.seed??((def.seed^mode.length*7123^(grid.id==='compact'?0xC06:0))>>>0);
   game.campaignRandom={seed,rngState:seed};
   const prepared=prepareRegion(game,def);return canMakeQuestProgress(prepared)?prepared:refreshBoard(prepared,seededRandom(def.seed^0xFA17));
@@ -253,7 +253,7 @@ export function applyClear(game,matches=[],chain=1,rng=Math.random,options={}){
 }
 // Only new falling tiles may change. Surviving letters, powers, terrain and treasure stay put.
 // Existing automatic matches are left intact so genuine cascades still play out.
-export function smartRefill(game,drops,rng=Math.random,{finishCascade=false}={}){
+function legacySmartRefill(game,drops,rng=Math.random,{finishCascade=false}={}){
   const {columns:COLS,rows:ROWS}=gridFor(game);
   if(game.moves<=0||goalComplete(game))return game;
   const editable=new Set(drops.filter(d=>d.isNew&&game.board[d.to]!=='#'&&!game.specials[d.to]).map(d=>d.to));
@@ -307,6 +307,43 @@ export function smartRefill(game,drops,rng=Math.random,{finishCascade=false}={})
   }
   return best;
 }
+export function smartRefill(game,drops,rng=Math.random,options={}){
+  const supplied=legacySmartRefill(game,drops,rng,options);
+  // Active older quests retain their recorded refill sequence until restarted.
+  if(game.refillVersion!==2||game.moves<=0||goalComplete(supplied)||wordsFor(supplied).length||canMakeQuestProgress(supplied))return supplied;
+  return repairIncomingQuestMove(supplied,drops);
+}
+function repairIncomingQuestMove(game,drops){
+  const editable=new Set(drops.filter(d=>d.isNew&&game.board[d.to]!=='#'&&!game.specials[d.to]).map(d=>d.to));
+  if(!editable.size)return game;
+  const {columns,rows}=gridFor(game),min=minimumWordLength(game),focus=questFocus(game);
+  // Use a separate deterministic search. It does not consume the run's random
+  // sequence and cannot alter a survivor, terrain cell, chest or charged rune.
+  const pool=COMMON.filter(w=>w.length>=(focus.requiredWordLength||min)&&w.length<=Math.max(columns,rows));
+  const offset=((game.campaignRandom?.rngState??game.daily?.rngState??game.level)+game.found.length)%Math.max(1,pool.length);
+  let examined=0;
+  for(let wi=0;wi<pool.length;wi++){
+    const word=pool[(wi+offset)%pool.length];
+    for(const vertical of [false,true])for(let line=0;line<(vertical?columns:rows);line++)for(let start=0;start<=(vertical?rows:columns)-word.length;start++){
+      const cells=[...word].map((_,k)=>vertical?(start+k)*columns+line:line*columns+start+k);
+      if(!cells.some(i=>editable.has(i))||cells.some(i=>game.board[i]==='#'))continue;
+      if(focus.goalCells?.length&&!cells.some(i=>focus.goalCells.includes(i)||neighbours(i,game).some(j=>focus.goalCells.includes(j))))continue;
+      for(let spot=0;spot<cells.length;spot++)for(const b of neighbours(cells[spot],game)){
+        if(++examined>18000)return game;
+        const a=cells[spot],other=cells.indexOf(b);if(game.board[b]==='#')continue;
+        const desired=new Map(cells.map((i,k)=>[i,word[k]]));
+        if(other>=0){if(word[spot]===word[other])continue;desired.set(a,word[other]);desired.set(b,word[spot]);}
+        else{if(game.board[a]===word[spot])continue;desired.delete(a);desired.set(b,word[spot]);}
+        if([...desired].some(([i,l])=>!editable.has(i)&&game.board[i]!==l))continue;
+        const board=[...game.board];for(const [i,l] of desired)board[i]=l;
+        if(createsNewClumps(game.board,board)||findWords(board,min).length)continue;
+        const candidate={...game,board};
+        if(familiarMoves(candidate,2).length>=2&&canMakeQuestProgress(candidate))return candidate;
+      }
+    }
+  }
+  return game;
+}
 export function refreshBoard(game,rng=Math.random){
   const relics=game.board.map((l,i)=>l==='#'?i:-1).filter(i=>i>=0);
   for(let attempt=0;attempt<24;attempt++){
@@ -346,6 +383,7 @@ export function validSave(g){
   const {cells:CELLS}=gridFor(g);
   const base=g&&[2,3].includes(g.version)&&!!MODES[g.mode]&&Number.isInteger(g.level)&&g.level>0&&g.level<10000&&Array.isArray(g.board)&&[36,56].includes(g.board.length)&&g.board.every(l=>typeof l==='string'&&/^[A-Z#]$/.test(l))&&['score','target','moves','charge','hints','shuffles','smashes','bestCascade'].every(k=>Number.isFinite(g[k])&&g[k]>=0)&&Array.isArray(g.found)&&g.found.every(w=>typeof w==='string'&&/^[A-Z]+$/.test(w))&&['playing','won','lost'].includes(g.status);
   if(!base||g.version===2)return !!base;
+  if(g.refillVersion!==undefined&&![1,2].includes(g.refillVersion))return false;
   if(g.daily&&(!/^\d{4}-\d{2}-\d{2}$/.test(g.daily.date)||!Number.isFinite(Date.parse(g.daily.date))||new Date(g.daily.date).toISOString().slice(0,10)!==g.daily.date||!Number.isInteger(g.daily.rngState)||g.daily.rngState<0||g.daily.rngState>4294967295||typeof g.daily.title!=='string'||!/^[A-Z ]{1,40}$/.test(g.daily.title)))return false;
   if(g.campaignRandom&&!['seed','rngState'].every(k=>Number.isSafeInteger(g.campaignRandom[k])&&g.campaignRandom[k]>=0&&g.campaignRandom[k]<=4294967295))return false;
   if(g.region&&(!['crystal','snow','volcano','aurora','lagoon'].includes(g.region.kind)||!Array.isArray(g.region.marks)||g.region.marks.length!==CELLS||!g.region.marks.every(x=>typeof x==='boolean')||!Number.isSafeInteger(g.region.total)||g.region.total<1||g.region.total>CELLS||!Number.isSafeInteger(g.progress?.regional)||g.progress.regional<0||![4,5].includes(g.region.longLength)))return false;

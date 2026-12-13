@@ -1,0 +1,36 @@
+{
+  "tool": "built-in image_gen",
+  "art": "Original Nordic puzzle environments",
+  "assets": [
+    {
+      "id": "crystal",
+      "output": "assets/regions/crystal-v25.webp",
+      "prompt": "Use case: stylized-concept. Asset type: final background illustration for VocabViking, a polished mobile word puzzle. Make an original landscape wide 16:9 environment illustration with the rich saturated glossy 3D painterly finish of a premium family puzzle adventure. Scene: Crystalwild Caverns, an enormous beautiful Nordic underground cavern. Faceted amethyst and cyan crystals rise along the left and right edges; a distant turquoise underground river leads to an ancient carved stone arch, lantern-lit timber walkways in the lower corners, translucent crystal reflections, deep midnight blue atmospheric centre. Composition: a very large quiet dark blue negative-space centre, upper 70 percent mostly atmospheric cavern depth, detailed dimensional scenic objects confined to outer edges and bottom 20 percent so a letter grid and gold game UI will remain legible. Inviting, magical, cinematic warm amber against electric cyan and royal purple. Strong carved rock shapes, textured materials, no flat vector style, no pastels. No text, no words, no letters, no logos, no UI, no characters, no people, no dragons, no recognisable movie assets. Full bleed, no border, high quality finished game environment.",
+      "generatedFile": "exec-f3f86052-46de-4c3b-b278-7cd8fd8d142a.png"
+    },
+    {
+      "id": "snow",
+      "output": "assets/regions/snow-v25.webp",
+      "prompt": "Use case: stylized-concept. Asset type: final wide 16:9 environment background for VocabViking, a premium family mobile word puzzle. Scene: Stormbreak Ridge, a dramatic snowy Nordic mountain pass at blue hour. Steep snow-covered peaks and ice-blue evergreens at outer edges, an ancient timber bridge and warm lantern-lit mountain lodge low in the frame, distant frosty valley and powder snow, a deep blue calm sky. Rich saturated glossy 3D painterly game illustration, cinematic dimensional shapes and carved materials, crisp polished detail at edges, warm amber light against electric cyan blues. Composition must reserve a very large quiet dark blue negative-space centre, upper 70 percent mostly atmospheric sky or distance, detailed scenic objects along far left and far right and bottom 20 percent only so gold UI and a letter grid read clearly. Inviting adventurous original Nordic fantasy. No people, no characters, no text, no words, no letters, no UI, no logo, no border, no watermark, no recognisable movie assets, no pastel or flat vector style. Full bleed, finished commercial game art.",
+      "generatedFile": "exec-32627cfe-36c5-4a04-8024-e0373673e55a.png"
+    },
+    {
+      "id": "volcano",
+      "output": "assets/regions/volcano-v25.webp",
+      "prompt": "Use case: stylized-concept. Asset type: final wide 16:9 environment background for VocabViking, a premium family mobile word puzzle. Scene: Emberhold Ruins, an ancient Nordic volcanic island at twilight. Jagged black basalt columns at outer edges, a distant imposing volcano with a vivid flowing orange lava river, a ruined stone arch and bronze lanterns at the lower corners. Dramatic charcoal blue sky, hot amber lava reflections, adventurous rather than frightening. Rich saturated glossy 3D painterly game illustration, cinematic dimensional shapes and carved materials, crisp polished detail at edges, warm amber light against electric cyan blues. Composition must reserve a very large quiet dark blue negative-space centre, upper 70 percent mostly atmospheric sky or distance, detailed scenic objects along far left and far right and bottom 20 percent only so gold UI and a letter grid read clearly. Inviting adventurous original Nordic fantasy. No people, no characters, no text, no words, no letters, no UI, no logo, no border, no watermark, no recognisable movie assets, no pastel or flat vector style. Full bleed, finished commercial game art.",
+      "generatedFile": "exec-d59d5582-ae68-45cb-adaa-853e9908c7da.png"
+    },
+    {
+      "id": "aurora",
+      "output": "assets/regions/aurora-v25.webp",
+      "prompt": "Use case: stylized-concept. Asset type: final wide 16:9 environment background for VocabViking, a premium family mobile word puzzle. Scene: The Northern Lights, a remote Nordic island beneath sweeping ribbons of brilliant green turquoise and violet aurora. Carved standing stones at the outer lower edges and glittering tidal water, deep cobalt sky with tiny stars, distant sharp snow peaks, luminous calm northern beauty. Rich saturated glossy 3D painterly game illustration, cinematic dimensional shapes and carved materials, crisp polished detail at edges, warm amber light against electric cyan blues. Composition must reserve a very large quiet dark blue negative-space centre, upper 70 percent mostly atmospheric sky or distance, detailed scenic objects along far left and far right and bottom 20 percent only so gold UI and a letter grid read clearly. Inviting adventurous original Nordic fantasy. No people, no characters, no text, no words, no letters, no UI, no logo, no border, no watermark, no recognisable movie assets, no pastel or flat vector style. Full bleed, finished commercial game art.",
+      "generatedFile": "exec-ec709e27-9739-4934-a103-9a9f30b21e39.png"
+    },
+    {
+      "id": "lagoon",
+      "output": "assets/regions/lagoon-v25.webp",
+      "prompt": "Use case: stylized-concept. Asset type: final wide 16:9 environment background for VocabViking, a premium family mobile word puzzle. Scene: Blue Lagoon, a beautiful Nordic geothermal lagoon at twilight. Bright turquoise thermal pools with layered rounded black basalt terraces low in the frame, gentle luminous steam along the edges, warm copper lanterns, distant quiet mountain silhouettes and a serene deep blue sky. Rich saturated glossy 3D painterly game illustration, cinematic dimensional shapes and carved materials, crisp polished detail at edges, warm amber light against electric cyan blues. Composition must reserve a very large quiet dark blue negative-space centre, upper 70 percent mostly atmospheric sky or distance, detailed scenic objects along far left and far right and bottom 20 percent only so gold UI and a letter grid read clearly. Inviting adventurous original Nordic fantasy. No people, no characters, no text, no words, no letters, no UI, no logo, no border, no watermark, no recognisable movie assets, no pastel or flat vector style. Full bleed, finished commercial game art.",
+      "generatedFile": "exec-4349609c-c3e7-4ba4-aa6b-f533ca7d498c.png"
+    }
+  ]
+}

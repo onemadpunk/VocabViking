@@ -8,7 +8,7 @@ import {completeQuest} from '../journey.js';
 import {stateFingerprint} from '../campaign-proof.js';
 const key='vocabviking-saga-v2',backup='vocabviking-adventure-backup';
 function load(level,cosmetics=false,pending=false,fury=false,layout='classic'){
-  if(!sessionStorage.getItem(backup))sessionStorage.setItem(backup,JSON.stringify({value:localStorage.getItem(key)}));
+  if(!sessionStorage.getItem(backup))sessionStorage.setItem(backup,JSON.stringify({value:localStorage.getItem(key),practice:localStorage.getItem('vocabviking-practice-v1')}));
   const completed=Object.fromEntries(Array.from({length:level-1},(_,i)=>[i+1,2000]));
   const profile={unlocked:level,completed,bonuses:{},run:newGame(level,'family',layout)};
   if(fury)profile.run.charge=5;
@@ -30,5 +30,5 @@ document.querySelector('#compact').onclick=()=>load(1,false,false,false,'compact
 for(const [id,level] of [['crystal',8],['snow',15],['volcano',22],['aurora',29],['lagoon',36]])document.querySelector('#'+id).onclick=()=>load(level,false,false,false,'compact');
 document.querySelector('#shipyard').onclick=()=>load(71);
 document.querySelector('#campaign').onclick=()=>load(1);document.querySelector('#treasure').onclick=()=>load(4);document.querySelector('#navigation').onclick=()=>load(2,false,true);document.querySelector('#chapter').onclick=()=>load(7);document.querySelector('#arrival').onclick=()=>{load(7,false,false,true);const save=JSON.parse(localStorage.getItem(key)),run=save.profiles.family.run;run.ice.fill(0);run.ice[24]=1;run.progress.ice=run.objectives[0].goal-1;localStorage.setItem(key,JSON.stringify(save));};document.querySelector('#fury').onclick=()=>load(7,false,false,true);document.querySelector('#cosmetics').onclick=()=>load(15,true);
-document.querySelector('#restore').onclick=()=>{const saved=sessionStorage.getItem(backup);if(saved){const {value}=JSON.parse(saved);if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value);sessionStorage.removeItem(backup);}document.querySelector('#status').textContent='Previous QA save restored.';};
+document.querySelector('#restore').onclick=()=>{const saved=sessionStorage.getItem(backup);if(saved){const snapshot=JSON.parse(saved),{value}=snapshot;if(Object.hasOwn(snapshot,'practice')){if(snapshot.practice===null)localStorage.removeItem('vocabviking-practice-v1');else localStorage.setItem('vocabviking-practice-v1',snapshot.practice);}if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value);sessionStorage.removeItem(backup);}document.querySelector('#status').textContent='Previous QA save restored.';};
 </script></html>

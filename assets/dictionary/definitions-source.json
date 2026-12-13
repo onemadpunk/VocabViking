@@ -1,0 +1,13 @@
+{
+  "source": "https://wordnet.princeton.edu/",
+  "archive": "https://wordnetcode.princeton.edu/3.0/WordNet-3.0.tar.gz",
+  "sha256": "640db279c949a88f61f851dd54ebbb22d003f8b90b85267042ef85a3781d3a52",
+  "citation": "Princeton University. WordNet: An Electronic Lexical Database. Version 3.0 (2006).",
+  "licence": "WordNet",
+  "directDefinitions": 32822,
+  "wordForms": 26788,
+  "regularForms": 24430,
+  "morphology": "https://wordnet.princeton.edu/documentation/morphy7wn",
+  "selection": "Accepted VocabViking words only; highest tagged sense available after conservative family-content filtering. No example sentences. Original reviewed glosses take priority. Exact WordNet exceptions and reviewed forms take priority over documented, POS-validated Morphy rules. Word forms are labelled and do not extend the accepted lexicon.",
+  "guideMissing": []
+}

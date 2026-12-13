@@ -1,3 +1,7 @@
+let DEFINITIONS={},WORD_FORMS={},loading;
+export function loadWordbook(){
+  return loading??=(import('./word-definitions.js').then(data=>{DEFINITIONS=data.DEFINITIONS;WORD_FORMS=data.WORD_FORMS;}).catch(error=>{loading=null;throw error;}));
+}
 // Explicitly reviewed forms; do not manufacture words by adding arbitrary endings.
 export const EXTRA_WORDS=`paws claws beaks hooves whiskers wagged wagging meowed meowing purred purring chirped chirping
 floated floating sailed sailing rowed rowing paddled paddling splashed splashing
@@ -43,4 +47,17 @@ export const GLOSSES={
   YAK:'A long-haired animal related to cattle.',YAM:'A starchy root vegetable.',YAP:'A short, sharp bark.',YAW:'To turn sideways from a course.',YEA:'An old-fashioned word for yes.',YEN:'The currency of Japan; also a strong desire.',YEW:'An evergreen tree.',YIP:'A short, high-pitched bark.',ZAP:'To hit with a sudden burst of energy.',ZED:'The British name for the letter Z.',ZIP:'A fastener, or to move quickly.',ZIT:'An informal word for a spot on the skin.',
   RUNE:'A letter from an ancient Germanic writing system.',FJORD:'A long, narrow sea inlet between steep sides.',KEEL:'The main lengthwise structure along the bottom of a boat.',PROW:'The front part of a ship.',SHOAL:'A shallow area in water, or a group of fish.',REEF:'A ridge of rock or coral near the sea surface.',LAGOON:'A shallow stretch of water separated from the sea.',AURORA:'Coloured lights seen in the sky near the poles.',GEYSER:'A hot spring that shoots water and steam into the air.',BASALT:'A dark rock formed when lava cools.',PUMICE:'A light volcanic rock full of tiny holes.',OBSIDIAN:'A dark, glassy rock formed from lava.',BUCKLER:'A small, round shield.',GAUNTLET:'A protective glove.',LONGSHIP:'A long, narrow Viking sailing boat.',
 };
-export const wordMeaning=word=>GLOSSES[word.toUpperCase()]||'';
+Object.assign(GLOSSES,{
+  BECAUSE:'For the reason that; used to explain why something happens.',COULD:'Used to describe something possible, or something someone was able to do.',EVERYONE:'All the people in a group.',FROM:'Used to show where something starts or comes from.',HOW:'In what way or by what method.',INTO:'To the inside of something.',OUR:'Belonging to us.',SHOULD:'Used to say what is sensible, expected or the right thing to do.',THAN:'Used to compare two things.',THAT:'Used to point to a particular thing, or to connect parts of a sentence.',THEM:'The people or things already mentioned, when receiving an action.',THESE:'More than one person or thing nearby.',THIS:'A person or thing nearby or just mentioned.',THOSE:'More than one person or thing farther away or already mentioned.',UNTIL:'Up to the time when something happens.',UPON:'On; also used to mean immediately after an event.',WHAT:'Used to ask which thing or to describe the thing meant.',WHEN:'At what time, or at the time something happens.',WHERE:'In or at what place.',WHICH:'Used to ask or say the particular one meant.',WHOA:'An exclamation meaning stop, slow down or expressing surprise.',WITH:'Together with, having, or using something.',WOULD:'Used to describe a possible action, a polite request or something that happened regularly.',YOU:'The person or people being spoken to.',YOUR:'Belonging to the person or people being spoken to.',
+  SAFE:'Protected from danger or harm.',CONE:'A shape with a round base tapering to a point; also a seed-bearing part of some trees.',LEG:'A body part used for standing or walking.',LEGS:'Body parts used for standing or walking.',HOME:'The place where a person or animal lives.',LAND:'The solid surface of the Earth; also to arrive on the ground.',RIVER:'A natural flow of water towards a lake, sea or another river.',RIVERS:'Natural flows of water towards lakes, seas or other rivers.',STONE:'A piece of rock.',STONES:'Pieces of rock.',GEED:'Urged a horse to move or turn, using the call “gee”.',
+  SHIN:'The front of the lower leg.',HIND:'At the back; also a female deer.',SHARD:'A sharp broken piece, often of glass or pottery.',REEL:'A spool for winding thread or line; also to stagger or spin.',WINE:'A drink usually made by fermenting grapes.',WINES:'Different kinds of wine, a drink usually made from grapes.',
+  CHILDREN:'Young people; more than one child.',MICE:'Small rodents; more than one mouse.',WENT:'Moved or travelled somewhere; the past tense of go.',WERE:'A past-tense form of be, as in “we were here”.',DID:'Performed an action; the past tense of do.'
+});
+export function wordEntry(word){
+  const key=String(word).toUpperCase();
+  if(GLOSSES[key])return {meaning:GLOSSES[key],source:'VocabViking · plain English'};
+  if(DEFINITIONS[key])return {meaning:DEFINITIONS[key],source:'WordNet 3.0 · selected definition'};
+  const form=WORD_FORMS[key];if(form)return {meaning:`${form.kind} of ${form.base.toLowerCase()}: ${form.meaning}`,source:'WordNet 3.0 · word form'};
+  return {meaning:'',source:''};
+}
+export const wordMeaning=word=>wordEntry(word).meaning;

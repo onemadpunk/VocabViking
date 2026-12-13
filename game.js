@@ -2,6 +2,8 @@ import {regionRuleFor,REGION_RULES} from './region-rules.js';
 import {startGameUpdates} from './app-updates.js';
 import {swipeTarget,swapDirection} from './swap-input.js';
 import {scoutOptions,scoutPreview} from './move-guidance.js';
+import {stoneTier,STONE_TIERS} from './stone-values.js';
+import {createBackup,readBackup,backupSummary,restoreBackup,undoRestore,BACKUP_LIMIT} from './save-backup.js';
 import { WORDS,RIDDLES } from './words.js';
 import { MODES,letterValue,adjacent,swap,findWords,findMove,makeBoard,collapse,scoreMatches,feedback,newGame,validSave,upgradeGame,applyClear,swapGame,refreshBoard,bestMove,goalComplete,objectiveSummary,objectiveLabel,objectiveValue,objectivePercent } from './gameplay.js';
 import { prepareJourney, completeQuest, activateNavigation, runeBalance, chapterFor, shipProgress, SHIP_UPGRADES, OUTFITS, availableOutfits, equippedOutfit, equipOutfit, questsCompleted, outfitProgress } from './journey.js';
@@ -11,10 +13,12 @@ import {wordWave,raidSummary,revealTiming,revealGroups,matchLocation,hintDescrip
 import {runStats,starGoals,earnedStars,recordStars,comboEffect,lossAdvice,victorySummary,nextReward,finaleFor,LESSONS,lessonFor,powerDescription} from './achievements.js';
 import {dayKey,newExpedition,runRandom,completeExpedition,expeditionProgress,expeditionShare} from './expedition.js';
 import {SAILS,SHIELDS,styleUnlocked,equippedShipStyle,equipShipStyle,shipImage} from './ship-style.js';
-import {wordMeaning} from './wordbook.js';
+import {wordMeaning,wordEntry,loadWordbook} from './wordbook.js';
 import {finaleArt} from './finale-art.js';
 import {setCharacterArt,characterMarkup} from './character-art.js';
-const $=s=>document.querySelector(s), KEY='vocabviking-saga-v2', pause=ms=>new Promise(r=>setTimeout(r,ms));
+const escapeText=text=>String(text).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const practice=new URLSearchParams(location.search).get('trial')==='1';
+const $=s=>document.querySelector(s), KEY=practice?'vocabviking-practice-v1':'vocabviking-saga-v2', pause=ms=>new Promise(r=>setTimeout(r,ms));
 let stored={mode:'family',sound:true,profiles:{}}, storageOK=true;
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v==='object')stored={...stored,...v};}catch{storageOK=false;}
 if(!MODES[stored.mode])stored.mode='family';if(!stored.profiles||typeof stored.profiles!=='object')stored.profiles={};
@@ -26,10 +30,9 @@ function profile(){const mode=stored.mode;let p=stored.profiles[mode];if(!p||!Nu
 let game=validSave(profile().run)?upgradeGame(profile().run,preferredLayout()):newRun(1,stored.mode),selected=null,hinted=[],busy=false,smashArmed=false,pointerStart=null,focusIndex=0,audio,installPrompt,mapFirst=1,calloutTimer;
 let viewedChapter=null,particleTimer,scoreFrame=0,scoreTarget=null;
 let arrivalPlayLevel=null;
-let lastRaid=[],recapLevel=null,planning=stored.scout===true,finaleKey='',boardCountKey='';
+let lastRaid=[],recapLevel=null,planning=stored.scout!==false,finaleKey='',boardCountKey='';
 const trailLocations=[[42,84],[70,77],[61,62],[31,54],[39,37],[70,28],[49,9]];
-const palette=['amethyst','emerald','sapphire','amber','ruby'];
-function save(){const p=profile();if(game.daily){p.expeditions??={};p.expeditions.run=game;}else p.run=game;try{localStorage.setItem(KEY,JSON.stringify(stored));storageOK=true;}catch{storageOK=false;}$('#save-status').textContent=storageOK?'◆ Adventure saved on this device':'◆ Progress lasts for this visit · storage unavailable';}
+function save(){const p=profile();if(game.daily){p.expeditions??={};p.expeditions.run=game;}else p.run=game;try{localStorage.setItem(KEY,JSON.stringify(stored));storageOK=true;}catch{storageOK=false;}$('#save-status').textContent=storageOK?practice?'◆ Practice saved separately · main adventure safe':'◆ Adventure saved on this device':'◆ Progress lasts for this visit · storage unavailable';}
 function restoreCampaign(){if(game.daily){save();game=validSave(profile().run)?upgradeGame(profile().run,preferredLayout()):newRun(profile().unlocked,stored.mode);resetRecap();}}
 function message(text,type=''){$('#game-message').textContent=text;$('#game-message').className=`game-message ${type}`;if(type!=='success')$('#word-strip').hidden=true;}
 function tone(kind='tap',chain=1){
@@ -114,8 +117,8 @@ function showHint(move){
 function renderBoard(drops=[]){
   const positions=new Map(drops.map(d=>[d.to,d]));
   $('#board').innerHTML=game.board.map((letter,i)=>{const d=positions.get(i),special=game.specials[i],ice=game.ice[i],rune=game.runes[i],relic=letter==='#',regionMark=game.region?.marks[i],regionRule=regionRuleFor(game.level);
-    const label=`${relic?'Treasure chest — drop to bottom, tap for help':letter}, row ${Math.floor(i/gridFor(game).columns)+1}, column ${i%gridFor(game).columns+1}${ice?`, ${ice} ice layer${ice===1?'':'s'}`:''}${rune?', buried rune':''}${special?`, ${special} power rune`:''}${regionMark?`, ${regionRule.name} mark`:''}`;
-    return `<button class="stone ${palette[(letter.charCodeAt(0)+Math.floor(i/gridFor(game).columns))%5]}${d&&d.distance?' falling':''}${relic?' relic-stone':''}${special?' charged-stone':''}${regionMark?' regional-stone':''}" style="--drop:${d?.distance||0};--delay:${d?.isNew?(i%gridFor(game).columns)*(stored.cascadeSpeed==='read'?10:3):0}ms" data-cell="${i}" aria-label="${label}" aria-pressed="false" tabindex="${i===focusIndex?'0':'-1'}"><span class="stone-skin"></span>${relic?'<svg class="treasure-art" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 29q0-18 24-18t24 18v24H8Z" fill="#a56424" stroke="#ffda7b" stroke-width="4"/><path d="M9 31h46M20 15v37m24-37v37" stroke="#f5c45b" stroke-width="5"/><path d="M27 28h10v14H27Z" fill="#ffe298" stroke="#744723" stroke-width="2"/></svg><span class="treasure-drop" aria-hidden="true">↓</span>':`<span class="letter">${letter}</span><small class="letter-value" aria-hidden="true">${letterValue(letter)}</small>`}${regionMark?`<span class="region-mark" data-kind="${game.region.kind}" aria-hidden="true">${regionRule.icon}</span>`:''}${rune?'<span class="buried-rune" aria-hidden="true">ᚱ</span>':''}${ice?`<span class="ice-coating" aria-hidden="true"><b>❄${ice===2?'²':''}</b></span>`:''}${special?`<span class="special-marker" aria-hidden="true">${{row:'↔',column:'↕',blast:'✹'}[special]}</span>`:''}</button>`;}).join('');
+    const label=`${relic?'Treasure chest — drop to bottom, tap for help':letter+', '+letterValue(letter)+' point'+(letterValue(letter)===1?'':'s')}, row ${Math.floor(i/gridFor(game).columns)+1}, column ${i%gridFor(game).columns+1}${ice?`, ${ice} ice layer${ice===1?'':'s'}`:''}${rune?', buried rune':''}${special?`, ${special} power rune`:''}${regionMark?`, ${regionRule.name} mark`:''}`;
+    return `<button class="stone ${stoneTier(letter)?.colour||'amber'}${d&&d.distance?' falling':''}${relic?' relic-stone':''}${special?' charged-stone':''}${regionMark?' regional-stone':''}" style="--drop:${d?.distance||0};--delay:${d?.isNew?(i%gridFor(game).columns)*(stored.cascadeSpeed==='read'?10:3):0}ms" data-cell="${i}" aria-label="${label}" aria-pressed="false" tabindex="${i===focusIndex?'0':'-1'}"><span class="stone-skin"></span>${relic?'<svg class="treasure-art" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 29q0-18 24-18t24 18v24H8Z" fill="#a56424" stroke="#ffda7b" stroke-width="4"/><path d="M9 31h46M20 15v37m24-37v37" stroke="#f5c45b" stroke-width="5"/><path d="M27 28h10v14H27Z" fill="#ffe298" stroke="#744723" stroke-width="2"/></svg><span class="treasure-drop" aria-hidden="true">↓</span>':`<span class="letter">${letter}</span><small class="letter-value" aria-hidden="true">${letterValue(letter)}</small>`}${regionMark?`<span class="region-mark" data-kind="${game.region.kind}" aria-hidden="true">${regionRule.icon}</span>`:''}${rune?'<span class="buried-rune" aria-hidden="true">ᚱ</span>':''}${ice?`<span class="ice-coating" aria-hidden="true"><b>❄${ice===2?'²':''}</b></span>`:''}${special?`<span class="special-marker" aria-hidden="true">${{row:'↔',column:'↕',blast:'✹'}[special]}</span>`:''}</button>`;}).join('');
   renderTreasureGuide();paintSelection();
 }
 function renderTreasureGuide(){
@@ -198,7 +201,7 @@ function callout(title,subtitle=''){
 const pointsText=points=>`+${points.toLocaleString()}`;
 function resetRecap(){hideMovePreview();lastRaid=[];recapLevel=null;$('#combo-recap-button').hidden=true;$('#result-combo-recap').hidden=true;$('#word-strip').hidden=true;$('#word-strip').replaceChildren();}
 function recapMarkup(){
-  return lastRaid.map(wave=>`<section class="recap-wave"><h3><span>${wave.label|| (wave.chain>1?`CASCADE ${wave.chain} · ×${wave.multiplier}`:'FIRST MATCH')}</span><span>${pointsText(wave.points)}</span></h3><div class="recap-word-list">${wave.words.map(entry=>`<span><button data-word="${entry.word}">${entry.word} ⓘ</button><small>${pointsText(entry.points)}</small>${wordMeaning(entry.word)?`<em>${wordMeaning(entry.word)}</em>`:''}</span>`).join('')}</div>${wave.effects?.length?`<p>${wave.effects.join(' · ')}</p>`:''}${wave.bonus?`<p>Power / region / treasure bonus: ${pointsText(wave.bonus)}</p>`:''}</section>`).join('');
+  return lastRaid.map(wave=>`<section class="recap-wave"><h3><span>${wave.label|| (wave.chain>1?`CASCADE ${wave.chain} · ×${wave.multiplier}`:'FIRST MATCH')}</span><span>${pointsText(wave.points)}</span></h3><div class="recap-word-list">${wave.words.map(entry=>`<span><button data-word="${entry.word}">${entry.word} ⓘ</button><small>${pointsText(entry.points)}</small>${wordMeaning(entry.word)?`<em>${escapeText(wordMeaning(entry.word))}</em>`:''}</span>`).join('')}</div>${wave.effects?.length?`<p>${wave.effects.join(' · ')}</p>`:''}${wave.bonus?`<p>Power / region / treasure bonus: ${pointsText(wave.bonus)}</p>`:''}</section>`).join('');
 }
 function updateRecap(){
   const summary=raidSummary(lastRaid),count=summary.words.length;
@@ -214,7 +217,7 @@ function updateRecap(){
   $('#result-combo-summary').textContent=`${count?`LAST COMBO · ${count} WORD${count===1?'':'S'}`:'POWER STRIKE'} · ${pointsText(summary.points)}`;
   $('#result-combo-waves').innerHTML=recapMarkup();
 }
-$('#combo-recap-button').addEventListener('click',()=>{if(!busy&&lastRaid.length)dialog('#combo-recap-dialog');});
+$('#combo-recap-button').addEventListener('click',async()=>{if(busy||!lastRaid.length)return;try{await loadWordbook();}catch{}if(!busy&&lastRaid.length){updateRecap();dialog('#combo-recap-dialog');}});
 function particles(indices){
   clearTimeout(particleTimer);if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const fx=$('#board-fx'),board=$('#board').getBoundingClientRect(),frame=$('.board-frame').getBoundingClientRect();
@@ -308,10 +311,15 @@ async function performSmash(index){
   if(game.smashes>0)game.smashes--;else game.charge=0;
   const row=Math.floor(index/gridFor(game).columns),col=index%gridFor(game).columns,forced=Array.from({length:gridFor(game).cells},(_,i)=>i).filter(i=>Math.floor(i/gridFor(game).columns)===row||i%gridFor(game).columns===col);
   const result=applyClear(game,[],1,runRandom(game),{forced,bonus:400,createSpecials:false});
+  const impact=document.querySelector(`[data-cell="${index}"]`).getBoundingClientRect(),overlay=$('#smash-overlay');overlay.style.setProperty('--strike-x',`${impact.left+impact.width/2}px`);overlay.style.setProperty('--strike-y',`${impact.top+impact.height/2}px`);
   updateHud();paintSelection();$('#smash-overlay').classList.add('active');tone('smash');await pause(matchMedia('(prefers-reduced-motion: reduce)').matches?100:480);
   $('.board-frame').classList.add('impact');result.removed.forEach(i=>document.querySelector(`[data-cell="${i}"]`).classList.add('word-glow'));await pause(100);
-  result.removed.forEach(i=>document.querySelector(`[data-cell="${i}"]`).classList.add('shattering'));particles(result.removed);game=result.game;callout('VIKING SMASH!',`+${result.points} · ROW + COLUMN`);save();await pause(240);
+  result.removed.forEach(i=>document.querySelector(`[data-cell="${i}"]`).classList.add('shattering'));particles(result.removed);smashImpact(index);game=result.game;callout('VIKING SMASH!',`+${result.points} · ROW + COLUMN`);save();await pause(240);
   renderBoard(result.drops);await pause(320);$('#smash-overlay').classList.remove('active');$('.board-frame').classList.remove('impact');message('Skadi smashed a row AND column! Ice cracks and treasure falls. No move used.','success');await settle(wordsFor(game),{},[wordWave([],1,result.points,'VIKING SMASH')]);
+}
+function smashImpact(index){
+  const board=$('#board').getBoundingClientRect(),frame=$('.board-frame').getBoundingClientRect(),{columns,rows}=gridFor(game),w=board.width/columns,h=board.height/rows,x=board.left-frame.left,y=board.top-frame.top,row=Math.floor(index/columns),col=index%columns;
+  const group=document.createElement('div');group.className='smash-impact';group.innerHTML=`<i class="smash-lane" style="left:${x}px;top:${y+row*h}px;width:${board.width}px;height:${h}px"></i><i class="smash-lane vertical" style="left:${x+col*w}px;top:${y}px;width:${w}px;height:${board.height}px"></i><i class="strike-core" style="left:${x+(col+.5)*w}px;top:${y+(row+.5)*h}px"></i>`;$('#board-fx').append(group);setTimeout(()=>group.remove(),550);
 }
 function celebrate(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;$('#confetti').innerHTML=Array.from({length:65},()=>`<i style="--left:${Math.random()*100}%;--delay:${Math.random()*.5}s;--colour:${['#ffe156','#26e6e5','#f77d33','#cf5dfa'][Math.floor(Math.random()*4)]}"></i>`).join('');setTimeout(()=>$('#confetti').replaceChildren(),3500);}
 function checkResult(){
@@ -393,15 +401,22 @@ function retryQuest(){
   game=newRun(game.level,stored.mode);playLevel(game.level);
 }
 let wordReturn=null;
-function showWord(word){
+let wordRequest=0;
+async function showWord(word){
   const text=word.trim().toUpperCase();if(!/^[A-Z]{3,16}$/.test(text))return;
-  $('#word-name').textContent=text;$('#word-meaning').textContent=WORDS.has(text)?wordMeaning(text)||'Accepted in our growing English wordbook. A definition has not been added for this entry yet.':'This entry is not accepted by the game’s family word list.';
+  const request=++wordRequest;
+  if(WORDS.has(text)&&!wordMeaning(text)){
+    $('#word-name').textContent=text;$('#word-meaning').textContent='Opening your offline wordbook…';$('#word-source').textContent='';$('#word-values').textContent='';
+    try{await loadWordbook();}catch{if(request===wordRequest)$('#word-meaning').textContent='The wordbook could not be loaded. Try again once the game has finished downloading.';return;}
+    if(request!==wordRequest)return;
+  }
+  $('#word-name').textContent=text;$('#word-meaning').textContent=WORDS.has(text)?wordMeaning(text)||'This word counts in VocabViking. Its definition is not available in the offline wordbook yet.':'This entry is not accepted by the game’s family word list.';$('#word-source').textContent=WORDS.has(text)?wordEntry(text).source:'';
   $('#word-values').textContent=WORDS.has(text)?text.length>gridFor(game).rows?`Wordbook entry · this board fits up to ${gridFor(game).rows} letters.`:text.length<minimumWordLength(game)?`${text.length} letters · playable in Little Explorers. Your current mode needs ${minimumWordLength(game)}+ letters.`:`${text.length} letters · ${scoreMatches([{word:text}])} base points before cascade bonuses`:'';
 }
 document.addEventListener('click',event=>{const button=event.target.closest('[data-word]');if(!button||busy)return;wordReturn=document.querySelector('dialog[open]')?.id||null;showWord(button.dataset.word);$('#word-search').value=button.dataset.word;dialog('#word-dialog');});
 $('#word-form').addEventListener('submit',event=>{event.preventDefault();showWord($('#word-search').value);});
-$('#word-back').addEventListener('click',()=>{if(wordReturn)dialog('#'+wordReturn);else $('#word-dialog').close();});
-$('#wordbook-button').addEventListener('click',()=>{if(busy)return;wordReturn=null;$('#word-name').textContent='YOUR WORD EXPLORER';$('#word-meaning').textContent='Look up an accepted word and discover its meaning when available.';$('#word-values').textContent='';dialog('#word-dialog');});
+$('#word-back').addEventListener('click',()=>{wordRequest++;if(wordReturn)dialog('#'+wordReturn);else $('#word-dialog').close();});
+$('#wordbook-button').addEventListener('click',()=>{if(busy)return;wordReturn=null;$('#word-name').textContent='YOUR WORD EXPLORER';$('#word-meaning').textContent='Explore everyday words and thousands of offline definitions.';$('#word-source').textContent='';$('#word-values').textContent='';dialog('#word-dialog');});
 $('#mastery-button').addEventListener('click',showMastery);
 $('#plan-button').addEventListener('click',()=>{if(busy)return;planning=!planning;stored.scout=planning;save();$('#tools-dialog').close();updateHud();paintSelection();if(planning&&selected!==null){const preview=scoutPreview(game,selected);showMovePreview(preview.title,preview.detail,preview.benefit);}else showMovePreview(planning?'SCOUT ON':'SCOUT OFF',planning?'Pick a stone · preview a familiar word':'Find your next word your way','Your choice is saved · no hint or move used');});
 $('#forge-button').addEventListener('click',()=>{if(busy)return;game.forgeDirection=game.forgeDirection==='column'?'row':'column';updateHud();paintSelection();save();message(`Your next ${powerThresholds(game).line}-letter word forges a ${game.forgeDirection} rune. ${powerThresholds(game).blast} letters forge a blast.`);});
@@ -410,7 +425,8 @@ $('#next-reward-button').addEventListener('click',()=>{const reward=nextReward(p
 $('#daily-launch').addEventListener('click',showExpedition);$('#start-expedition').addEventListener('click',()=>startExpedition());
 $('#copy-expedition').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#daily-share-text').value);$('#share-status').textContent='Result copied. Share it with your family.';}catch{$('#share-status').textContent='Select and copy the result above.';}});
 function paintRegion(region){
-  $('.world-backdrop').style.filter=region.sky;
+  const theme=['fjord','crystal','snow','volcano','aurora','lagoon'].includes(region.theme)?region.theme:'fjord';
+  $('.world-backdrop').style.backgroundImage=`url('./assets/${theme==='fjord'?'world.webp':`regions/${theme}-v25.webp`}')`;$('.world-backdrop').style.filter='none';
   document.documentElement.style.setProperty('--region-colour',region.colour);
   document.body.dataset.region=region.theme;
   $('#region-atmosphere').textContent=region.atmosphere;
@@ -561,6 +577,33 @@ const updates=startGameUpdates({serviceWorker:navigator.serviceWorker,windowTarg
   onStatus:text=>$('#update-status').textContent=text});
 $('#check-updates-button').addEventListener('click',()=>updates.check());
 $('#reload-game-button').addEventListener('click',()=>{if(busy)return;selected=null;pointerStart=null;$('#settings-dialog').close();updates.reloadGame();});
+let pendingBackup=null,backupRequest=0;
+const backupStatus=text=>$('#backup-status').textContent=text;
+function previewBackup(text){
+  pendingBackup=null;$('#backup-review').hidden=true;
+  try{const file=readBackup(text);pendingBackup=text;$('#backup-date').textContent='Saved '+new Date(file.savedAt).toLocaleString();$('#backup-profiles').innerHTML=backupSummary(file.data).map(p=>`<li><b>${p.name}</b><span>Level ${p.level} · ${p.wins} quests won · ${p.stars} stars</span></li>`).join('');$('#backup-review').hidden=false;backupStatus('Backup checked. Review it before restoring.');$('#backup-review').scrollIntoView({block:'nearest'});}catch(error){backupStatus(error.message);}
+}
+$('#backup-button').addEventListener('click',()=>{
+  if(busy)return;save();pendingBackup=null;backupRequest++;$('#backup-review').hidden=true;$('#backup-file').value='';$('#backup-text').value='';$('#backup-export-text').hidden=true;
+  try{$('#undo-backup').hidden=localStorage.getItem(KEY+'-before-restore')===null;}catch{$('#undo-backup').hidden=true;}
+  backupStatus('Backups stay with you. Nothing is uploaded.');dialog('#backup-dialog');
+});
+$('#export-backup').addEventListener('click',()=>{
+  if(busy)return;save();
+  try{const text=createBackup(stored),url=URL.createObjectURL(new Blob([text],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download=`VocabViking-${practice?'Practice-':''}${new Date().toISOString().slice(0,10)}.json`;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);$('#exported-backup').value=text;$('#backup-export-text').hidden=false;backupStatus('Backup prepared. Keep the downloaded file somewhere safe; you can also copy its text below.');}catch(error){backupStatus(error.message);}
+});
+$('#backup-file').addEventListener('change',async event=>{
+  const file=event.target.files?.[0];if(!file)return;const request=++backupRequest;pendingBackup=null;$('#backup-review').hidden=true;
+  if(file.size>BACKUP_LIMIT){backupStatus('Choose a VocabViking backup smaller than 4 MB.');return;}
+  try{const text=await file.text();if(request===backupRequest)previewBackup(text);}catch{if(request===backupRequest)backupStatus('This file could not be read. Try choosing it again.');}
+});
+$('#backup-text').addEventListener('input',()=>{backupRequest++;pendingBackup=null;$('#backup-review').hidden=true;});
+$('#review-backup').addEventListener('click',()=>{backupRequest++;previewBackup($('#backup-text').value);});
+$('#cancel-backup').addEventListener('click',()=>{backupRequest++;pendingBackup=null;$('#backup-review').hidden=true;backupStatus('Restore cancelled. Your adventure has not changed.');});
+$('#apply-backup').addEventListener('click',()=>{if(busy||!pendingBackup)return;try{restoreBackup(localStorage,KEY,pendingBackup);pendingBackup=null;location.reload();}catch(error){backupStatus('Could not restore: '+error.message+' Your current adventure is still available.');}});
+$('#undo-backup').addEventListener('click',()=>{if(busy)return;try{undoRestore(localStorage,KEY);location.reload();}catch(error){backupStatus('Could not undo: '+error.message);}});
+$('#stone-value-key').innerHTML=STONE_TIERS.map(t=>`<span><i class="${t.colour}" aria-hidden="true"></i><b>${t.label}</b><small>${t.points}</small></span>`).join('');
+$('#practice-note').hidden=!practice;$('#practice-return').hidden=!practice;$('#practice-launch').hidden=practice;
 let reloadView;try{reloadView=JSON.parse(sessionStorage.getItem('vocabviking-reload-view'));sessionStorage.removeItem('vocabviking-reload-view');}catch{}
 if(reloadView?.screen==='play'){if(/^\d{4}-\d{2}-\d{2}$/.test(reloadView.daily||''))startExpedition(reloadView.daily);else playLevel(game.level);}
 else if(reloadView?.screen==='map')showMap();else showWelcome();
