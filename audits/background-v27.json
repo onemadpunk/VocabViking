@@ -1,0 +1,14 @@
+{
+  "scope": "Desktop browser observations on 13 December 2026, not Android hardware or retention evidence.",
+  "fixture": "tests/engine-fixture.html",
+  "source": "Classic family level 200 after the first three recorded actions, with Smash charge consumed before the next clear; three independent copies of that clear per measurement.",
+  "inAppBrowser": {
+    "background": {"tasks": 3, "correct": true, "elapsedMs": 1200, "framesWhileRunning": 72, "maxFrameGapMs": 17},
+    "localFallback": {"tasks": 3, "correct": true, "elapsedMs": 1123, "framesWhileRunning": 4, "maxFrameGapMs": 400}
+  },
+  "chromeOfflineAfterReload": {"mode": "background", "tasks": 3, "correct": true, "elapsedMs": 1634, "framesWhileRunning": 98, "maxFrameGapMs": 17},
+  "offlineControl": "Chrome DevTools Network showed Presets: Offline, with failed network requests visible. A freshly reloaded cached page started a new module worker and completed the computations. Restored to No throttling afterwards.",
+  "interruptedMove": "RVIERS -> RIVERS in Reader mode showed the word, then reload restored RVIERS, 0 points, 12 moves and 0/2 words. Completing the move then reloading retained 360 points, 11 moves and 1/2 words.",
+  "otherBrowserChecks": ["Charged rune pair won level 6, +410, 1 power combo", "Targeted Smash finished the last level-7 ice seal, +400", "Whirlwind retained 12 moves and saved one remaining shuffle after reload", "Board remained 312.67 x 312.69 CSS pixels before and after the word", "QA saves and viewport restored; user 127.0.0.1 save not played"],
+  "offensiveWordAudit": {"explicitExclusions": 959, "foundInPlayableOrHintLists": 0, "accidentalBoardSequencesPrevented": false}
+}

@@ -20,7 +20,7 @@ test('fresh shell requests revalidate HTTP caches and failed navigation falls ba
 test('the complete runtime module graph and stylesheets are included offline',async()=>{
   const service=await readFile(new URL('sw.js',root),'utf8');
   const files=new Set([...service.match(/const FILES=\[(.*?)\]/s)[1].matchAll(/'([^']+)'/g)].map(m=>m[1]));
-  const visited=new Set(),pending=['./game.js'];
+  const visited=new Set(),pending=['./game.js','./engine-worker.js'];
   while(pending.length){
     const file=pending.pop();if(visited.has(file))continue;visited.add(file);assert.ok(files.has(file),`offline module: ${file}`);
     const source=await readFile(new URL(file,root),'utf8');for(const match of source.matchAll(/from\s+['"](\.\/[^'"]+\.js)['"]/g))pending.push(match[1]);

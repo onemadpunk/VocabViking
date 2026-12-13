@@ -193,3 +193,11 @@ Desktop Chrome's actual file picker, review, restore and Undo Restore were verif
 ### Response times (Version 26)
 
 Swap checks scan affected lines and reuse a bounded dictionary-span cache. Quest construction reuses constant word eligibility. Word rules, deterministic refills, scores and saved quest outcomes are unchanged. `npm run audit:performance` measures two passes through 72 early/middle/final routes, computing counters and hints before each move. On this computer, the same 686 actions fell from 18.87 ms to 3.14 ms at the median, and the worst sampled action from 8.24 seconds to 0.61 seconds. These CPU timings exclude animation and DOM rendering and do not establish Android performance. The bounded cache and longer-session heap observations, raw reports and remaining device checks are in `audits/performance-v26.md`.
+
+### Responsive refills and expert review (Version 27)
+
+Clears and refreshes run in one module worker, warmed after startup. The first word highlight appears before computation and overlaps its existing reading beat. A private snapshot allows deterministic retry if the worker cannot load, fails or stalls. Without workers, the same engine runs locally after yielding once; that fallback can still block during a heavy computation. Offline resources include the worker and its imports.
+
+Saves keep the pre-action board until the whole move, Smash or Whirlwind settles. Reloading mid-reveal therefore leaves that action unspent; completed actions are committed normally. The visible playable-swap total now includes charged-pair moves even when they form no word. Older colour guidance and an animation timestamp edge case were corrected, and short-phone map reward cards no longer share a fixed row that is shorter than their content.
+
+`audits/background-v27.json` records desktop frame continuity, offline-worker and interrupted-save checks. `node scripts/audit-player-choices.mjs --spread` explores 13 early/middle/final quests using two independent policies across all modes and both layouts. Its 156 runs won 155 times, with 171 free whole-board refreshes in 1,042 swaps and 19 clumped boards in 1,215 settled observations. That refresh rate remains a design issue; automated wins are not proof of player satisfaction. The prioritised competitive/design/code review is in `audits/expert-review-v27.md`.

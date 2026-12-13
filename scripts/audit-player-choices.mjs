@@ -5,10 +5,11 @@ import {GUIDE_WORDS} from '../familiar-words.js';
 import {letterClumps} from '../letter-quality.js';
 import {playProofAction} from '../campaign-proof.js';
 import {seededRandom} from '../campaign.js';
-const report={description:'Independent choices without reading the recorded route. Two policies on the first ten levels, three modes, both board sizes. Local simulation, not a human playtest.',runs:[],errors:[]};
+const spread=process.argv.includes('--spread'),levels=spread?[1,4,7,14,22,35,49,70,98,126,154,182,200]:Array.from({length:10},(_,i)=>i+1);
+const report={description:`Independent choices without reading the recorded route. Two policies on ${spread?'13 early, middle and final quests':'the first ten levels'}, three modes, both board sizes. Local simulation, not a human playtest.`,runs:[],errors:[]};
 for(const layout of ['compact','classic'])for(const mode of ['gentle','family','challenge'])for(const policy of ['familiar-choice','visible-goal']){
   const row={layout,mode,policy,wins:0,losses:0,swaps:0,refreshes:0,clumpedBoards:0,settledBoards:0,minFamiliar:Infinity,maxWaves:0,levels:[]};
-  for(let level=1;level<=10;level++){
+  for(const level of levels){
     let g=newGame(level,mode,layout),vibes=0,actions=0;const seed=g.campaignRandom.seed,rng=seededRandom(level*319+mode.length*73+layout.length*11);
     try{
       while(g.status==='playing'&&actions++<80){
@@ -27,7 +28,7 @@ for(const layout of ['compact','classic'])for(const mode of ['gentle','family','
       row[g.status==='won'?'wins':'losses']++;row.swaps+=g.stats.movesUsed;row.refreshes+=vibes;row.levels.push({level,seed,status:g.status,movesUsed:g.stats.movesUsed,movesLeft:g.moves,progress:Math.round(objectivePercent(g)),refreshes:vibes});
     }catch(error){report.errors.push({layout,mode,policy,level,error:error.message});}
   }
-  report.runs.push(row);console.log(`${layout} ${mode} ${policy}: ${row.wins}/10 wins, ${row.refreshes} refreshes in ${row.swaps} swaps`);
+  report.runs.push(row);console.log(`${layout} ${mode} ${policy}: ${row.wins}/${levels.length} wins, ${row.refreshes} refreshes in ${row.swaps} swaps`);
 }
-await writeFile(new URL('../audits/player-choices-v25.json',import.meta.url),JSON.stringify(report,null,2)+'\n');
+await writeFile(new URL(`../audits/${spread?'player-choices-v27-spread':'player-choices-v25'}.json`,import.meta.url),JSON.stringify(report,null,2)+'\n');
 if(report.errors.length){console.error(report.errors);process.exitCode=1;}

@@ -44,4 +44,5 @@
 @keyframes restoration-runes{0%{opacity:0;transform:scale(.4)}35%{opacity:1}100%{opacity:0;transform:scale(1.6)}}
 @media(prefers-reduced-motion:reduce){.smash-lane,.strike-core{animation:none!important;opacity:.55}.chapter-ship-change:after{display:none}#chapter-dialog[open] #chapter-ship,#chapter-dialog[open] #chapter-ship-before{animation:none!important;opacity:1}}
 @media(max-width:360px){.adventure-hub .reward-preview b{font-size:12px;overflow-wrap:anywhere}.adventure-hub .reward-preview>svg{width:20px}.adventure-hub .reward-preview small{font-size:7px}.adventure-hub .reward-preview{padding:7px;gap:3px}}
+@media(max-width:670px){.map-screen .adventure-hub>.reward-preview{margin:0}}
 @media(max-height:620px){#chapter-dialog{padding:20px 16px}#chapter-dialog h2{font-size:28px;line-height:1.05;margin:10px 0}.chapter-ship-change img{height:92px!important}#chapter-dialog p{font-size:11px;line-height:1.45;margin:10px 0}#chapter-dialog .primary-button{font-size:22px;min-height:44px}}

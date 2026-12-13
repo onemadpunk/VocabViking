@@ -44,7 +44,7 @@ export function findMoves(board,limit=Infinity,specials={},min=3){
 }
 export function boardCounts(game){
   const moves=findMoves(game.board,Infinity,game.specials,minimumWordLength(game));
-  return {words:wordsFor(game).length,wordSwaps:moves.filter(m=>m.matches.length).length,comboSwaps:moves.filter(m=>m.combo||m.matches.length>1).length,familiarSwaps:moves.filter(m=>m.matches.some(match=>GUIDE_WORDS.has(match.word))).length};
+  return {words:wordsFor(game).length,totalSwaps:moves.length,wordSwaps:moves.filter(m=>m.matches.length).length,comboSwaps:moves.filter(m=>m.combo||m.matches.length>1).length,familiarSwaps:moves.filter(m=>m.matches.some(match=>GUIDE_WORDS.has(match.word))).length};
 }
 export function findMove(board,min=3,specials={}){return findMoves(board,1,specials,min)[0]||null;}
 export function treasureGuide(game){

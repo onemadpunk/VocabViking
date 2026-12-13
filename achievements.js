@@ -79,7 +79,7 @@ const FINALES={
 };
 export function finaleFor(game){return !game.daily&&levelDefinition(game.level).finale?FINALES[chapterFor(game.level).theme]:null;}
 export const LESSONS=[
-  'Spell across or down. Stone colours are decorative; only the letters make a word.',
+  'Spell across or down. Stone colours show letter points; colours never need to match.',
   'Ice cracks when words hit on or beside it. Aim at an icy patch.',
   'Longer words forge powers. Open Tools for the word lengths in your mode.',
   'Clear below treasure to make it fall. Powers do not destroy chests.',

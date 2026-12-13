@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>VocabViking background-engine checks</title>
+<style>body{font:18px system-ui;background:#122c47;color:#fff;padding:25px;max-width:800px}button{font:inherit;padding:14px;margin:8px;background:#28526b;color:#fff}pre{white-space:pre-wrap}.rune{font-size:50px;display:inline-block;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}</style>
+<h1>Background-engine check</h1><p>Isolated synthetic final-quest snapshot. This page does not read or write adventure saves. Desktop frame timing does not establish Android performance.</p>
+<span class="rune">ᚱ</span><p id="preparation" role="status">Prepare the late-quest snapshot first.</p>
+<button id="prepare">Prepare final-quest snapshot</button><button id="background" disabled>Measure background engine</button><button id="local" disabled>Measure local fallback</button><pre id="report" aria-live="polite"></pre>
+<script type="module">
+import {createEngineClient} from '../engine-client.js';
+import {runEngineTask} from '../engine-task.js';
+import {proofStart,playProofAction,stateFingerprint} from '../campaign-proof.js';
+import {CAMPAIGN_ROUTES} from '../campaign-routes.js';
+const client=createEngineClient(),local=createEngineClient({createWorker:()=>null}),$=s=>document.querySelector(s);
+let task,expected;
+const frame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+$('#prepare').onclick=async()=>{
+  $('#preparation').textContent='Preparing a synthetic final-quest clear…';await frame();await new Promise(resolve=>setTimeout(resolve,0));
+  let game=proofStart(200,'family','classic');for(const action of CAMPAIGN_ROUTES['classic/family/200'].actions.slice(0,3))game=playProofAction(game,action).game;
+  if(game.smashes>0)game.smashes--;else game.charge=0;
+  const index=54,forced=game.board.flatMap((_,i)=>Math.floor(i/7)===Math.floor(index/7)||i%7===index%7?[i]:[]);
+  task={kind:'clear',game,matches:[],chain:1,options:{forced,bonus:400,createSpecials:false}};expected=stateFingerprint(runEngineTask(task).game);client.prepare();
+  $('#background').disabled=$('#local').disabled=false;$('#preparation').textContent='Snapshot ready. Compare the same three computations in each mode.';
+};
+async function measure(engine){
+  document.querySelectorAll('button').forEach(button=>button.disabled=true);$('#report').textContent='Measuring three identical independent tasks…';await frame();await frame();
+  let frames=0,last=performance.now(),maxGap=0,handle;
+  function tick(now){frames++;maxGap=Math.max(maxGap,now-last);last=now;handle=requestAnimationFrame(tick);}handle=requestAnimationFrame(tick);
+  const started=performance.now();let correct=true;
+  try{
+    for(let i=0;i<3;i++){const result=await engine.run('clear',task.game,task);correct&&=stateFingerprint(result.game)===expected;}
+    await frame();await frame();
+    $('#report').textContent=JSON.stringify({mode:engine.mode,tasks:3,correct,elapsedMs:Math.round(performance.now()-started),framesWhileRunning:frames,maxFrameGapMs:Math.round(maxGap)},null,2);
+  }catch(error){$('#report').textContent='Failed: '+error.message;}
+  finally{cancelAnimationFrame(handle);document.querySelectorAll('button').forEach(button=>button.disabled=false);}
+}
+$('#background').onclick=()=>measure(client);$('#local').onclick=()=>measure(local);
+</script></html>

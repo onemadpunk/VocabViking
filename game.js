@@ -1,17 +1,18 @@
 import {regionRuleFor,REGION_RULES} from './region-rules.js';
 import {startGameUpdates} from './app-updates.js';
+import {createEngineClient} from './engine-client.js';
 import {swipeTarget,swapDirection} from './swap-input.js';
 import {scoutOptions,scoutPreview} from './move-guidance.js';
 import {stoneTier,STONE_TIERS} from './stone-values.js';
 import {createBackup,readBackup,backupSummary,restoreBackup,undoRestore,BACKUP_LIMIT} from './save-backup.js';
 import { WORDS,RIDDLES } from './words.js';
-import { MODES,letterValue,adjacent,swap,findWords,findMove,makeBoard,collapse,scoreMatches,feedback,newGame,validSave,upgradeGame,applyClear,swapGame,refreshBoard,bestMove,goalComplete,objectiveSummary,objectiveLabel,objectiveValue,objectivePercent } from './gameplay.js';
+import { MODES,letterValue,adjacent,swap,findWords,findMove,makeBoard,collapse,scoreMatches,feedback,newGame,validSave,upgradeGame,swapGame,bestMove,goalComplete,objectiveSummary,objectiveLabel,objectiveValue,objectivePercent } from './gameplay.js';
 import { prepareJourney, completeQuest, activateNavigation, runeBalance, chapterFor, shipProgress, SHIP_UPGRADES, OUTFITS, availableOutfits, equippedOutfit, equipOutfit, questsCompleted, outfitProgress } from './journey.js';
 import {LEVEL_COUNT,levelDefinition} from './campaign.js';
 import {minimumWordLength,wordsFor,analyzeSwap,boardCounts,powerThresholds,needsVikingVibes,gridFor,treasureGuide} from './gameplay.js';
 import {wordWave,raidSummary,revealTiming,revealGroups,matchLocation,hintDescription,directWordFirst} from './word-feedback.js';
 import {runStats,starGoals,earnedStars,recordStars,comboEffect,lossAdvice,victorySummary,nextReward,finaleFor,LESSONS,lessonFor,powerDescription} from './achievements.js';
-import {dayKey,newExpedition,runRandom,completeExpedition,expeditionProgress,expeditionShare} from './expedition.js';
+import {dayKey,newExpedition,completeExpedition,expeditionProgress,expeditionShare} from './expedition.js';
 import {SAILS,SHIELDS,styleUnlocked,equippedShipStyle,equipShipStyle,shipImage} from './ship-style.js';
 import {wordMeaning,wordEntry,loadWordbook} from './wordbook.js';
 import {finaleArt} from './finale-art.js';
@@ -19,6 +20,7 @@ import {setCharacterArt,characterMarkup} from './character-art.js';
 const escapeText=text=>String(text).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const practice=new URLSearchParams(location.search).get('trial')==='1';
 const $=s=>document.querySelector(s), KEY=practice?'vocabviking-practice-v1':'vocabviking-saga-v2', pause=ms=>new Promise(r=>setTimeout(r,ms));
+const engine=createEngineClient();setTimeout(()=>engine.prepare(),0);
 let stored={mode:'family',sound:true,profiles:{}}, storageOK=true;
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v==='object')stored={...stored,...v};}catch{storageOK=false;}
 if(!MODES[stored.mode])stored.mode='family';if(!stored.profiles||typeof stored.profiles!=='object')stored.profiles={};
@@ -31,8 +33,14 @@ let game=validSave(profile().run)?upgradeGame(profile().run,preferredLayout()):n
 let viewedChapter=null,particleTimer,scoreFrame=0,scoreTarget=null;
 let arrivalPlayLevel=null;
 let lastRaid=[],recapLevel=null,planning=stored.scout!==false,finaleKey='',boardCountKey='';
+let moveCheckpoint=null;
 const trailLocations=[[42,84],[70,77],[61,62],[31,54],[39,37],[70,28],[49,9]];
-function save(){const p=profile();if(game.daily){p.expeditions??={};p.expeditions.run=game;}else p.run=game;try{localStorage.setItem(KEY,JSON.stringify(stored));storageOK=true;}catch{storageOK=false;}$('#save-status').textContent=storageOK?practice?'◆ Practice saved separately · main adventure safe':'◆ Adventure saved on this device':'◆ Progress lasts for this visit · storage unavailable';}
+function save(){const p=profile(),savedGame=busy&&moveCheckpoint?moveCheckpoint:game;if(savedGame.daily){p.expeditions??={};p.expeditions.run=savedGame;}else p.run=savedGame;try{localStorage.setItem(KEY,JSON.stringify(stored));storageOK=true;}catch{storageOK=false;}$('#save-status').textContent=storageOK?practice?'◆ Practice saved separately · main adventure safe':'◆ Adventure saved on this device':'◆ Progress lasts for this visit · storage unavailable';}
+function recoverMove(){
+  if(moveCheckpoint)game=moveCheckpoint;moveCheckpoint=null;busy=false;selected=null;hinted=[];smashArmed=false;
+  $('#board').classList.remove('reading-word');$('.board-frame').classList.remove('impact','viking-vibes');$('#smash-overlay').classList.remove('active');
+  resetRecap();renderBoard();updateHud();save();showMovePreview('TRY THAT MOVE AGAIN','Your board and move were kept');
+}
 function restoreCampaign(){if(game.daily){save();game=validSave(profile().run)?upgradeGame(profile().run,preferredLayout()):newRun(profile().unlocked,stored.mode);resetRecap();}}
 function message(text,type=''){$('#game-message').textContent=text;$('#game-message').className=`game-message ${type}`;if(type!=='success')$('#word-strip').hidden=true;}
 function tone(kind='tap',chain=1){
@@ -46,7 +54,7 @@ function paintScore(value){
   const el=$('#score'),from=Number(el.textContent.replace(/,/g,''))||0;
   if(!busy||value<=from||matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=value.toLocaleString();return;}
   const started=performance.now();el.classList.remove('score-kick');void el.offsetWidth;el.classList.add('score-kick');
-  function frame(now){const t=Math.min(1,(now-started)/320);el.textContent=Math.round(from+(value-from)*(1-(1-t)**3)).toLocaleString();if(t<1)scoreFrame=requestAnimationFrame(frame);}
+  function frame(now){const t=Math.max(0,Math.min(1,(now-started)/320));el.textContent=Math.round(from+(value-from)*(1-(1-t)**3)).toLocaleString();if(t<1)scoreFrame=requestAnimationFrame(frame);}
   scoreFrame=requestAnimationFrame(frame);
 }
 function updateHud(){
@@ -59,8 +67,8 @@ function updateHud(){
   const countKey=JSON.stringify([game.board,game.specials,game.mode]);
   if(countKey!==boardCountKey){
     const counts=boardCounts(game);boardCountKey=countKey;
-    $('#board-word-count').textContent=counts.words;$('#word-swap-count').textContent=counts.wordSwaps;$('#combo-swap-count').textContent=counts.comboSwaps;$('#familiar-swap-count').textContent=counts.familiarSwaps;
-    $('#board-counts').setAttribute('aria-label',`${counts.wordSwaps} playable swaps, including ${counts.familiarSwaps} familiar-word swaps, ${counts.comboSwaps} combo swaps, ${counts.words} words currently formed. Tap for explanation.`);
+    $('#board-word-count').textContent=counts.words;$('#word-swap-count').textContent=counts.totalSwaps;$('#combo-swap-count').textContent=counts.comboSwaps;$('#familiar-swap-count').textContent=counts.familiarSwaps;
+    $('#board-counts').setAttribute('aria-label',`${counts.totalSwaps} playable swaps, including ${counts.familiarSwaps} familiar-word swaps, ${counts.comboSwaps} combo swaps, ${counts.words} words currently formed. Tap for explanation.`);
   }
   $('#treasure-coach').disabled=busy;
   $('#word-strip').querySelectorAll('button').forEach(button=>button.disabled=busy);$('#board-counts').disabled=busy;$('#board-counts').setAttribute('aria-busy',String(busy));
@@ -234,26 +242,32 @@ function chargeSpark(indices){
 }
 async function clearMatches(matches,chain,options={}){
   const chestBefore=treasureGuide(game);
-  const chargeBefore=game.charge,wasReady=game.charge>=5,result=applyClear(game,matches,chain,runRandom(game),options),points=result.points;
+  const chargeBefore=game.charge,wasReady=game.charge>=5,timing=revealTiming(stored.cascadeSpeed,chain),reveals=revealGroups(matches,stored.cascadeSpeed),revealStarted=performance.now();
+  // Let the player read their word while the worker prepares the falling tiles.
+  // Computation overlaps the existing reading beat instead of adding a pause.
+  const firstGroup=reveals[0]||[],firstIndices=new Set(firstGroup.length?firstGroup.flatMap(m=>m.indices):options.forced||[]);
+  $('#board').classList.add('reading-word');
+  document.querySelectorAll('[data-cell]').forEach(tile=>tile.classList.toggle('word-glow',firstIndices.has(Number(tile.dataset.cell))));
+  showMovePreview(firstGroup.map(m=>m.word).join(' + ')||options.label||'RUNE COMBO',chain===1?'YOUR WORD':`CASCADE ×${Math.min(5,chain)}`);
+  const result=await engine.run('clear',game,{matches,chain,options}),points=result.points;
   game=result.game;updateHud();
   const wave=wordWave(matches,chain,points,options.label||(options.forced?.length?'RUNE COMBO!':''));
   wave.effects=result.effects||[];lastRaid.push(wave);tone(game.charge>=5&&!wasReady?'fury':'match',chain);
-  updateWordStrip();const timing=revealTiming(stored.cascadeSpeed,chain);
+  updateWordStrip();
   clearTimeout(calloutTimer);$('#combo-callout').classList.remove('show');
   $('#warrior-quote').innerHTML=chain>1?'That’s a<br>chain reaction!':result.created.length?'A power rune!<br>Use it wisely.':'Make it<br>THUNDER!';
   message(`${matches.map(m=>m.word).join(' + ')||'Rune combo'} · +${points} points${result.created.length?' · POWER RUNE FORGED!':''}${result.collected?' · TREASURE LANDED!':''}`,'success');
   save();
   // Flow shows simultaneous words together, keeping the player's word first.
   // Reader remains a deliberate option for reading every crossing word in turn.
-  const reveals=revealGroups(matches,stored.cascadeSpeed);
   for(const [index,group] of reveals.entries()){
     const match=group[0],indices=new Set(group.flatMap(m=>m.indices));
     $('#board').classList.add('reading-word');
     document.querySelectorAll('[data-cell]').forEach(tile=>tile.classList.toggle('word-glow',indices.has(Number(tile.dataset.cell))));
     showMovePreview(group.map(m=>m.word).join(' + '),`${chain===1?(index===0?'YOUR WORD':'CROSSING WORD'):`CASCADE ×${wave.multiplier}`} · ${pointsText(group.length>1?wave.points:wave.words[index].points)}`,result.created.length?'POWER RUNE FORGED!':game.charge>=5&&!wasReady?'SMASH READY!':stored.cascadeSpeed==='read'?matchLocation(match,gridFor(game).columns):'');
-    await pause(timing.word);
+    await pause(index===0?Math.max(0,timing.word-(performance.now()-revealStarted)):timing.word);
   }
-  if(!matches.length){result.removed.forEach(i=>document.querySelector(`[data-cell="${i}"]`)?.classList.add('word-glow'));showMovePreview(options.label||'RUNE COMBO',`${pointsText(points)} · power runes clear these stones`);await pause(timing.word);}
+  if(!matches.length){result.removed.forEach(i=>document.querySelector(`[data-cell="${i}"]`)?.classList.add('word-glow'));showMovePreview(options.label||'RUNE COMBO',`${pointsText(points)} · power runes clear these stones`);await pause(Math.max(0,timing.word-(performance.now()-revealStarted)));}
   $('#board').classList.remove('reading-word');
   document.querySelectorAll('.word-glow').forEach(tile=>tile.classList.remove('word-glow'));
   result.removed.forEach(i=>document.querySelector(`[data-cell="${i}"]`)?.classList.add('word-glow'));
@@ -272,7 +286,7 @@ async function settle(matches,firstOptions={},openingWaves=[]){
     clearTimeout(calloutTimer);$('#combo-callout').classList.remove('show');
     showMovePreview('VIKING VIBES!','The earth shakes · fresh letters incoming · FREE');
     $('.board-frame').classList.add('viking-vibes');tone('smash');await pause(stored.cascadeSpeed==='read'?350:180);
-    game=refreshBoard(game,runRandom(game));$('.board-frame').classList.remove('viking-vibes');
+    game=await engine.run('refresh',game);$('.board-frame').classList.remove('viking-vibes');
     renderBoard(Array.from({length:gridFor(game).cells},(_,to)=>({to,distance:gridFor(game).rows,isNew:true})));updateHud();save();
     showMovePreview('FRESH RUNES!','Useful words restored · FREE');await pause(stored.cascadeSpeed==='read'?700:260);
   }
@@ -282,7 +296,7 @@ async function settle(matches,firstOptions={},openingWaves=[]){
     message(`${summary.words.map(entry=>entry.word).join(' + ')||'VIKING SMASH'} · ${pointsText(summary.points)}${summary.multiplier>1?` · ×${summary.multiplier} combo!`:''}`,'success');
   }
   if(goalComplete(game)&&finaleFor(game))await finishFinale();
-  busy=false;updateHud();paintSelection();save();checkResult();
+  busy=false;moveCheckpoint=null;updateHud();paintSelection();save();checkResult();
 }
 async function attemptSwap(a,b){
   if(busy||game.status!=='playing'||!adjacent(a,b,game))return;
@@ -290,7 +304,7 @@ async function attemptSwap(a,b){
   const move=analyzeSwap(game.board,a,b,game.specials,minimumWordLength(game));
   if(!move){selected=a;hinted=[];paintSelection();tone('bad');showMovePreview('NO WORD YET',`${game.board[a]} ↔ ${game.board[b]} · no ${minimumWordLength(game)}+ letter word`,'No move used · choose another neighbour');message('No move used. Try another neighbouring letter.');return;}
   const combo=comboEffect(game,a,b),next=swapGame(game,a,b),matches=directWordFirst(move.matches,a,b);
-  busy=true;selected=null;hinted=[];smashArmed=false;showMovePreview(`${game.board[a]} ↔ ${game.board[b]}`,`${matches.map(m=>m.word).join(' + ')||'POWER COMBO'} · watch these letters exchange`);updateHud();paintSelection();
+  moveCheckpoint=structuredClone(game);busy=true;selected=null;hinted=[];smashArmed=false;showMovePreview(`${game.board[a]} ↔ ${game.board[b]}`,`${matches.map(m=>m.word).join(' + ')||'POWER COMBO'} · watch these letters exchange`);updateHud();paintSelection();
   const first=document.querySelector(`[data-cell="${a}"]`),second=document.querySelector(`[data-cell="${b}"]`);
   const firstBox=first.getBoundingClientRect(),secondBox=second.getBoundingClientRect();
   first.style.transform=`translate(${secondBox.left-firstBox.left}px,${secondBox.top-firstBox.top}px)`;second.style.transform=`translate(${firstBox.left-secondBox.left}px,${firstBox.top-secondBox.top}px)`;first.classList.add('swapping');second.classList.add('swapping');tone();await pause(180);
@@ -298,21 +312,21 @@ async function attemptSwap(a,b){
 }
 function choose(index){
   if(busy||game.status!=='playing')return;
-  if(smashArmed){performSmash(index);return;}
+  if(smashArmed){performSmash(index).catch(recoverMove);return;}
   if(game.board[index]==='#'){selected=null;paintSelection();showTreasureHelp();return;}
   clearTimeout(calloutTimer);$('#combo-callout').classList.remove('show');
   if(selected===index){selected=null;hideMovePreview();paintSelection();return;}
-  if(selected!==null&&adjacent(selected,index,game)){attemptSwap(selected,index);return;}
+  if(selected!==null&&adjacent(selected,index,game)){attemptSwap(selected,index).catch(recoverMove);return;}
   selected=index;if(!hinted.includes(index)){hinted=[];const power=game.specials[index];showMovePreview(power?`${game.board[index]} · ${power==='blast'?'BLAST':'LINE'} RUNE`:`${game.board[index]} SELECTED`,power?`Use this letter in a word · clears ${power==='blast'?'the surrounding stones':power==='column'?'its whole column':'its whole row'}`:'Tap a touching letter to swap with it',power?'Or swap it with another charged rune':'Above, below, left or right · or swipe in that direction');}tone();paintSelection();if(planning&&!hinted.includes(index)){const preview=scoutPreview(game,index);showMovePreview(preview.title,preview.detail,preview.benefit);}message(hinted.length?'Now choose the other glowing stone to make the word shown above.':'Now choose a neighbour above, below, left or right.');
 }
 async function performSmash(index){
   if(busy||game.status!=='playing'||(game.charge<5&&game.smashes<1))return;
-  busy=true;smashArmed=false;selected=null;hinted=[];hideMovePreview();
+  moveCheckpoint=structuredClone(game);busy=true;smashArmed=false;selected=null;hinted=[];hideMovePreview();
   if(game.smashes>0)game.smashes--;else game.charge=0;
   const row=Math.floor(index/gridFor(game).columns),col=index%gridFor(game).columns,forced=Array.from({length:gridFor(game).cells},(_,i)=>i).filter(i=>Math.floor(i/gridFor(game).columns)===row||i%gridFor(game).columns===col);
-  const result=applyClear(game,[],1,runRandom(game),{forced,bonus:400,createSpecials:false});
+  const resultPending=engine.run('clear',game,{matches:[],chain:1,options:{forced,bonus:400,createSpecials:false}});
   const impact=document.querySelector(`[data-cell="${index}"]`).getBoundingClientRect(),overlay=$('#smash-overlay');overlay.style.setProperty('--strike-x',`${impact.left+impact.width/2}px`);overlay.style.setProperty('--strike-y',`${impact.top+impact.height/2}px`);
-  updateHud();paintSelection();$('#smash-overlay').classList.add('active');tone('smash');await pause(matchMedia('(prefers-reduced-motion: reduce)').matches?100:480);
+  updateHud();paintSelection();$('#smash-overlay').classList.add('active');tone('smash');const [result]=await Promise.all([resultPending,pause(matchMedia('(prefers-reduced-motion: reduce)').matches?100:480)]);
   $('.board-frame').classList.add('impact');result.removed.forEach(i=>document.querySelector(`[data-cell="${i}"]`).classList.add('word-glow'));await pause(100);
   result.removed.forEach(i=>document.querySelector(`[data-cell="${i}"]`).classList.add('shattering'));particles(result.removed);smashImpact(index);game=result.game;callout('VIKING SMASH!',`+${result.points} · ROW + COLUMN`);save();await pause(240);
   renderBoard(result.drops);await pause(320);$('#smash-overlay').classList.remove('active');$('.board-frame').classList.remove('impact');message('Skadi smashed a row AND column! Ice cracks and treasure falls. No move used.','success');await settle(wordsFor(game),{},[wordWave([],1,result.points,'VIKING SMASH')]);
@@ -539,7 +553,7 @@ $('#chapter-picker').addEventListener('change',()=>{if(busy)return;viewedChapter
 $('#previous-region').addEventListener('click',()=>{if(busy)return;viewedChapter=chapterFor(mapFirst).number-1;mapUI();});
 $('#next-region').addEventListener('click',()=>{if(busy)return;viewedChapter=chapterFor(mapFirst).number+1;mapUI();});
 $('#board').addEventListener('pointerdown',e=>{const tile=e.target.closest('[data-cell]');if(tile&&e.isPrimary!==false&&(!e.button||e.pointerType!=='mouse')&&!busy){e.preventDefault();pointerStart={index:Number(tile.dataset.cell),x:e.clientX,y:e.clientY,id:e.pointerId,threshold:Math.max(10,Math.min(18,tile.getBoundingClientRect().width*.25))};tile.setPointerCapture?.(e.pointerId);}});
-window.addEventListener('pointerup',e=>{if(!pointerStart||e.pointerId!==pointerStart.id)return;const start=pointerStart;pointerStart=null;const end=swipeTarget(start.index,e.clientX-start.x,e.clientY-start.y,game,start.threshold);if(end===start.index)choose(start.index);else if(end!==null&&!smashArmed)attemptSwap(start.index,end);else if(end===null)showMovePreview('SWIPE STRAIGHT TO SWAP','Use left, right, up or down','No move used · you can also tap two touching letters');});
+window.addEventListener('pointerup',e=>{if(!pointerStart||e.pointerId!==pointerStart.id)return;const start=pointerStart;pointerStart=null;const end=swipeTarget(start.index,e.clientX-start.x,e.clientY-start.y,game,start.threshold);if(end===start.index)choose(start.index);else if(end!==null&&!smashArmed)attemptSwap(start.index,end).catch(recoverMove);else if(end===null)showMovePreview('SWIPE STRAIGHT TO SWAP','Use left, right, up or down','No move used · you can also tap two touching letters');});
 window.addEventListener('pointercancel',()=>pointerStart=null);window.addEventListener('blur',()=>pointerStart=null);
 $('#board').addEventListener('click',e=>{if(e.detail===0&&e.target.closest('[data-cell]'))choose(Number(e.target.closest('[data-cell]').dataset.cell));});
 $('#board').addEventListener('keydown',e=>{const tile=e.target.closest('[data-cell]');if(!tile)return;const index=Number(tile.dataset.cell);let next=index;
@@ -547,7 +561,13 @@ $('#board').addEventListener('keydown',e=>{const tile=e.target.closest('[data-ce
   e.preventDefault();focusIndex=next;document.querySelectorAll('[data-cell]').forEach((t,i)=>t.tabIndex=i===next?0:-1);document.querySelector(`[data-cell="${next}"]`).focus();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]')){selected=null;hinted=[];smashArmed=false;hideMovePreview();paintSelection();updateHud();}});
 $('#hint-button').addEventListener('click',()=>{if(busy||!game.hints)return;const move=bestMove(game);if(!move){message('Try Whirlwind for fresh stones.');return;}game.hints--;selected=null;updateHud();showHint(move);save();});
-$('#shuffle-button').addEventListener('click',async()=>{if(busy||!game.shuffles)return;busy=true;game.shuffles--;selected=null;hinted=[];hideMovePreview();game=refreshBoard(game,runRandom(game));updateHud();renderBoard(Array.from({length:gridFor(game).cells},(_,to)=>({to,distance:gridFor(game).rows,isNew:true})));tone('match');save();await pause(550);busy=false;paintSelection();updateHud();message('WHIRLWIND! Fresh stones. No move lost.','success');});
+async function performShuffle(){
+  if(busy||!game.shuffles)return;moveCheckpoint=structuredClone(game);busy=true;game.shuffles--;selected=null;hinted=[];hideMovePreview();updateHud();paintSelection();
+  showMovePreview('WHIRLWIND!','Fresh letters incoming · no move used');game=await engine.run('refresh',game);updateHud();
+  renderBoard(Array.from({length:gridFor(game).cells},(_,to)=>({to,distance:gridFor(game).rows,isNew:true})));tone('match');await pause(550);
+  busy=false;moveCheckpoint=null;paintSelection();updateHud();save();message('WHIRLWIND! Fresh stones. No move lost.','success');
+}
+$('#shuffle-button').addEventListener('click',()=>performShuffle().catch(recoverMove));
 $('#smash-button').addEventListener('click',()=>{if(busy)return;smashArmed=!smashArmed;selected=null;hinted=[];hideMovePreview();paintSelection();updateHud();message(smashArmed?'VIKING FURY! Pick a stone — Skadi will smash its row and column.':'Smash cancelled. Keep raiding.');});
 $('#play-button').addEventListener('click',()=>{if(prepareJourney(profile()).pending)sailAndPlay();else playLevel();});$('#trail-nodes').addEventListener('click',e=>{const node=e.target.closest('[data-level]');if(!node||node.disabled)return;const level=Number(node.dataset.level);if(level>profile().unlocked)showRune();else playLevel(level);});
 $('#welcome-play').addEventListener('click',()=>{if(prepareJourney(profile()).pending)sailAndPlay();else playLevel(Number($('#welcome-play').dataset.level));});
