@@ -2,7 +2,8 @@ import {regionRuleFor,REGION_RULES} from './region-rules.js';
 import {startGameUpdates} from './app-updates.js';
 import {createEngineClient} from './engine-client.js';
 import {swipeTarget,swapDirection} from './swap-input.js';
-import {scoutOptions,scoutPreview} from './move-guidance.js';
+import {scoutOptions,prospectiveWord} from './move-guidance.js';
+import {questPresentation} from './quest-presentation.js';
 import {stoneTier,STONE_TIERS} from './stone-values.js';
 import {createBackup,readBackup,backupSummary,restoreBackup,undoRestore,BACKUP_LIMIT} from './save-backup.js';
 import { WORDS,RIDDLES } from './words.js';
@@ -34,10 +35,11 @@ let viewedChapter=null,particleTimer,scoreFrame=0,scoreTarget=null;
 let arrivalPlayLevel=null;
 let lastRaid=[],recapLevel=null,planning=stored.scout!==false,finaleKey='',boardCountKey='';
 let moveCheckpoint=null;
+let previewNeighbour=null,dragPreview=null;
 const trailLocations=[[42,84],[70,77],[61,62],[31,54],[39,37],[70,28],[49,9]];
 function save(){const p=profile(),savedGame=busy&&moveCheckpoint?moveCheckpoint:game;if(savedGame.daily){p.expeditions??={};p.expeditions.run=savedGame;}else p.run=savedGame;try{localStorage.setItem(KEY,JSON.stringify(stored));storageOK=true;}catch{storageOK=false;}$('#save-status').textContent=storageOK?practice?'◆ Practice saved separately · main adventure safe':'◆ Adventure saved on this device':'◆ Progress lasts for this visit · storage unavailable';}
 function recoverMove(){
-  if(moveCheckpoint)game=moveCheckpoint;moveCheckpoint=null;busy=false;selected=null;hinted=[];smashArmed=false;
+  if(moveCheckpoint)game=moveCheckpoint;moveCheckpoint=null;busy=false;selected=null;hinted=[];smashArmed=false;previewNeighbour=null;dragPreview=null;
   $('#board').classList.remove('reading-word');$('.board-frame').classList.remove('impact','viking-vibes');$('#smash-overlay').classList.remove('active');
   resetRecap();renderBoard();updateHud();save();showMovePreview('TRY THAT MOVE AGAIN','Your board and move were kept');
 }
@@ -74,14 +76,16 @@ function updateHud(){
   $('#word-strip').querySelectorAll('button').forEach(button=>button.disabled=busy);$('#board-counts').disabled=busy;$('#board-counts').setAttribute('aria-busy',String(busy));
   $('#board').setAttribute('aria-label',`Rune stones. Swap neighbouring letters to make words of ${minimumWordLength(game)} or more letters across or down.`);
   paintScore(game.score);$('#target').textContent=game.target.toLocaleString();$('#moves').textContent=game.moves;
-  $('#goal-label').textContent='QUEST PROGRESS';
+  const quest=questPresentation(game);$('#quest-headline').textContent=quest.headline;$('#quest-instruction').textContent=quest.instruction;
+  $('#objective-list').hidden=!quest.mixed;$('#score-summary').disabled=busy;$('#score-summary').setAttribute('aria-label',`Score ${game.score.toLocaleString()}. View optional mastery stars.`);
+  $('#goal-label').textContent='OPTIONAL STARS ↗';
   $('#objective-list').innerHTML=game.objectives.map(goal=>`<div class="quest-goal ${objectiveValue(game,goal)>=goal.goal?'done':''}"><span>${{score:'★',ice:'❄',runes:'ᚱ',relics:'◆',long:'ABC',words:'ABC',forge:'ᛟ',powers:'✹',combos:'↔',regional:regionRuleFor(game.level).icon}[goal.kind]}</span><div><b>${objectiveLabel(goal,game)}</b><small>${Math.min(goal.goal,objectiveValue(game,goal))} / ${goal.goal}</small></div>${objectiveValue(game,goal)>=goal.goal?'<strong>✓</strong>':''}</div>`).join('');
   $('#target').parentElement.hidden=!game.objectives.some(goal=>goal.kind==='score');
   $('#quest-title').textContent=game.daily?game.daily.title:levelDefinition(game.level).title;
   $('#level-title').textContent=game.daily?'DAILY EXPEDITION':`LEVEL ${game.level}`;$('#level-number').textContent=game.daily?'ᛟ':game.level;
   $('#level-world').textContent=`${minimumWordLength(game)}+ LETTER WORDS · ${game.daily?game.daily.date:chapterFor(game.level).name.toUpperCase()}`;
-  const progress=objectivePercent(game);$('#score-progress').style.width=progress+'%';
-  document.querySelectorAll('.score-track>span').forEach((star,i)=>star.classList.toggle('lit',earnedStars(game)>i));
+  const progress=objectivePercent(game);$('#score-progress').style.width=progress+'%';$('#quest-progress').setAttribute('aria-valuenow',String(Math.round(progress)));
+  document.querySelectorAll('.mastery-stars>span').forEach((star,i)=>star.classList.toggle('lit',earnedStars(game)>i));
   $('#mastery-button').textContent=`★ ${earnedStars(game)} / 3 · GOALS`;
   $('#forge-button').textContent=game.forgeDirection==='column'?'FORGE ↕':'FORGE ↔';
   $('#forge-button').disabled=busy;$('#plan-button').disabled=busy;
@@ -150,7 +154,31 @@ function paintSelection(){
   document.querySelectorAll('[data-cell]').forEach((tile,i)=>{const option=options.find(o=>o.index===i);tile.classList.toggle('selected',selected===i);tile.classList.toggle('swap-neighbour',selected!==null&&adjacent(selected,i,game)&&game.board[i]!=='#'&&!busy);tile.classList.toggle('hinted',hinted.includes(i));tile.dataset.hintArrow=hinted.includes(i)?swapDirection(i,hinted.find(other=>other!==i),game)?.arrow||'':'';tile.classList.toggle('smash-target',smashArmed);tile.classList.toggle('word-option',!!option&&!option.power);tile.classList.toggle('forge-option',!!option?.power);tile.dataset.forge=option?.power?option.label:'';tile.dataset.scoutBaseLabel??=tile.getAttribute('aria-label');const explanation=option?`${option.instruction}${option.words.length?' to make '+option.words.join(' and '):' to combine power runes'}`:'';tile.setAttribute('aria-label',tile.dataset.scoutBaseLabel+(explanation?'; '+explanation:''));if(explanation)tile.title=explanation;else tile.removeAttribute('title');tile.setAttribute('aria-pressed',String(selected===i));tile.disabled=busy||game.status!=='playing';});
   // Scout uses the permanent feedback area, so switching it on never resizes the board.
   $('#plan-note').hidden=true;
+  let pair=dragPreview;
+  if(!pair&&selected===null&&hinted.length===2)pair={a:hinted[0],b:hinted[1]};
+  if(!pair&&selected!==null&&options.length&&previewNeighbour!==-1){const preferred=options.find(o=>o.index===previewNeighbour)||options.find(o=>hinted.includes(o.index))||options.find(o=>o.advancesQuest)||options[0];previewNeighbour=preferred.index;pair={a:selected,b:preferred.index};}
+  const preview=!busy&&game.status==='playing'&&pair?prospectiveWord(game,pair.a,pair.b):null;
+  drawWordPreview(preview);
+  const choices=$('#swap-choices');choices.hidden=busy||options.length<2;
+  choices.innerHTML=choices.hidden?'':options.map(option=>`<button data-preview-neighbour="${option.index}" aria-pressed="${preview?.b===option.index}">${escapeText(option.combo?'POWER':option.words.join(' + '))} ${option.arrow}</button>`).join('');
+  if(preview)showMovePreview(`PREVIEW · ${preview.title}`,`Swap ${game.board[preview.a]} ${swapDirection(preview.a,preview.b,game).arrow} ${game.board[preview.b]} · tap the neighbour or swipe to play`,preview.benefit);
 }
+function drawWordPreview(preview){
+  const layer=$('#word-paths');layer.replaceChildren();
+  document.querySelectorAll('#board .preview-letter').forEach(el=>el.remove());
+  document.querySelectorAll('#board [data-cell]').forEach(tile=>{tile.classList.remove('preview-changed','preview-power-target');delete tile.dataset.previewTo;});
+  if(!preview)return;
+  const origin=layer.getBoundingClientRect();
+  for(const path of preview.paths){
+    const first=document.querySelector(`[data-cell="${path.indices[0]}"]`).getBoundingClientRect(),last=document.querySelector(`[data-cell="${path.indices.at(-1)}"]`).getBoundingClientRect(),outline=document.createElement('i');
+    outline.className='word-path';outline.dataset.direction=path.direction;outline.style.cssText=`left:${first.left-origin.left-3}px;top:${first.top-origin.top-3}px;width:${last.right-first.left+6}px;height:${last.bottom-first.top+6}px`;layer.append(outline);
+  }
+  for(const {index,to} of preview.replacements){const tile=document.querySelector(`[data-cell="${index}"]`),letter=document.createElement('span');tile.classList.add('preview-changed');tile.dataset.previewTo=to;letter.className='preview-letter';letter.textContent=to;letter.setAttribute('aria-hidden','true');tile.append(letter);tile.setAttribute('aria-label',tile.getAttribute('aria-label')+`; preview ${to} after swap`);}
+  for(const index of preview.powerCells)document.querySelector(`[data-cell="${index}"]`)?.classList.add('preview-power-target');
+}
+$('#swap-choices').addEventListener('click',event=>{const choice=event.target.closest('[data-preview-neighbour]');if(!choice||busy||selected===null)return;previewNeighbour=Number(choice.dataset.previewNeighbour);paintSelection();});
+$('#board').addEventListener('focusin',event=>{const tile=event.target.closest('[data-cell]');if(!tile||busy||selected===null)return;const next=Number(tile.dataset.cell);if(adjacent(selected,next,game)&&analyzeSwap(game.board,selected,next,game.specials,minimumWordLength(game))){previewNeighbour=next;paintSelection();}});
+window.addEventListener('resize',()=>{if(!busy)paintSelection();});
 
 function mapUI(){
   const p=profile(),nav=prepareJourney(p),currentChapter=chapterFor(p.unlocked);
@@ -302,7 +330,7 @@ async function attemptSwap(a,b){
   if(busy||game.status!=='playing'||!adjacent(a,b,game))return;
   if(game.board[a]==='#'||game.board[b]==='#'){selected=null;paintSelection();showTreasureHelp();return;}
   const move=analyzeSwap(game.board,a,b,game.specials,minimumWordLength(game));
-  if(!move){selected=a;hinted=[];paintSelection();tone('bad');showMovePreview('NO WORD YET',`${game.board[a]} ↔ ${game.board[b]} · no ${minimumWordLength(game)}+ letter word`,'No move used · choose another neighbour');message('No move used. Try another neighbouring letter.');return;}
+  if(!move){selected=a;previewNeighbour=-1;hinted=[];paintSelection();tone('bad');showMovePreview('NO WORD YET',`${game.board[a]} ↔ ${game.board[b]} · no ${minimumWordLength(game)}+ letter word`,'No move used · choose another neighbour');message('No move used. Try another neighbouring letter.');return;}
   const combo=comboEffect(game,a,b),next=swapGame(game,a,b),matches=directWordFirst(move.matches,a,b);
   moveCheckpoint=structuredClone(game);busy=true;selected=null;hinted=[];smashArmed=false;showMovePreview(`${game.board[a]} ↔ ${game.board[b]}`,`${matches.map(m=>m.word).join(' + ')||'POWER COMBO'} · watch these letters exchange`);updateHud();paintSelection();
   const first=document.querySelector(`[data-cell="${a}"]`),second=document.querySelector(`[data-cell="${b}"]`);
@@ -317,7 +345,7 @@ function choose(index){
   clearTimeout(calloutTimer);$('#combo-callout').classList.remove('show');
   if(selected===index){selected=null;hideMovePreview();paintSelection();return;}
   if(selected!==null&&adjacent(selected,index,game)){attemptSwap(selected,index).catch(recoverMove);return;}
-  selected=index;if(!hinted.includes(index)){hinted=[];const power=game.specials[index];showMovePreview(power?`${game.board[index]} · ${power==='blast'?'BLAST':'LINE'} RUNE`:`${game.board[index]} SELECTED`,power?`Use this letter in a word · clears ${power==='blast'?'the surrounding stones':power==='column'?'its whole column':'its whole row'}`:'Tap a touching letter to swap with it',power?'Or swap it with another charged rune':'Above, below, left or right · or swipe in that direction');}tone();paintSelection();if(planning&&!hinted.includes(index)){const preview=scoutPreview(game,index);showMovePreview(preview.title,preview.detail,preview.benefit);}message(hinted.length?'Now choose the other glowing stone to make the word shown above.':'Now choose a neighbour above, below, left or right.');
+  selected=index;previewNeighbour=null;if(!hinted.includes(index)){hinted=[];const power=game.specials[index];showMovePreview(power?`${game.board[index]} · ${power==='blast'?'BLAST':'LINE'} RUNE`:`${game.board[index]} SELECTED`,power?`Use this letter in a word · clears ${power==='blast'?'the surrounding stones':power==='column'?'its whole column':'its whole row'}`:'Tap a touching letter to swap with it',power?'Or swap it with another charged rune':'Above, below, left or right · or swipe in that direction');}tone();paintSelection();message(hinted.length?'Now choose the other glowing stone to make the word shown above.':'Now choose a neighbour above, below, left or right.');
 }
 async function performSmash(index){
   if(busy||game.status!=='playing'||(game.charge<5&&game.smashes<1))return;
@@ -432,7 +460,7 @@ $('#word-form').addEventListener('submit',event=>{event.preventDefault();showWor
 $('#word-back').addEventListener('click',()=>{wordRequest++;if(wordReturn)dialog('#'+wordReturn);else $('#word-dialog').close();});
 $('#wordbook-button').addEventListener('click',()=>{if(busy)return;wordReturn=null;$('#word-name').textContent='YOUR WORD EXPLORER';$('#word-meaning').textContent='Explore everyday words and thousands of offline definitions.';$('#word-source').textContent='';$('#word-values').textContent='';dialog('#word-dialog');});
 $('#mastery-button').addEventListener('click',showMastery);
-$('#plan-button').addEventListener('click',()=>{if(busy)return;planning=!planning;stored.scout=planning;save();$('#tools-dialog').close();updateHud();paintSelection();if(planning&&selected!==null){const preview=scoutPreview(game,selected);showMovePreview(preview.title,preview.detail,preview.benefit);}else showMovePreview(planning?'SCOUT ON':'SCOUT OFF',planning?'Pick a stone · preview a familiar word':'Find your next word your way','Your choice is saved · no hint or move used');});
+$('#plan-button').addEventListener('click',()=>{if(busy)return;planning=!planning;stored.scout=planning;save();$('#tools-dialog').close();updateHud();showMovePreview(planning?'SCOUT ON':'SCOUT OFF',planning?'Pick a stone · preview a familiar word':'Find your next word your way','Your choice is saved · no hint or move used');paintSelection();});
 $('#forge-button').addEventListener('click',()=>{if(busy)return;game.forgeDirection=game.forgeDirection==='column'?'row':'column';updateHud();paintSelection();save();message(`Your next ${powerThresholds(game).line}-letter word forges a ${game.forgeDirection} rune. ${powerThresholds(game).blast} letters forge a blast.`);});
 $('#result-reward-preview').addEventListener('click',()=>{const reward=nextReward(profile());if(reward.outfit)showWardrobe(reward.outfit.id);else showLongship();});
 $('#next-reward-button').addEventListener('click',()=>{const reward=nextReward(profile());if(reward.outfit)showWardrobe(reward.outfit.id);else showLongship();});
@@ -553,8 +581,13 @@ $('#chapter-picker').addEventListener('change',()=>{if(busy)return;viewedChapter
 $('#previous-region').addEventListener('click',()=>{if(busy)return;viewedChapter=chapterFor(mapFirst).number-1;mapUI();});
 $('#next-region').addEventListener('click',()=>{if(busy)return;viewedChapter=chapterFor(mapFirst).number+1;mapUI();});
 $('#board').addEventListener('pointerdown',e=>{const tile=e.target.closest('[data-cell]');if(tile&&e.isPrimary!==false&&(!e.button||e.pointerType!=='mouse')&&!busy){e.preventDefault();pointerStart={index:Number(tile.dataset.cell),x:e.clientX,y:e.clientY,id:e.pointerId,threshold:Math.max(10,Math.min(18,tile.getBoundingClientRect().width*.25))};tile.setPointerCapture?.(e.pointerId);}});
-window.addEventListener('pointerup',e=>{if(!pointerStart||e.pointerId!==pointerStart.id)return;const start=pointerStart;pointerStart=null;const end=swipeTarget(start.index,e.clientX-start.x,e.clientY-start.y,game,start.threshold);if(end===start.index)choose(start.index);else if(end!==null&&!smashArmed)attemptSwap(start.index,end).catch(recoverMove);else if(end===null)showMovePreview('SWIPE STRAIGHT TO SWAP','Use left, right, up or down','No move used · you can also tap two touching letters');});
-window.addEventListener('pointercancel',()=>pointerStart=null);window.addEventListener('blur',()=>pointerStart=null);
+window.addEventListener('pointermove',event=>{
+  if(!pointerStart||busy||smashArmed||event.pointerId!==pointerStart.id)return;
+  const next=swipeTarget(pointerStart.index,event.clientX-pointerStart.x,event.clientY-pointerStart.y,game,pointerStart.threshold);
+  const pair=next!==null&&next!==pointerStart.index?{a:pointerStart.index,b:next}:null;
+  if(pair?.b===dragPreview?.b&&pair?.a===dragPreview?.a)return;dragPreview=pair;paintSelection();
+});window.addEventListener('pointerup',e=>{if(!pointerStart||e.pointerId!==pointerStart.id)return;const start=pointerStart;pointerStart=null;dragPreview=null;const end=swipeTarget(start.index,e.clientX-start.x,e.clientY-start.y,game,start.threshold);if(end===start.index)choose(start.index);else if(end!==null&&!smashArmed)attemptSwap(start.index,end).catch(recoverMove);else if(end===null){previewNeighbour=-1;paintSelection();showMovePreview('SWIPE STRAIGHT TO SWAP','Use left, right, up or down','No move used · you can also tap two touching letters');}});
+window.addEventListener('pointercancel',()=>{pointerStart=null;dragPreview=null;paintSelection();});window.addEventListener('blur',()=>{pointerStart=null;dragPreview=null;paintSelection();});
 $('#board').addEventListener('click',e=>{if(e.detail===0&&e.target.closest('[data-cell]'))choose(Number(e.target.closest('[data-cell]').dataset.cell));});
 $('#board').addEventListener('keydown',e=>{const tile=e.target.closest('[data-cell]');if(!tile)return;const index=Number(tile.dataset.cell);let next=index;
   if(e.key==='ArrowLeft')next=index%gridFor(game).columns?index-1:index;else if(e.key==='ArrowRight')next=index%gridFor(game).columns<gridFor(game).columns-1?index+1:index;else if(e.key==='ArrowUp')next=Math.max(0,index-gridFor(game).columns);else if(e.key==='ArrowDown')next=Math.min(gridFor(game).cells-1,index+gridFor(game).columns);else if(e.key===' '||e.key==='Enter'){e.preventDefault();choose(index);return;}else return;
@@ -627,3 +660,5 @@ $('#practice-note').hidden=!practice;$('#practice-return').hidden=!practice;$('#
 let reloadView;try{reloadView=JSON.parse(sessionStorage.getItem('vocabviking-reload-view'));sessionStorage.removeItem('vocabviking-reload-view');}catch{}
 if(reloadView?.screen==='play'){if(/^\d{4}-\d{2}-\d{2}$/.test(reloadView.daily||''))startExpedition(reloadView.daily);else playLevel(game.level);}
 else if(reloadView?.screen==='map')showMap();else showWelcome();
+
+$('#score-summary').addEventListener('click',showMastery);

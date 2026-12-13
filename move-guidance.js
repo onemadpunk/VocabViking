@@ -1,5 +1,5 @@
 import {GUIDE_WORDS} from './familiar-words.js';
-import {adjacent,analyzeSwap,gridFor,minimumWordLength,powerForWord,swapGame} from './gameplay.js';
+import {adjacent,analyzeSwap,gridFor,minimumWordLength,powerForWord,swapGame,moveAdvancesQuest,treasureImpact,smashSetup} from './gameplay.js';
 import {comboEffect} from './achievements.js';
 import {directWordFirst} from './word-feedback.js';
 import {swapDirection} from './swap-input.js';
@@ -30,7 +30,7 @@ export function scoutOptions(game,index){
       if(powerKind)effects.push(powerKind==='fury'?'Fills your Smash meter':powerKind==='blast'?'Forges a blast rune':`Forges a ${game.forgeDirection==='column'?'column':'row'} rune`);
     }
     const {word:direction,arrow}=swapDirection(index,next,game);
-    options.push({index:next,words,allWords:matches.map(m=>m.word),combo:!!combo,power:!!combo||!!powerKind||!!triggers.length,powerKind,triggers,label,effect:effects.join(' · '),direction,arrow,
+    options.push({index:next,words,allWords:matches.map(m=>m.word),advancesQuest:moveAdvancesQuest(game,move),combo:!!combo,power:!!combo||!!powerKind||!!triggers.length,powerKind,triggers,label,effect:effects.join(' · '),direction,arrow,
       instruction:`Swap ${game.board[index]} with ${game.board[next]} ${direction}`});
   }
   return options;
@@ -45,4 +45,16 @@ export function scoutPreview(game,index){
       benefit:[option.effect,others.length?`Also makes ${others.join(' + ')}`:''].filter(Boolean).join(' · ')||'Tap the glowing neighbour to make it'};
   }
   return {title:options.map(o=>`${o.combo?'COMBO':o.words.join(' + ')} ${o.arrow}`).join(' · '),detail:'Arrows show which neighbour to swap',benefit:'Teal: familiar words · gold: powers'};
+}
+
+// A visual-only prediction. Cell indices and the live letters never change.
+export function prospectiveWord(game,a,b){
+  const move=analyzeSwap(game.board,a,b,game.specials,minimumWordLength(game));if(!move)return null;
+  const matches=directWordFirst(move.matches,a,b),combo=comboEffect(game,a,b),board=swapGame(game,a,b).board;
+  const paths=matches.map(match=>({word:match.word,indices:[...match.indices],direction:match.direction}));
+  const advances=moveAdvancesQuest(game,move);
+  let benefit=advances?'Advances your quest':'Adds points and charges Smash';
+  if(game.board.includes('#')){const impact=treasureImpact(game,move);if(impact.landed)benefit='Delivers the chest!';else if(impact.rowsDropped)benefit=`Drops the chest ${impact.rowsDropped} row${impact.rowsDropped===1?'':'s'}`;}
+  if(!advances&&smashSetup(game))benefit=`Charges Smash · ${Math.max(0,5-game.charge-matches.length)} more words after this`;
+  return {a,b,words:matches.map(m=>m.word),paths,replacements:[a,b].filter(i=>game.board[i]!==board[i]).map(index=>({index,from:game.board[index],to:board[index]})),powerCells:combo?.forced||[],title:combo?.label||matches.map(m=>m.word).join(' + '),benefit};
 }

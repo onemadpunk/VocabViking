@@ -6,9 +6,11 @@ import {letterClumps} from '../letter-quality.js';
 import {playProofAction} from '../campaign-proof.js';
 import {seededRandom} from '../campaign.js';
 const spread=process.argv.includes('--spread'),levels=spread?[1,4,7,14,22,35,49,70,98,126,154,182,200]:Array.from({length:10},(_,i)=>i+1);
+const output=process.argv.find(arg=>arg.startsWith('--output='))?.slice(9)||(spread?'player-choices-v28-spread':'player-choices-v28-early');
+if(!/^[a-zA-Z0-9_-]+$/.test(output))throw Error('Output must be an audit basename');
 const report={description:`Independent choices without reading the recorded route. Two policies on ${spread?'13 early, middle and final quests':'the first ten levels'}, three modes, both board sizes. Local simulation, not a human playtest.`,runs:[],errors:[]};
 for(const layout of ['compact','classic'])for(const mode of ['gentle','family','challenge'])for(const policy of ['familiar-choice','visible-goal']){
-  const row={layout,mode,policy,wins:0,losses:0,swaps:0,refreshes:0,clumpedBoards:0,settledBoards:0,minFamiliar:Infinity,maxWaves:0,levels:[]};
+  const row={layout,mode,policy,wins:0,losses:0,swaps:0,refreshes:0,recoveryReasons:{formed:0,noFamiliar:0,noObjectiveMove:0},recoverySamples:[],clumpedBoards:0,settledBoards:0,minFamiliar:Infinity,maxWaves:0,levels:[]};
   for(const level of levels){
     let g=newGame(level,mode,layout),vibes=0,actions=0;const seed=g.campaignRandom.seed,rng=seededRandom(level*319+mode.length*73+layout.length*11);
     try{
@@ -23,12 +25,13 @@ for(const layout of ['compact','classic'])for(const mode of ['gentle','family','
         }else{
           const move=policy==='visible-goal'?bestMove(g):moves[Math.floor(rng()*moves.length)];action=[0,move.a,move.b];
         }
-        const result=playProofAction(g,action);g=result.game;vibes+=result.vibes;row.maxWaves=Math.max(row.maxWaves,result.waves);
+        const result=playProofAction(g,action,{inspectRecovery:true});g=result.game;vibes+=result.vibes;row.maxWaves=Math.max(row.maxWaves,result.waves);
+        if(result.recovery){const sample=result.recovery,familiar=findMoves(sample.board,Infinity,{},minimumWordLength(sample)).filter(m=>m.matches.some(w=>GUIDE_WORDS.has(w.word))).length;row.recoveryReasons[sample.formed?'formed':!familiar?'noFamiliar':'noObjectiveMove']++;if(row.recoverySamples.length<10)row.recoverySamples.push({...sample,familiar});}
       }
       row[g.status==='won'?'wins':'losses']++;row.swaps+=g.stats.movesUsed;row.refreshes+=vibes;row.levels.push({level,seed,status:g.status,movesUsed:g.stats.movesUsed,movesLeft:g.moves,progress:Math.round(objectivePercent(g)),refreshes:vibes});
     }catch(error){report.errors.push({layout,mode,policy,level,error:error.message});}
   }
   report.runs.push(row);console.log(`${layout} ${mode} ${policy}: ${row.wins}/${levels.length} wins, ${row.refreshes} refreshes in ${row.swaps} swaps`);
 }
-await writeFile(new URL(`../audits/${spread?'player-choices-v27-spread':'player-choices-v25'}.json`,import.meta.url),JSON.stringify(report,null,2)+'\n');
+await writeFile(new URL(`../audits/${output}.json`,import.meta.url),JSON.stringify(report,null,2)+'\n');
 if(report.errors.length){console.error(report.errors);process.exitCode=1;}

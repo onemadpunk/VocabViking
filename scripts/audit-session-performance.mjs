@@ -35,7 +35,9 @@ for(let round=1;round<=2;round++){
   }
 }
 const report={description:'Two passes through 72 representative recorded winning routes, including early, middle and final quests. Actual engine with counters and hints before every action. Timings are local Node CPU work, exclude animation waits and DOM rendering, and do not establish Android performance or human difficulty.',node:process.version,platform:process.platform,levels,quests,actions,elapsedMs:Math.round(performance.now()-started),timings:Object.fromEntries(Object.entries(timings).map(([key,values])=>[key,summary(values)])),gcAvailable:!!global.gc,heap,slowActions:slowActions.sort((a,b)=>b.ms-a.ms),errors};
-const name=baseline?'session-performance-v25-baseline.json':'session-performance.json';
+const output=process.argv.find(arg=>arg.startsWith('--output='))?.slice(9);
+if(output&&!/^[a-zA-Z0-9_-]+$/.test(output))throw Error('Output must be an audit basename');
+const name=output?`${output}.json`:baseline?'session-performance-v25-baseline.json':'session-performance.json';
 await writeFile(new URL(`../audits/${name}`,import.meta.url),JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify({quests,actions,timings:report.timings,errors}));
 if(errors.length)process.exitCode=1;

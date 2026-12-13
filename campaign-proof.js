@@ -1,11 +1,11 @@
-import {newGame,analyzeSwap,swapGame,applyClear,wordsFor,needsVikingVibes,refreshBoard,goalComplete,gridFor,canMakeQuestProgress} from './gameplay.js';
+import {newGame,analyzeSwap,swapGame,applyClear,wordsFor,needsVikingVibes,refreshBoard,goalComplete,gridFor,canMakeQuestProgress,objectiveValue} from './gameplay.js';
 import {comboEffect,runStats} from './achievements.js';
 import {runRandom} from './expedition.js';
 import {directWordFirst} from './word-feedback.js';
 
 export function proofStart(level,mode,layout,seed){const g=newGame(level,mode,layout);if(seed!==undefined)g.campaignRandom={seed,rngState:seed};return g;}
 export function stateFingerprint(game){let h=2166136261;for(const c of JSON.stringify([game.board,game.objectives,game.progress,game.region,game.ice,game.runes,game.specials,game.score,game.moves,game.charge,game.shuffles,game.stats,game.campaignRandom]))h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return h.toString(16);}
-export function playProofAction(source,action){
+export function playProofAction(source,action,{inspectRecovery=false}={}){
   let g=structuredClone(source);if(g.status!=='playing'||g.moves<=0||goalComplete(g))throw Error('Action after quest finished');
   const [kind,a,b]=action,{columns,cells}=gridFor(g);let matches=[],options={},waves=0,vibes=0;
   if(kind===0){
@@ -20,10 +20,11 @@ export function playProofAction(source,action){
   }else if(kind===2){if(g.shuffles<=0)throw Error('Shuffle not available');g.shuffles--;g=refreshBoard(g,runRandom(g));}
   else throw Error('Unknown action');
   let chain=1;while((matches.length||options.forced?.length)&&chain<=8){g=applyClear(g,matches,chain,runRandom(g),options).game;options={};matches=wordsFor(g);chain++;waves++;}
-  if(needsVikingVibes(g)){g=refreshBoard(g,runRandom(g));vibes++;}
+  let recovery=null;
+  if(needsVikingVibes(g)){if(inspectRecovery)recovery={board:[...g.board],mode:g.mode,level:g.level,layout:g.layout,charge:g.charge,moves:g.moves,goals:g.objectives.filter(goal=>goal.goal>objectiveValue(g,goal)).map(goal=>goal.kind),formed:wordsFor(g).length};g=refreshBoard(g,runRandom(g));vibes++;}
   if(goalComplete(g))g.status='won';else if(g.moves<=0)g.status='lost';
   if(g.status==='playing'&&!canMakeQuestProgress(g))throw Error('Settled board has no quest-progress move');
-  return {game:g,waves,vibes};
+  return {game:g,waves,vibes,...(inspectRecovery?{recovery}:{})};
 }
 export function verifyRoute(level,mode,layout,route){
   if(!route||!Number.isSafeInteger(route.seed)||!Array.isArray(route.actions))throw Error('Missing route');

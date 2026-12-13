@@ -1,0 +1,3021 @@
+{
+  "description": "Two passes through 72 representative recorded winning routes, including early, middle and final quests. Actual engine with counters and hints before every action. Timings are local Node CPU work, exclude animation waits and DOM rendering, and do not establish Android performance or human difficulty.",
+  "node": "v26.13.0",
+  "platform": "win32",
+  "levels": [
+    1,
+    4,
+    7,
+    22,
+    35,
+    49,
+    70,
+    98,
+    126,
+    154,
+    182,
+    200
+  ],
+  "quests": 144,
+  "actions": 882,
+  "elapsedMs": 39081,
+  "timings": {
+    "opening": {
+      "samples": 144,
+      "medianMs": 2.17,
+      "p95Ms": 7.44,
+      "maxMs": 16.46
+    },
+    "counts": {
+      "samples": 882,
+      "medianMs": 0.27,
+      "p95Ms": 0.52,
+      "maxMs": 1.7
+    },
+    "hint": {
+      "samples": 882,
+      "medianMs": 0.36,
+      "p95Ms": 1.35,
+      "maxMs": 4.34
+    },
+    "action": {
+      "samples": 882,
+      "medianMs": 6.95,
+      "p95Ms": 179.94,
+      "maxMs": 1123.68
+    }
+  },
+  "gcAvailable": true,
+  "heap": [
+    {
+      "round": 1,
+      "layout": "compact",
+      "mode": "gentle",
+      "quests": 12,
+      "heapUsedMiB": 12.74
+    },
+    {
+      "round": 1,
+      "layout": "compact",
+      "mode": "family",
+      "quests": 24,
+      "heapUsedMiB": 13.3
+    },
+    {
+      "round": 1,
+      "layout": "compact",
+      "mode": "challenge",
+      "quests": 36,
+      "heapUsedMiB": 13.31
+    },
+    {
+      "round": 1,
+      "layout": "classic",
+      "mode": "gentle",
+      "quests": 48,
+      "heapUsedMiB": 13.46
+    },
+    {
+      "round": 1,
+      "layout": "classic",
+      "mode": "family",
+      "quests": 60,
+      "heapUsedMiB": 13.68
+    },
+    {
+      "round": 1,
+      "layout": "classic",
+      "mode": "challenge",
+      "quests": 72,
+      "heapUsedMiB": 13.59
+    },
+    {
+      "round": 2,
+      "layout": "compact",
+      "mode": "gentle",
+      "quests": 84,
+      "heapUsedMiB": 13.68
+    },
+    {
+      "round": 2,
+      "layout": "compact",
+      "mode": "family",
+      "quests": 96,
+      "heapUsedMiB": 13.68
+    },
+    {
+      "round": 2,
+      "layout": "compact",
+      "mode": "challenge",
+      "quests": 108,
+      "heapUsedMiB": 13.72
+    },
+    {
+      "round": 2,
+      "layout": "classic",
+      "mode": "gentle",
+      "quests": 120,
+      "heapUsedMiB": 13.78
+    },
+    {
+      "round": 2,
+      "layout": "classic",
+      "mode": "family",
+      "quests": 132,
+      "heapUsedMiB": 13.76
+    },
+    {
+      "round": 2,
+      "layout": "classic",
+      "mode": "challenge",
+      "quests": 144,
+      "heapUsedMiB": 12.83
+    }
+  ],
+  "slowActions": [
+    {
+      "round": 1,
+      "id": "classic/family/98",
+      "action": [
+        1,
+        29
+      ],
+      "ms": 1123.68,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/family/98",
+      "action": [
+        1,
+        29
+      ],
+      "ms": 1038.7,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/family/126",
+      "action": [
+        1,
+        42
+      ],
+      "ms": 874.7,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/family/126",
+      "action": [
+        1,
+        42
+      ],
+      "ms": 839.43,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/family/200",
+      "action": [
+        1,
+        5
+      ],
+      "ms": 690.97,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/family/200",
+      "action": [
+        1,
+        5
+      ],
+      "ms": 675.57,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/family/49",
+      "action": [
+        0,
+        3,
+        4
+      ],
+      "ms": 567.54,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/family/49",
+      "action": [
+        0,
+        3,
+        4
+      ],
+      "ms": 562.09,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/family/98",
+      "action": [
+        0,
+        18,
+        19
+      ],
+      "ms": 385.13,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/family/98",
+      "action": [
+        0,
+        18,
+        19
+      ],
+      "ms": 363.1,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/challenge/4",
+      "action": [
+        0,
+        0,
+        7
+      ],
+      "ms": 348.49,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/family/98",
+      "action": [
+        0,
+        0,
+        1
+      ],
+      "ms": 314.42,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/family/98",
+      "action": [
+        0,
+        0,
+        1
+      ],
+      "ms": 301.83,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/challenge/4",
+      "action": [
+        0,
+        0,
+        7
+      ],
+      "ms": 299.44,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "compact/challenge/200",
+      "action": [
+        0,
+        9,
+        15
+      ],
+      "ms": 278.29,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "compact/family/200",
+      "action": [
+        1,
+        0
+      ],
+      "ms": 267.77,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "compact/family/200",
+      "action": [
+        1,
+        0
+      ],
+      "ms": 265.41,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/family/49",
+      "action": [
+        0,
+        8,
+        15
+      ],
+      "ms": 243.46,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/challenge/70",
+      "action": [
+        0,
+        0,
+        1
+      ],
+      "ms": 236.43,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/challenge/70",
+      "action": [
+        0,
+        0,
+        1
+      ],
+      "ms": 232.63,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/challenge/4",
+      "action": [
+        0,
+        43,
+        50
+      ],
+      "ms": 231.06,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "compact/family/200",
+      "action": [
+        0,
+        20,
+        21
+      ],
+      "ms": 222.75,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "compact/challenge/200",
+      "action": [
+        0,
+        9,
+        15
+      ],
+      "ms": 216.63,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/family/98",
+      "action": [
+        0,
+        0,
+        1
+      ],
+      "ms": 215.21,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "compact/family/200",
+      "action": [
+        0,
+        20,
+        21
+      ],
+      "ms": 213.6,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/family/200",
+      "action": [
+        0,
+        0,
+        1
+      ],
+      "ms": 211.85,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/family/200",
+      "action": [
+        0,
+        0,
+        1
+      ],
+      "ms": 208.91,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/family/200",
+      "action": [
+        0,
+        0,
+        1
+      ],
+      "ms": 207.8,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/challenge/35",
+      "action": [
+        0,
+        8,
+        15
+      ],
+      "ms": 203.29,
+      "waves": 3,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/challenge/70",
+      "action": [
+        0,
+        28,
+        29
+      ],
+      "ms": 201.61,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/challenge/4",
+      "action": [
+        0,
+        43,
+        50
+      ],
+      "ms": 197.6,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/family/98",
+      "action": [
+        0,
+        18,
+        19
+      ],
+      "ms": 197.36,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/family/49",
+      "action": [
+        1,
+        30
+      ],
+      "ms": 197.3,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/family/200",
+      "action": [
+        0,
+        0,
+        1
+      ],
+      "ms": 195.57,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/challenge/70",
+      "action": [
+        0,
+        28,
+        29
+      ],
+      "ms": 194.4,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/family/200",
+      "action": [
+        0,
+        0,
+        1
+      ],
+      "ms": 193.44,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/family/200",
+      "action": [
+        0,
+        0,
+        1
+      ],
+      "ms": 190.74,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/gentle/126",
+      "action": [
+        0,
+        46,
+        47
+      ],
+      "ms": 189.5,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/family/200",
+      "action": [
+        0,
+        0,
+        1
+      ],
+      "ms": 188.59,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/family/35",
+      "action": [
+        1,
+        17
+      ],
+      "ms": 186.16,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/gentle/126",
+      "action": [
+        0,
+        46,
+        47
+      ],
+      "ms": 184.41,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "compact/challenge/98",
+      "action": [
+        0,
+        0,
+        1
+      ],
+      "ms": 184.06,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/challenge/154",
+      "action": [
+        0,
+        7,
+        8
+      ],
+      "ms": 182.29,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/family/98",
+      "action": [
+        0,
+        18,
+        19
+      ],
+      "ms": 182.09,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/family/200",
+      "action": [
+        0,
+        0,
+        1
+      ],
+      "ms": 179.94,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/challenge/35",
+      "action": [
+        0,
+        8,
+        15
+      ],
+      "ms": 177.43,
+      "waves": 3,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/family/98",
+      "action": [
+        0,
+        0,
+        1
+      ],
+      "ms": 171.37,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/family/49",
+      "action": [
+        0,
+        8,
+        15
+      ],
+      "ms": 166.72,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "compact/family/200",
+      "action": [
+        1,
+        2
+      ],
+      "ms": 163.71,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/challenge/154",
+      "action": [
+        0,
+        7,
+        8
+      ],
+      "ms": 159.84,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/family/35",
+      "action": [
+        1,
+        17
+      ],
+      "ms": 153.35,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "compact/challenge/98",
+      "action": [
+        0,
+        0,
+        1
+      ],
+      "ms": 149.8,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "compact/family/4",
+      "action": [
+        0,
+        22,
+        28
+      ],
+      "ms": 145.36,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "compact/challenge/4",
+      "action": [
+        0,
+        2,
+        8
+      ],
+      "ms": 142.4,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "compact/family/200",
+      "action": [
+        1,
+        2
+      ],
+      "ms": 139.14,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "compact/challenge/4",
+      "action": [
+        0,
+        2,
+        8
+      ],
+      "ms": 136.12,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "compact/challenge/200",
+      "action": [
+        0,
+        27,
+        33
+      ],
+      "ms": 134.44,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/family/49",
+      "action": [
+        0,
+        43,
+        50
+      ],
+      "ms": 133.26,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/family/35",
+      "action": [
+        0,
+        2,
+        9
+      ],
+      "ms": 124.93,
+      "waves": 3,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/gentle/98",
+      "action": [
+        1,
+        27
+      ],
+      "ms": 124.32,
+      "waves": 3,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/family/4",
+      "action": [
+        0,
+        28,
+        29
+      ],
+      "ms": 124.09,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "compact/family/4",
+      "action": [
+        0,
+        22,
+        28
+      ],
+      "ms": 123.99,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/gentle/98",
+      "action": [
+        0,
+        11,
+        18
+      ],
+      "ms": 121.69,
+      "waves": 3,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/family/35",
+      "action": [
+        0,
+        30,
+        31
+      ],
+      "ms": 119.66,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/family/35",
+      "action": [
+        0,
+        31,
+        32
+      ],
+      "ms": 118.74,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/gentle/4",
+      "action": [
+        0,
+        43,
+        50
+      ],
+      "ms": 115.81,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "compact/family/200",
+      "action": [
+        0,
+        7,
+        13
+      ],
+      "ms": 115.62,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/gentle/126",
+      "action": [
+        0,
+        24,
+        25
+      ],
+      "ms": 112.69,
+      "waves": 8,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/family/98",
+      "action": [
+        0,
+        10,
+        17
+      ],
+      "ms": 112.53,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/gentle/126",
+      "action": [
+        0,
+        24,
+        25
+      ],
+      "ms": 112.5,
+      "waves": 8,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "compact/family/200",
+      "action": [
+        0,
+        7,
+        13
+      ],
+      "ms": 112.17,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/gentle/98",
+      "action": [
+        0,
+        11,
+        18
+      ],
+      "ms": 108.4,
+      "waves": 3,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/gentle/98",
+      "action": [
+        0,
+        27,
+        34
+      ],
+      "ms": 107.75,
+      "waves": 5,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/family/4",
+      "action": [
+        0,
+        28,
+        29
+      ],
+      "ms": 107.5,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "compact/family/4",
+      "action": [
+        0,
+        0,
+        1
+      ],
+      "ms": 106.66,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/gentle/98",
+      "action": [
+        0,
+        45,
+        52
+      ],
+      "ms": 104.73,
+      "waves": 7,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/gentle/98",
+      "action": [
+        0,
+        27,
+        34
+      ],
+      "ms": 104.35,
+      "waves": 5,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/family/35",
+      "action": [
+        0,
+        2,
+        9
+      ],
+      "ms": 102.68,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/family/49",
+      "action": [
+        0,
+        37,
+        44
+      ],
+      "ms": 100.52,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/challenge/35",
+      "action": [
+        1,
+        35
+      ],
+      "ms": 99.86,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/gentle/182",
+      "action": [
+        0,
+        36,
+        37
+      ],
+      "ms": 99.73,
+      "waves": 3,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/challenge/4",
+      "action": [
+        0,
+        19,
+        26
+      ],
+      "ms": 98.78,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/gentle/4",
+      "action": [
+        0,
+        43,
+        50
+      ],
+      "ms": 98.3,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/family/70",
+      "action": [
+        0,
+        38,
+        39
+      ],
+      "ms": 98.2,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/family/98",
+      "action": [
+        0,
+        10,
+        17
+      ],
+      "ms": 97.14,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/challenge/35",
+      "action": [
+        1,
+        35
+      ],
+      "ms": 97.03,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/challenge/4",
+      "action": [
+        0,
+        19,
+        26
+      ],
+      "ms": 96.33,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/family/182",
+      "action": [
+        0,
+        3,
+        4
+      ],
+      "ms": 95.94,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/gentle/98",
+      "action": [
+        1,
+        27
+      ],
+      "ms": 95.07,
+      "waves": 3,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/challenge/154",
+      "action": [
+        0,
+        28,
+        29
+      ],
+      "ms": 94.48,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "compact/challenge/200",
+      "action": [
+        0,
+        27,
+        33
+      ],
+      "ms": 93.75,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/family/49",
+      "action": [
+        1,
+        30
+      ],
+      "ms": 93.62,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/family/200",
+      "action": [
+        0,
+        45,
+        46
+      ],
+      "ms": 93.27,
+      "waves": 1,
+      "vibes": 1
+    },
+    {
+      "round": 2,
+      "id": "classic/challenge/154",
+      "action": [
+        1,
+        33
+      ],
+      "ms": 92.04,
+      "waves": 3,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "compact/gentle/4",
+      "action": [
+        0,
+        26,
+        32
+      ],
+      "ms": 90.52,
+      "waves": 3,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/challenge/49",
+      "action": [
+        0,
+        2,
+        9
+      ],
+      "ms": 90.43,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/family/200",
+      "action": [
+        0,
+        30,
+        37
+      ],
+      "ms": 90.28,
+      "waves": 1,
+      "vibes": 1
+    },
+    {
+      "round": 1,
+      "id": "classic/family/35",
+      "action": [
+        0,
+        1,
+        8
+      ],
+      "ms": 89.89,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/family/49",
+      "action": [
+        0,
+        37,
+        44
+      ],
+      "ms": 89.53,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/family/35",
+      "action": [
+        0,
+        2,
+        9
+      ],
+      "ms": 89.41,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/family/200",
+      "action": [
+        0,
+        28,
+        29
+      ],
+      "ms": 88.56,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/challenge/7",
+      "action": [
+        0,
+        16,
+        23
+      ],
+      "ms": 88.45,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/family/70",
+      "action": [
+        0,
+        38,
+        39
+      ],
+      "ms": 88.19,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/challenge/7",
+      "action": [
+        0,
+        16,
+        23
+      ],
+      "ms": 87.22,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "compact/family/4",
+      "action": [
+        0,
+        0,
+        1
+      ],
+      "ms": 86.81,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/family/200",
+      "action": [
+        0,
+        45,
+        46
+      ],
+      "ms": 86.39,
+      "waves": 1,
+      "vibes": 1
+    },
+    {
+      "round": 2,
+      "id": "classic/family/182",
+      "action": [
+        0,
+        3,
+        4
+      ],
+      "ms": 85.86,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/gentle/35",
+      "action": [
+        0,
+        2,
+        3
+      ],
+      "ms": 85.76,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/family/182",
+      "action": [
+        0,
+        22,
+        29
+      ],
+      "ms": 85.63,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/family/200",
+      "action": [
+        0,
+        30,
+        37
+      ],
+      "ms": 85.59,
+      "waves": 1,
+      "vibes": 1
+    },
+    {
+      "round": 1,
+      "id": "classic/family/35",
+      "action": [
+        0,
+        0,
+        1
+      ],
+      "ms": 85.35,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/challenge/200",
+      "action": [
+        0,
+        38,
+        45
+      ],
+      "ms": 84.75,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/family/200",
+      "action": [
+        0,
+        28,
+        29
+      ],
+      "ms": 83.85,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/family/182",
+      "action": [
+        0,
+        22,
+        29
+      ],
+      "ms": 83.73,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/challenge/7",
+      "action": [
+        0,
+        26,
+        27
+      ],
+      "ms": 83.58,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/family/35",
+      "action": [
+        0,
+        31,
+        32
+      ],
+      "ms": 82.88,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/challenge/70",
+      "action": [
+        0,
+        4,
+        5
+      ],
+      "ms": 82.5,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/challenge/70",
+      "action": [
+        0,
+        4,
+        5
+      ],
+      "ms": 82.38,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/challenge/98",
+      "action": [
+        0,
+        7,
+        8
+      ],
+      "ms": 81.97,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/challenge/7",
+      "action": [
+        0,
+        2,
+        9
+      ],
+      "ms": 81.63,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/gentle/98",
+      "action": [
+        0,
+        45,
+        52
+      ],
+      "ms": 81.42,
+      "waves": 7,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/family/35",
+      "action": [
+        0,
+        2,
+        9
+      ],
+      "ms": 81.24,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/family/35",
+      "action": [
+        0,
+        30,
+        31
+      ],
+      "ms": 80.84,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/challenge/35",
+      "action": [
+        0,
+        22,
+        23
+      ],
+      "ms": 80.65,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/challenge/7",
+      "action": [
+        0,
+        1,
+        2
+      ],
+      "ms": 80.6,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/family/154",
+      "action": [
+        0,
+        0,
+        1
+      ],
+      "ms": 80.52,
+      "waves": 3,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/challenge/7",
+      "action": [
+        0,
+        5,
+        6
+      ],
+      "ms": 80.11,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/challenge/7",
+      "action": [
+        0,
+        2,
+        9
+      ],
+      "ms": 80.05,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/family/7",
+      "action": [
+        0,
+        8,
+        9
+      ],
+      "ms": 79.94,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/family/7",
+      "action": [
+        0,
+        14,
+        21
+      ],
+      "ms": 79.94,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/family/7",
+      "action": [
+        0,
+        8,
+        9
+      ],
+      "ms": 79.67,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/gentle/182",
+      "action": [
+        0,
+        36,
+        37
+      ],
+      "ms": 78.96,
+      "waves": 3,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/challenge/98",
+      "action": [
+        0,
+        7,
+        14
+      ],
+      "ms": 77.97,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/gentle/126",
+      "action": [
+        0,
+        43,
+        44
+      ],
+      "ms": 77.63,
+      "waves": 4,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/family/4",
+      "action": [
+        0,
+        43,
+        50
+      ],
+      "ms": 77.43,
+      "waves": 4,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/challenge/126",
+      "action": [
+        0,
+        0,
+        7
+      ],
+      "ms": 77.25,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/gentle/200",
+      "action": [
+        0,
+        38,
+        45
+      ],
+      "ms": 77.19,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/challenge/98",
+      "action": [
+        0,
+        7,
+        8
+      ],
+      "ms": 76.52,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/family/49",
+      "action": [
+        0,
+        3,
+        4
+      ],
+      "ms": 76.46,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/challenge/7",
+      "action": [
+        0,
+        5,
+        6
+      ],
+      "ms": 76.41,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/family/4",
+      "action": [
+        0,
+        43,
+        50
+      ],
+      "ms": 76.4,
+      "waves": 4,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/family/49",
+      "action": [
+        0,
+        3,
+        4
+      ],
+      "ms": 76.33,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/challenge/49",
+      "action": [
+        0,
+        2,
+        9
+      ],
+      "ms": 76.27,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/gentle/154",
+      "action": [
+        0,
+        53,
+        54
+      ],
+      "ms": 76.14,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/family/200",
+      "action": [
+        0,
+        1,
+        2
+      ],
+      "ms": 76.02,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/challenge/126",
+      "action": [
+        0,
+        3,
+        4
+      ],
+      "ms": 75.67,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/challenge/7",
+      "action": [
+        0,
+        1,
+        2
+      ],
+      "ms": 75.32,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/gentle/126",
+      "action": [
+        0,
+        43,
+        44
+      ],
+      "ms": 75.3,
+      "waves": 4,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/challenge/126",
+      "action": [
+        0,
+        0,
+        1
+      ],
+      "ms": 75.01,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/challenge/98",
+      "action": [
+        0,
+        7,
+        14
+      ],
+      "ms": 74.96,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/family/7",
+      "action": [
+        0,
+        23,
+        30
+      ],
+      "ms": 74.7,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/family/200",
+      "action": [
+        0,
+        1,
+        2
+      ],
+      "ms": 74.56,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/challenge/35",
+      "action": [
+        0,
+        22,
+        29
+      ],
+      "ms": 74.49,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/challenge/7",
+      "action": [
+        0,
+        26,
+        27
+      ],
+      "ms": 74.4,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/challenge/200",
+      "action": [
+        0,
+        38,
+        45
+      ],
+      "ms": 74.08,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/challenge/35",
+      "action": [
+        0,
+        22,
+        29
+      ],
+      "ms": 73.93,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/challenge/7",
+      "action": [
+        0,
+        3,
+        4
+      ],
+      "ms": 73.88,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/gentle/200",
+      "action": [
+        0,
+        38,
+        45
+      ],
+      "ms": 73.78,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/family/7",
+      "action": [
+        0,
+        23,
+        30
+      ],
+      "ms": 73.58,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/challenge/7",
+      "action": [
+        0,
+        2,
+        9
+      ],
+      "ms": 73.5,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/family/154",
+      "action": [
+        0,
+        0,
+        1
+      ],
+      "ms": 73.31,
+      "waves": 3,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/challenge/200",
+      "action": [
+        0,
+        4,
+        11
+      ],
+      "ms": 73.26,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/challenge/126",
+      "action": [
+        0,
+        3,
+        4
+      ],
+      "ms": 73.22,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/family/126",
+      "action": [
+        0,
+        0,
+        1
+      ],
+      "ms": 72.99,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/family/35",
+      "action": [
+        0,
+        2,
+        9
+      ],
+      "ms": 72.81,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/challenge/22",
+      "action": [
+        0,
+        27,
+        34
+      ],
+      "ms": 72.75,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/gentle/70",
+      "action": [
+        0,
+        46,
+        47
+      ],
+      "ms": 72.71,
+      "waves": 5,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/family/70",
+      "action": [
+        0,
+        26,
+        33
+      ],
+      "ms": 72.43,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/gentle/49",
+      "action": [
+        0,
+        2,
+        9
+      ],
+      "ms": 72.11,
+      "waves": 5,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/challenge/70",
+      "action": [
+        0,
+        0,
+        1
+      ],
+      "ms": 72.09,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/family/35",
+      "action": [
+        0,
+        0,
+        1
+      ],
+      "ms": 71.87,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/challenge/7",
+      "action": [
+        0,
+        2,
+        9
+      ],
+      "ms": 71.84,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/challenge/126",
+      "action": [
+        0,
+        0,
+        1
+      ],
+      "ms": 70.44,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/family/200",
+      "action": [
+        0,
+        1,
+        2
+      ],
+      "ms": 70.43,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/challenge/4",
+      "action": [
+        0,
+        32,
+        33
+      ],
+      "ms": 69.91,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/family/35",
+      "action": [
+        0,
+        2,
+        9
+      ],
+      "ms": 69.38,
+      "waves": 3,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/challenge/154",
+      "action": [
+        1,
+        33
+      ],
+      "ms": 69.36,
+      "waves": 3,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/gentle/4",
+      "action": [
+        0,
+        29,
+        30
+      ],
+      "ms": 69.33,
+      "waves": 5,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/challenge/126",
+      "action": [
+        0,
+        0,
+        7
+      ],
+      "ms": 68.96,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/family/98",
+      "action": [
+        0,
+        14,
+        21
+      ],
+      "ms": 68.9,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/challenge/7",
+      "action": [
+        0,
+        3,
+        4
+      ],
+      "ms": 68.6,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/gentle/35",
+      "action": [
+        0,
+        2,
+        3
+      ],
+      "ms": 68.5,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/family/200",
+      "action": [
+        0,
+        0,
+        1
+      ],
+      "ms": 68.39,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/challenge/70",
+      "action": [
+        0,
+        0,
+        1
+      ],
+      "ms": 68.2,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/challenge/22",
+      "action": [
+        0,
+        3,
+        4
+      ],
+      "ms": 68.06,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/gentle/49",
+      "action": [
+        0,
+        10,
+        11
+      ],
+      "ms": 67.97,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/family/200",
+      "action": [
+        0,
+        1,
+        2
+      ],
+      "ms": 67.8,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/family/200",
+      "action": [
+        0,
+        35,
+        42
+      ],
+      "ms": 67.56,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/challenge/200",
+      "action": [
+        0,
+        4,
+        11
+      ],
+      "ms": 67.47,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/family/35",
+      "action": [
+        0,
+        1,
+        8
+      ],
+      "ms": 67.21,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "compact/challenge/200",
+      "action": [
+        1,
+        24
+      ],
+      "ms": 67.08,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "compact/family/200",
+      "action": [
+        0,
+        2,
+        8
+      ],
+      "ms": 67.03,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/challenge/154",
+      "action": [
+        0,
+        28,
+        29
+      ],
+      "ms": 66.95,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/family/49",
+      "action": [
+        0,
+        43,
+        50
+      ],
+      "ms": 66.85,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/family/200",
+      "action": [
+        0,
+        0,
+        1
+      ],
+      "ms": 66,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "compact/gentle/4",
+      "action": [
+        0,
+        26,
+        32
+      ],
+      "ms": 65.85,
+      "waves": 3,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/family/70",
+      "action": [
+        0,
+        26,
+        33
+      ],
+      "ms": 65.57,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/family/7",
+      "action": [
+        0,
+        14,
+        21
+      ],
+      "ms": 64.88,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/challenge/200",
+      "action": [
+        0,
+        3,
+        4
+      ],
+      "ms": 64.67,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/gentle/49",
+      "action": [
+        0,
+        10,
+        11
+      ],
+      "ms": 64.52,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/challenge/35",
+      "action": [
+        0,
+        22,
+        23
+      ],
+      "ms": 63.61,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/challenge/98",
+      "action": [
+        0,
+        2,
+        9
+      ],
+      "ms": 63.08,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/challenge/22",
+      "action": [
+        0,
+        3,
+        4
+      ],
+      "ms": 63.08,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/family/182",
+      "action": [
+        0,
+        5,
+        6
+      ],
+      "ms": 61.79,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/gentle/70",
+      "action": [
+        0,
+        46,
+        47
+      ],
+      "ms": 61.66,
+      "waves": 5,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/challenge/126",
+      "action": [
+        0,
+        1,
+        8
+      ],
+      "ms": 61.31,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/challenge/22",
+      "action": [
+        0,
+        27,
+        34
+      ],
+      "ms": 61.1,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/family/200",
+      "action": [
+        0,
+        35,
+        42
+      ],
+      "ms": 61.08,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/family/182",
+      "action": [
+        0,
+        5,
+        6
+      ],
+      "ms": 60.57,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/family/200",
+      "action": [
+        0,
+        15,
+        16
+      ],
+      "ms": 60.46,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/family/200",
+      "action": [
+        0,
+        15,
+        16
+      ],
+      "ms": 60.06,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/family/4",
+      "action": [
+        0,
+        0,
+        1
+      ],
+      "ms": 59.8,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/challenge/126",
+      "action": [
+        0,
+        1,
+        8
+      ],
+      "ms": 59.44,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/family/126",
+      "action": [
+        0,
+        27,
+        34
+      ],
+      "ms": 59.23,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/challenge/98",
+      "action": [
+        0,
+        2,
+        9
+      ],
+      "ms": 59.14,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "compact/family/182",
+      "action": [
+        0,
+        3,
+        4
+      ],
+      "ms": 59.03,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/gentle/4",
+      "action": [
+        0,
+        29,
+        30
+      ],
+      "ms": 58.59,
+      "waves": 5,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/family/126",
+      "action": [
+        0,
+        0,
+        1
+      ],
+      "ms": 58.14,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "compact/family/154",
+      "action": [
+        0,
+        16,
+        22
+      ],
+      "ms": 57.77,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/family/4",
+      "action": [
+        0,
+        0,
+        1
+      ],
+      "ms": 57.65,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "compact/gentle/126",
+      "action": [
+        0,
+        18,
+        19
+      ],
+      "ms": 57.49,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "compact/family/7",
+      "action": [
+        0,
+        25,
+        26
+      ],
+      "ms": 55.96,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "compact/family/200",
+      "action": [
+        0,
+        28,
+        34
+      ],
+      "ms": 55.68,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "compact/family/49",
+      "action": [
+        0,
+        1,
+        7
+      ],
+      "ms": 55.57,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/family/98",
+      "action": [
+        0,
+        14,
+        21
+      ],
+      "ms": 55.27,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/challenge/200",
+      "action": [
+        0,
+        3,
+        4
+      ],
+      "ms": 55.21,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/challenge/4",
+      "action": [
+        0,
+        32,
+        33
+      ],
+      "ms": 54.6,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/family/126",
+      "action": [
+        0,
+        27,
+        34
+      ],
+      "ms": 54.55,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "classic/gentle/49",
+      "action": [
+        0,
+        2,
+        9
+      ],
+      "ms": 54.43,
+      "waves": 5,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "compact/gentle/200",
+      "action": [
+        0,
+        34,
+        35
+      ],
+      "ms": 52.51,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "compact/family/200",
+      "action": [
+        0,
+        0,
+        1
+      ],
+      "ms": 52.49,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "compact/challenge/4",
+      "action": [
+        0,
+        25,
+        31
+      ],
+      "ms": 52.36,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "compact/gentle/200",
+      "action": [
+        0,
+        1,
+        7
+      ],
+      "ms": 52.13,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "compact/challenge/200",
+      "action": [
+        0,
+        12,
+        13
+      ],
+      "ms": 51.54,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "compact/gentle/200",
+      "action": [
+        0,
+        18,
+        24
+      ],
+      "ms": 51.34,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "compact/challenge/154",
+      "action": [
+        0,
+        0,
+        1
+      ],
+      "ms": 51.06,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 1,
+      "id": "compact/family/49",
+      "action": [
+        0,
+        1,
+        7
+      ],
+      "ms": 50.82,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "compact/family/154",
+      "action": [
+        0,
+        7,
+        8
+      ],
+      "ms": 50.63,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "compact/challenge/4",
+      "action": [
+        0,
+        25,
+        31
+      ],
+      "ms": 50.63,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "compact/challenge/200",
+      "action": [
+        0,
+        12,
+        13
+      ],
+      "ms": 50.38,
+      "waves": 1,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "classic/gentle/154",
+      "action": [
+        0,
+        53,
+        54
+      ],
+      "ms": 50.28,
+      "waves": 2,
+      "vibes": 0
+    },
+    {
+      "round": 2,
+      "id": "compact/challenge/200",
+      "action": [
+        0,
+        1,
+        7
+      ],
+      "ms": 50.27,
+      "waves": 1,
+      "vibes": 0
+    }
+  ],
+  "errors": []
+}
