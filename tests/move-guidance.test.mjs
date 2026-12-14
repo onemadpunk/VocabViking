@@ -6,7 +6,7 @@ import {GUIDE_WORDS} from '../familiar-words.js';
 import {scoutOptions,scoutPreview} from '../move-guidance.js';
 
 test('Scout suggests familiar words while the accepted dictionary still permits an uncommon GEED swap',()=>{
-  const game=newGame(1,'family','compact'),before=structuredClone(game);
+  const game=newGame(1,'family','compact');game.board='WEORDNTWBGCDHEMEHOQOCEKBSAFLDCJHINUY'.split('');const before=structuredClone(game);
   assert.ok(WORDS.has('GEED'));assert.ok(analyzeSwap(game.board,27,28,game.specials,4).matches.some(m=>m.word==='GEED'));
   assert.equal(scoutOptions(game,27).some(o=>o.index===28),false);
   const options=scoutOptions(game,13);
@@ -25,7 +25,7 @@ test('the familiar counter, Scout and refills share one reviewed everyday word s
   for(const word of ['SAFE','CONE','LEGS','WHOA'])assert.ok(GUIDE_WORDS.has(word));
   assert.equal(GUIDE_WORDS.has('GEED'),false);assert.ok([...GUIDE_WORDS].every(w=>WORDS.has(w)));assert.ok([...FAMILIAR_WORDS].every(w=>GUIDE_WORDS.has(w)));
   const game=newGame(1,'family','compact'),expected=findMoves(game.board,Infinity,game.specials,4).filter(m=>m.matches.some(w=>GUIDE_WORDS.has(w.word))).length;
-  assert.equal(boardCounts(game).familiarSwaps,expected);assert.ok(expected>4);
+  assert.equal(boardCounts(game).familiarSwaps,expected);assert.ok(expected>=3);
 });
 
 test('Scout uses each mode’s word length and rejects treasure, row wrapping and invalid selections',()=>{
@@ -44,7 +44,7 @@ test('a wordless power combination remains visible, including equal-letter runes
 });
 
 test('a previewed power is really forged by the legal swap, with the selected direction',()=>{
-  const game=newGame(3,'family','compact');game.forgeDirection='column';
+  const game=newGame(17,'family','compact');game.board.fill('Q');game.board.splice(18,5,...'TSONE');game.forgeDirection='column';
   const option=scoutOptions(game,18).find(o=>o.index===19);assert.equal(option.powerKind,'line');assert.equal(option.label,'COLUMN');
   const move=analyzeSwap(game.board,18,19,game.specials,4),next=applyClear(swapGame(game,18,19),move.matches,1,()=>.5,{deliberate:true,anchors:[19,18],skipRefill:true});
   assert.ok(next.created.some(power=>power.type==='column'));

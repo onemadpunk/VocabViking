@@ -11,7 +11,7 @@ test('common words and conventional British/American forms are accepted without 
 });
 test('the first hint teaches a familiar authored word instead of maximising rare-letter points',()=>{
   assert.ok(bestMove(newGame(1,'gentle')).matches.some(m=>m.word==='CAT'));
-  for(const mode of ['family','challenge'])assert.ok(bestMove(newGame(1,mode)).matches.some(m=>m.word==='WORD'));
+  for(const mode of ['family','challenge'])assert.ok(bestMove(newGame(1,mode)).matches.some(m=>m.word==='BOAT'));
 });
 test('normal standard words score without gifting a power; deliberate longer words earn mode-specific powers',()=>{
   for(const mode of ['gentle','family','challenge']){
@@ -30,7 +30,7 @@ test('normal standard words score without gifting a power; deliberate longer wor
   }
 });
 test('long-word objectives require the player’s swap, while cascades retain their points',()=>{
-  const g=newGame(5),match={word:'STONE',indices:[0,1,2,3,4],direction:'across'};
+  const g=newGame(13),match={word:'SILVER',indices:[0,1,2,3,4,5],direction:'across'};
   assert.equal(applyClear(g,[match],2,()=>.2).game.progress.long,0);
   assert.equal(applyClear(g,[match],1,()=>.2,{deliberate:true}).game.progress.long,1);
 });
@@ -47,7 +47,7 @@ test('dictionary updates repair newly formed legacy matches without spending pro
 });
 test('untouched campaign quests adopt the new lessons without refunding used boosters; played quests retain goals',()=>{
   const old=newGame(3);old.campaignVersion=2;old.objectives=[{kind:'score',goal:650}];old.hints=2;old.shuffles=1;old.smashes=1;old.forgeDirection='column';
-  const updated=upgradeGame(old);assert.equal(updated.objectives[0].kind,'forge');assert.equal(updated.hints,2);assert.equal(updated.shuffles,1);assert.equal(updated.smashes,1);assert.equal(updated.forgeDirection,'column');
+  const updated=upgradeGame(old);assert.equal(updated.objectives[0].kind,'words');assert.equal(updated.hints,2);assert.equal(updated.shuffles,1);assert.equal(updated.smashes,1);assert.equal(updated.forgeDirection,'column');
   old.score=200;old.stats.movesUsed=1;old.moves=9;
   const played=upgradeGame(old);assert.deepEqual(played.objectives,old.objectives);assert.equal(played.moves,9);assert.equal(played.score,200);
 });

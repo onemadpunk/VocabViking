@@ -9,6 +9,9 @@ export function directWordFirst(matches,a,b){return [...matches].sort((x,y)=>Num
 export function revealGroups(matches,speed='quick'){
   return speed==='read'?matches.map(match=>[match]):matches.length?[matches]:[];
 }
+export function wordRevealLabel(chain,index=0,automatic=false){
+  return chain===1?(automatic?'SMASH CASCADE':index===0?'YOUR WORD':'CROSSING WORD'):`CASCADE ×${Math.min(5,chain)}`;
+}
 export function matchLocation(match,columns=7){
   const first=match.indices[0];
   return match.direction==='down'?`Down column ${first%columns+1} ↓`:`Across row ${Math.floor(first/columns)+1} →`;

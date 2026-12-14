@@ -29,7 +29,7 @@ test('standard six-letter words forge blasts, seven-letter words charge the warr
   g.board=Array(CELLS).fill('Q');[...'THUNDER'].forEach((l,i)=>g.board[i]=l);const fury=applyClear(g,[{word:'THUNDER',indices:[0,1,2,3,4,5,6],direction:'across'}],1,()=>.1,{deliberate:true});assert.equal(fury.game.charge,5);
 });
 test('special combinations chain through other charged stones and do not spend objective progress',()=>{
-  const g=newGame(2);g.board=Array(CELLS).fill('A');g.specials={8:'row',9:'blast',15:'column'};
+  const g=newGame(6);g.board=Array(CELLS).fill('A');g.specials={8:'row',9:'blast',15:'column'};
   const result=applyClear(g,[],1,()=>.1,{forced:[8,9],bonus:200});assert.ok(result.triggered.length>=3);assert.ok(result.removed.length>12);assert.ok(result.game.progress.ice>0);assert.equal(new Set(result.triggered).size,result.triggered.length);
 });
 test('ice layers crack once per resolution, with words on or beside the ice',()=>{

@@ -1,7 +1,7 @@
 import {gridFor} from './board-layout.js';
 export const LEVEL_COUNT = 200;
 import {OPENING_LEVELS} from './opening-levels.js';
-export const CAMPAIGN_VERSION = 5;
+export const CAMPAIGN_VERSION = 6;
 const TITLES = ['First Light','Frozen Footsteps','Rune Gatherer','Sunken Treasure','A Longer Spell','Two Paths','The Chapter Gate'];
 const PATTERNS = ['diagonal','islands','cross','river','corners','stairs','ring','scatter'];
 // Seven authored lesson slots, varied by chapter, layout and seeded opening.

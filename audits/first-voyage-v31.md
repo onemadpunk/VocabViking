@@ -1,0 +1,19 @@
+# Version 31: First Voyage
+
+14 December 2026. The first five campaign quests now repeat deliberate word-making before introducing obstacles. Each opening has three curated, familiar target words that can be repaired with an adjacent exchange within the word. The compact Family opening offers BOAT, FIRE and SHIP. Available word ideas update after a turn settles; the actual pair is not automatically revealed. Scout and Hint remain available.
+
+The starter hammer receives a one-time four-word head start. One deliberate word makes it usable before the opening quest ends. It costs no move and does not substitute for deliberate word goals. The marker is saved and backed up, so retrying cannot farm the gift. Unused hammer charge and earned Smash transfer to the consecutive next campaign quest, with an idempotent transfer; they do not transfer through retries, level skips, difficulty changes or daily expeditions. Automatic words after Smash are labelled SMASH CASCADE rather than YOUR WORD and use the shorter cascade reveal.
+
+First-time wins build the oak hull, mast, sail, shieldwall and voyage banner. The result shows the previous/current ship, five persistent milestones, the next part and retained charge. The shipyard and map reflect that build. Existing progress receives the corresponding parts without relocking rewards. Later chapter upgrades, outfits, daily ship styles and all 200 quests remain. Ice begins at 6, treasure at 10 and paired powers at 20. The first treasure and power-pair lessons have a single objective. Treasure openings provide a familiar move below the chest.
+
+The First Voyage trial at `?trial=1&voyage=1` uses its own save key, separate from both the main adventure and the previous practice voyage. Settings links to it. Played older quests retain their saved objectives and board; untouched old quests adopt the new opening. The service worker, Pages packaging and version label include the new code and all six ship construction images.
+
+## Validation
+
+- Syntax checks and 156 Node tests pass. Tests cover the in-line target swaps across all 30 opening configurations, an actual usable first-word hammer across all modes/layouts, no-move Smash, gift persistence, consecutive charge transfer, no duplicate transfer, ship milestones, old active goals, backup/restore, source labels and offline packaging.
+- All 1,200 campaign winning routes were independently replayed after rebuilding changed routes. This proves a winning route exists from each opening, not that every sequence of choices wins.
+- The independent first-ten-quest audit won 119 of 120 runs with 25 recoveries and no engine errors. All 60 first-five-quest samples won without Viking Vibes. Policies did not use the new starter gift or inter-quest carry, so these are conservative isolated-quest samples. See `player-choices-v31-early.json`. They are automated policies, not player enjoyment measurements.
+- At 360×740, browser play made BOAT, used the earned Smash without spending another move, made SHIP and FIRE, earned the oak hull, entered quest 2 and retained 2/5 charge across reload. The 6×6 board stayed 312.67×312.69 CSS pixels before/after the first clear. No horizontal overflow or console errors were observed. Previous QA main/practice saves were restored.
+- At 320×568, the separate trial started a fresh 36-stone opening with BOAT/FIRE/SHIP and 4/5 starter charge. Selecting O correctly previewed BOAT while keeping actual letters visible. No horizontal overflow was observed; short screens scroll to feedback/powers. The temporary viewport was reset.
+
+Physical Android performance and an unaided player trial remain unverified. The intended human test is whether a new player understands their own swaps and voluntarily starts another quest without coaching. No retention or enjoyment claim is established by this release.

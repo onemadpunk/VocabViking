@@ -4,14 +4,15 @@ import {createEngineClient} from './engine-client.js';
 import {swipeTarget,swapDirection} from './swap-input.js';
 import {scoutOptions,prospectiveWord} from './move-guidance.js';
 import {questPresentation} from './quest-presentation.js';
+import {isFirstVoyage,firstVoyageProgress,startVoyageHammer,carryVoyagePower,VOYAGE_PARTS} from './first-voyage.js';
 import {stoneTier,STONE_TIERS} from './stone-values.js';
 import {createBackup,readBackup,backupSummary,restoreBackup,undoRestore,BACKUP_LIMIT} from './save-backup.js';
-import { WORDS,RIDDLES } from './words.js';
+import { WORDS,RIDDLES,FAMILIAR_WORDS } from './words.js';
 import { MODES,letterValue,adjacent,swap,findWords,findMove,makeBoard,collapse,scoreMatches,feedback,newGame,validSave,upgradeGame,swapGame,bestMove,goalComplete,objectiveSummary,objectiveLabel,objectiveValue,objectivePercent } from './gameplay.js';
 import { prepareJourney, completeQuest, activateNavigation, runeBalance, chapterFor, shipProgress, SHIP_UPGRADES, OUTFITS, availableOutfits, equippedOutfit, equipOutfit, questsCompleted, outfitProgress } from './journey.js';
 import {LEVEL_COUNT,levelDefinition} from './campaign.js';
-import {minimumWordLength,wordsFor,analyzeSwap,boardCounts,powerThresholds,needsVikingVibes,gridFor,treasureGuide} from './gameplay.js';
-import {wordWave,raidSummary,revealTiming,revealGroups,matchLocation,hintDescription,directWordFirst} from './word-feedback.js';
+import {minimumWordLength,wordsFor,analyzeSwap,boardCounts,powerThresholds,needsVikingVibes,gridFor,treasureGuide,familiarMoves} from './gameplay.js';
+import {wordWave,raidSummary,revealTiming,revealGroups,matchLocation,hintDescription,directWordFirst,wordRevealLabel} from './word-feedback.js';
 import {runStats,starGoals,earnedStars,recordStars,comboEffect,lossAdvice,victorySummary,nextReward,finaleFor,lessonFor,powerDescription} from './achievements.js';
 import {dayKey,newExpedition,completeExpedition,expeditionProgress,expeditionShare} from './expedition.js';
 import {SAILS,SHIELDS,styleUnlocked,equippedShipStyle,equipShipStyle,shipImage} from './ship-style.js';
@@ -20,7 +21,8 @@ import {finaleArt} from './finale-art.js';
 import {setCharacterArt,characterMarkup} from './character-art.js';
 const escapeText=text=>String(text).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const practice=new URLSearchParams(location.search).get('trial')==='1';
-const $=s=>document.querySelector(s), KEY=practice?'vocabviking-practice-v1':'vocabviking-saga-v2', pause=ms=>new Promise(r=>setTimeout(r,ms));
+const voyageTrial=practice&&new URLSearchParams(location.search).get('voyage')==='1';
+const $=s=>document.querySelector(s), KEY=voyageTrial?'vocabviking-first-voyage-v1':practice?'vocabviking-practice-v1':'vocabviking-saga-v2', pause=ms=>new Promise(r=>setTimeout(r,ms));
 const engine=createEngineClient();setTimeout(()=>engine.prepare(),0);
 let stored={mode:'family',sound:true,profiles:{}}, storageOK=true;
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v==='object')stored={...stored,...v};}catch{storageOK=false;}
@@ -60,6 +62,7 @@ function paintScore(value){
   scoreFrame=requestAnimationFrame(frame);
 }
 function updateHud(){
+  document.body.dataset.firstVoyage=String(isFirstVoyage(game));
   document.body.dataset.boardLayout=gridFor(game).id;$('#board').style.setProperty('--board-columns',gridFor(game).columns);
   const selectedSize=preferredLayout()==='compact'?'6×6':'7×8';
   $('#board-size').value=stored.boardSize||'auto';$('#board-size-note').textContent=`Current board: ${gridFor(game).columns}×${gridFor(game).rows}. Selected size: ${selectedSize}.`;
@@ -107,9 +110,22 @@ function updateHud(){
   $('#fury-progress').style.width=$('#mobile-fury-progress').style.width=Math.min(100,game.charge*20)+'%';
   $('#fury-label').textContent=canSmash?'Skadi is ready. Unleash her!':`${game.charge} / 5 words from your swaps`;
   $('#mobile-fury-label').textContent=canSmash?'READY!':`${game.charge} / 5`;
+  renderVoyageFocus(canSmash);
   $('#cascade-best').textContent=`×${Math.max(1,game.bestCascade)}`;
   $('#found-words').innerHTML=game.found.length?game.found.slice(-15).reverse().map(w=>`<button data-word="${w}">${w}</button>`).join(''):'<span>Your legend starts here.</span>';
   settingsUI();
+}
+function renderVoyageFocus(canSmash){
+  const panel=$('#voyage-focus');panel.hidden=!isFirstVoyage(game);if(panel.hidden)return;
+  // Freeze the candidates while stones move; replace them only on a settled board.
+  if(!busy){
+    const available=new Set(familiarMoves(game).flatMap(move=>move.matches.map(match=>match.word)).filter(word=>FAMILIAR_WORDS.has(word)));
+    const def=levelDefinition(game.level),preferred=game.mode==='gentle'?def.gentleWords:def.words;
+    const candidates=[...new Set([...preferred.filter(w=>available.has(w)),...available])].slice(0,3);
+    $('#voyage-words').textContent=candidates.length?candidates.join(' · '):'Fresh words on their way';
+  }
+  $('#voyage-hammer').textContent=canSmash?'HAMMER READY · Smash → pick a stone':`${5-game.charge} word${5-game.charge===1?'':'s'} to your hammer · charge carries over`;
+  $('#voyage-part').textContent=`QUEST ${game.level}/5 · EARN ${firstVoyageProgress({unlocked:game.level}).next.toUpperCase()}`;
 }
 function updateWordStrip(){
   const entries=lastRaid.flatMap(wave=>wave.words.map(word=>({...word,chain:wave.chain})));
@@ -216,7 +232,8 @@ function playLevel(level=profile().unlocked){
   if(busy||level>profile().unlocked||level>LEVEL_COUNT)return;
   $('#welcome-screen').hidden=true;restoreCampaign();
   const resume=game.level===level&&game.mode===stored.mode&&game.status==='playing';
-  if(!resume)game=newRun(level,stored.mode);
+  if(!resume){const previous=game;game=newRun(level,stored.mode);carryVoyagePower(previous,game);}
+  startVoyageHammer(profile(),game);
   if(!resume||recapLevel!==`${game.mode}:${level}:${game.moves}`)resetRecap();
   if(profile().reward){game.smashes+=profile().reward;profile().reward=0;}
   paintRegion(chapterFor(level));
@@ -224,11 +241,11 @@ function playLevel(level=profile().unlocked){
   $('#map-screen').hidden=true;$('#play-screen').hidden=false;selected=null;hinted=[];smashArmed=false;focusIndex=0;updateHud();renderBoard();save();
   hideMovePreview();
 
-  if(level===1&&game.found.length===0)message(`Swap the glowing stones. Make ${minimumWordLength(game)}+ letters across or down; colours do not need to match.`);
+  if(isFirstVoyage(game))message('Find one of the words above. Swap two touching letters · across or down.');
+  else if(level===1&&game.found.length===0)message(`Make ${minimumWordLength(game)}+ letters across or down; colours do not need to match.`);
   else message(game.campaignVersion===0?'Your saved quest is preserved. New campaign goals begin with your next quest.':objectiveSummary(game));
-  if(level>1&&level<=20&&game.found.length===0)message(lessonFor(game));
-  if(level<=3&&game.found.length===0){const hint=bestMove(game);if(hint)showHint(hint);}
-  if(level===6&&!game.stats?.movesUsed&&!game.stats?.powerCombos){const hint=bestMove(game);if(hint?.combo)showHint(hint);}
+  if(!isFirstVoyage(game)&&level>1&&level<=20&&game.found.length===0)message(lessonFor(game));
+  if(game.objectives.some(goal=>goal.kind==='combos')&&level<=20&&!game.stats?.movesUsed&&!game.stats?.powerCombos){const hint=bestMove(game);if(hint?.combo)showHint(hint);}
   if(game.region&&!stored.regionLessons?.[game.region.kind])showRegionRule(true);
   else if(game.board.includes('#')&&!stored.treasureExplained){stored.treasureExplained=true;save();const hint=bestMove(game);if(hint)showHint(hint);else showMovePreview('DROP THE CHEST','Clear letters below the gold column','Tap the chest whenever you need help');}
   window.scrollTo({top:0});
@@ -272,13 +289,13 @@ function chargeSpark(indices){
 }
 async function clearMatches(matches,chain,options={}){
   const chestBefore=treasureGuide(game);
-  const chargeBefore=game.charge,wasReady=game.charge>=5,timing=revealTiming(stored.cascadeSpeed,chain),reveals=revealGroups(matches,stored.cascadeSpeed),revealStarted=performance.now();
+  const chargeBefore=game.charge,wasReady=game.charge>=5,timing=revealTiming(stored.cascadeSpeed,options.automatic?2:chain),reveals=revealGroups(matches,stored.cascadeSpeed),revealStarted=performance.now();
   // Let the player read their word while the worker prepares the falling tiles.
   // Computation overlaps the existing reading beat instead of adding a pause.
   const firstGroup=reveals[0]||[],firstIndices=new Set(firstGroup.length?firstGroup.flatMap(m=>m.indices):options.forced||[]);
   $('#board').classList.add('reading-word');
   document.querySelectorAll('[data-cell]').forEach(tile=>tile.classList.toggle('word-glow',firstIndices.has(Number(tile.dataset.cell))));
-  showMovePreview(firstGroup.map(m=>m.word).join(' + ')||options.label||'RUNE COMBO',chain===1?'YOUR WORD':`CASCADE ×${Math.min(5,chain)}`);
+  showMovePreview(firstGroup.map(m=>m.word).join(' + ')||options.label||'RUNE COMBO',wordRevealLabel(chain,0,options.automatic));
   const result=await engine.run('clear',game,{matches,chain,options}),points=result.points;
   game=result.game;updateHud();
   const wave=wordWave(matches,chain,points,options.label||(options.forced?.length?'RUNE COMBO!':''));
@@ -294,14 +311,14 @@ async function clearMatches(matches,chain,options={}){
     const match=group[0],indices=new Set(group.flatMap(m=>m.indices));
     $('#board').classList.add('reading-word');
     document.querySelectorAll('[data-cell]').forEach(tile=>tile.classList.toggle('word-glow',indices.has(Number(tile.dataset.cell))));
-    showMovePreview(group.map(m=>m.word).join(' + '),`${chain===1?(index===0?'YOUR WORD':'CROSSING WORD'):`CASCADE ×${wave.multiplier}`} · ${pointsText(group.length>1?wave.points:wave.words[index].points)}`,result.created.length?'POWER RUNE FORGED!':game.charge>=5&&!wasReady?'SMASH READY!':stored.cascadeSpeed==='read'?matchLocation(match,gridFor(game).columns):'');
+    showMovePreview(group.map(m=>m.word).join(' + '),`${wordRevealLabel(chain,index,options.automatic)} · ${pointsText(group.length>1?wave.points:wave.words[index].points)}`,result.created.length?'POWER RUNE FORGED!':game.charge>=5&&!wasReady?'SMASH READY!':stored.cascadeSpeed==='read'?matchLocation(match,gridFor(game).columns):'');
     await pause(index===0?Math.max(0,timing.word-(performance.now()-revealStarted)):timing.word);
   }
   if(!matches.length){result.removed.forEach(i=>document.querySelector(`[data-cell="${i}"]`)?.classList.add('word-glow'));showMovePreview(options.label||'RUNE COMBO',`${pointsText(points)} · power runes clear these stones`);await pause(Math.max(0,timing.word-(performance.now()-revealStarted)));}
   $('#board').classList.remove('reading-word');
   document.querySelectorAll('.word-glow').forEach(tile=>tile.classList.remove('word-glow'));
   result.removed.forEach(i=>document.querySelector(`[data-cell="${i}"]`)?.classList.add('word-glow'));
-  callout(result.created.length?'RUNE FORGED!':game.charge>=5&&!wasReady?'SMASH READY!':chain>1?`CASCADE ×${wave.multiplier}`:matches.length>1?`${matches.length} WORD STRIKE!`:'NICE WORD!',pointsText(points));
+  callout(result.created.length?'RUNE FORGED!':game.charge>=5&&!wasReady?'SMASH READY!':options.automatic?'SMASH CASCADE':chain>1?`CASCADE ×${wave.multiplier}`:matches.length>1?`${matches.length} WORD STRIKE!`:'NICE WORD!',pointsText(points));
   result.removed.forEach(i=>document.querySelector(`[data-cell="${i}"]`)?.classList.add('shattering'));particles(result.removed);if(game.charge>chargeBefore)chargeSpark(matches[0]?.indices||result.removed);tone('crack');await pause(timing.break);
   renderBoard(result.drops);await pause(timing.fall);
   const chestAfter=treasureGuide(game),fell=chestBefore.some(chest=>{const after=chestAfter.find(c=>c.column===chest.column);return !after||after.rowsLeft<chest.rowsLeft;});
@@ -359,7 +376,7 @@ async function performSmash(index){
   updateHud();paintSelection();$('#smash-overlay').classList.add('active');tone('smash');const [result]=await Promise.all([resultPending,pause(matchMedia('(prefers-reduced-motion: reduce)').matches?100:480)]);
   $('.board-frame').classList.add('impact');result.removed.forEach(i=>document.querySelector(`[data-cell="${i}"]`).classList.add('word-glow'));await pause(100);
   result.removed.forEach(i=>document.querySelector(`[data-cell="${i}"]`).classList.add('shattering'));particles(result.removed);smashImpact(index);game=result.game;callout('VIKING SMASH!',`+${result.points} · ROW + COLUMN`);save();await pause(240);
-  renderBoard(result.drops);await pause(320);$('#smash-overlay').classList.remove('active');$('.board-frame').classList.remove('impact');message('Skadi smashed a row AND column! Ice cracks and treasure falls. No move used.','success');await settle(wordsFor(game),{},[wordWave([],1,result.points,'VIKING SMASH')]);
+  renderBoard(result.drops);await pause(320);$('#smash-overlay').classList.remove('active');$('.board-frame').classList.remove('impact');message('Skadi smashed a row AND column! Ice cracks and treasure falls. No move used.','success');await settle(wordsFor(game),{automatic:true},[wordWave([],1,result.points,'VIKING SMASH')]);
 }
 function smashImpact(index){
   const board=$('#board').getBoundingClientRect(),frame=$('.board-frame').getBoundingClientRect(),{columns,rows}=gridFor(game),w=board.width/columns,h=board.height/rows,x=board.left-frame.left,y=board.top-frame.top,row=Math.floor(index/columns),col=index%columns;
@@ -380,15 +397,28 @@ function checkResult(){
   $('#result-message').textContent=won?(daily?`${reward.earned?'Another expedition added to your collection.':'Your best result is saved.'} ${reward.reward?`${reward.reward} unlocked!`:'Your daily rewards keep building across visits.'}`:`${victorySummary(game)} ${reward.finished?'All 200 quests conquered!':reward.earned?'Your next adventure is ready.':'Best stars and score saved.'}`):lossAdvice(game);
   $('#result-score').textContent=game.score.toLocaleString();$('#result-rune').hidden=daily||!reward.earned;
   $('#result-mastery').innerHTML=masteryMarkup();
-  const pending=!daily&&won?prepareJourney(profile()).pending:null;$('#next-button').textContent=pending?`NEXT LEVEL ${pending.to} →`:'THE RUNE TRAIL';$('#next-button').classList.toggle('primary-button',won);$('#next-button').classList.toggle('secondary-button',!won);$('#retry-button').classList.toggle('primary-button',!won);$('#retry-button').classList.toggle('secondary-button',won);$('#result-next-preview').textContent=pending?`UP NEXT · ${levelDefinition(pending.to).title}`:'';renderWinReward(won&&!daily);
+  const pending=!daily&&won?prepareJourney(profile()).pending:null;$('#next-button').textContent=pending?`NEXT LEVEL ${pending.to} →`:'THE RUNE TRAIL';$('#next-button').classList.toggle('primary-button',won);$('#next-button').classList.toggle('secondary-button',!won);$('#retry-button').classList.toggle('primary-button',!won);$('#retry-button').classList.toggle('secondary-button',won);$('#result-next-preview').textContent=pending?`UP NEXT · ${levelDefinition(pending.to).title}`:'';renderWinReward(won&&!daily,!!reward.earned);
   $('#retry-button').hidden=won&&stars===3&&!daily;$('#retry-button').textContent=won?'REPLAY FOR A BETTER RESULT':'TRY AGAIN';
   $('#daily-result').hidden=!daily||!won;if(daily&&won)$('#daily-share-text').value=expeditionShare(game);
   const outfit=reward.outfits?.[0];$('#outfit-earned').hidden=!outfit;
   if(outfit){$('#result-reward-preview').hidden=true;$('#outfit-earned').dataset.outfit=outfit.id;$('#outfit-earned').innerHTML=`${characterMarkup(outfit.id,`${outfit.name} unlocked`)}<div><small>NEW OUTFIT UNLOCKED</small><b>${outfit.name}</b><span>Earned. Yours to wear.</span></div><button>EQUIP</button>`;}
   dialog('#result-dialog');
 }
-function renderWinReward(show){
+function renderWinReward(show,firstWin=false){
+  const voyage=$('#voyage-reward'),progress=firstVoyageProgress(profile());
+  voyage.hidden=!show||!isFirstVoyage(game);
+  if(!voyage.hidden){
+    const earned=firstWin&&prepareJourney(profile()).pending?.from===game.level;
+    $('#voyage-ship-before').src=`./assets/first-voyage-${earned?game.level-1:progress.stage}.svg`;
+    $('#voyage-ship-after').src=progress.image;
+    $('#voyage-reward-title').textContent=earned?`${progress.part.toUpperCase()} ADDED!`:'YOUR FIRST VOYAGE';
+    $('#voyage-reward-next').textContent=progress.next?`Next: ${progress.next} · win quest ${progress.stage+1}`:'LONGSHIP READY · the frozen harbour awaits';
+    $('#voyage-reward-parts').innerHTML=Array.from({length:5},(_,i)=>`<i class="${i<progress.stage?'earned':''}" aria-hidden="true">${i<progress.stage?'✓':i+1}</i>`).join('');
+    $('#voyage-reward-parts').setAttribute('aria-label',`${progress.stage} of 5 longship parts built`);
+    $('#voyage-power-kept').textContent=game.charge>=5||game.smashes>0?'HAMMER READY · yours to use next quest':`${game.charge}/5 hammer charge saved for the next quest`;
+  }
   const el=$('#result-reward-preview');el.hidden=!show||!!profile().campaignComplete;if(el.hidden)return;
+  if(!voyage.hidden){el.hidden=true;return;}
   const reward=nextReward(profile()),ship=shipProgress(profile());
   const upgradeReady=!reward.outfit&&prepareJourney(profile()).pending?.from%7===0;
   const current=reward.outfit?reward.current:upgradeReady?7:7-ship.questsRemaining,target=reward.outfit?reward.target:7;
@@ -490,6 +520,7 @@ function renderLongship(){
   const completedInChapter=(p.unlocked-1)%7+(nav.pending?1:0);
   $('#ship-chapter-progress').style.width=`${p.campaignComplete?100:completedInChapter/7*100}%`;
   $('#ship-next-upgrade').textContent=p.campaignComplete?'Saga complete · 200 quests conquered':completedInChapter===7?'Chapter complete · set sail to restore your ship':ship.next?`${7-completedInChapter} quests to ${ship.next.name}`:`${7-completedInChapter} quests to the next region`;
+  const voyage=firstVoyageProgress(p);if(voyage.next){$('#ship-part').textContent=`Longship · ${voyage.stage}/5 parts built`;$('#ship-next-upgrade').textContent=`Win quest ${voyage.stage+1} · add ${voyage.next}`;$('#ship-chapter-progress').style.width=voyage.stage/5*100+'%';}
 }
 function showRune(){
   if(busy)return;const nav=prepareJourney(profile());if(!nav.pending)return;
@@ -535,6 +566,13 @@ function showLongship(){
   $('#ship-current-name').textContent=ship.part;$('#ship-next-art').src=shipImage(profile(),Math.min(SHIP_UPGRADES.length-1,ship.stage+1));$('#ship-next-name').textContent=ship.next?.name||'Fully equipped';
   const completed=(profile().unlocked-1)%7+(prepareJourney(profile()).pending?1:0);$('#shipyard-progress').textContent=ship.next?`${completed} / 7 chapter runes · ${7-completed} quests until ${ship.next.name}`:`${completed} / 7 chapter runes · fully equipped · sail for Voyager ranks`;
   $('#ship-milestones').innerHTML=SHIP_UPGRADES.slice(1).map((upgrade,i)=>`<li class="${ship.stage>i?'restored':''}"><span>${ship.stage>i?'✓':'ᚱ'}</span><div><b>${upgrade.name}</b><small>Complete chapter ${i+1} · level ${(i+1)*7}</small></div></li>`).join('');
+  const voyage=firstVoyageProgress(profile());
+  if(voyage.next){
+    $('#ship-description').textContent='Build your first longship one victory at a time. Each part stays yours.';
+    $('#ship-current-name').textContent=`${voyage.stage}/5 parts built`;$('#ship-next-art').src=`./assets/first-voyage-${voyage.stage+1}.svg`;$('#ship-next-name').textContent=voyage.next;
+    $('#shipyard-progress').textContent=`Win quest ${voyage.stage+1} to add ${voyage.next}`;
+    $('#ship-milestones').innerHTML=VOYAGE_PARTS.map((part,i)=>`<li class="${i<voyage.stage?'restored':''}"><span>${i<voyage.stage?'✓':i+1}</span><div><b>${part}</b><small>Win quest ${i+1}</small></div></li>`).join('');
+  }
   renderShipStyles();dialog('#ship-dialog');
 }
 function renderShipStyles(){

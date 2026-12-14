@@ -2,6 +2,7 @@ import {goalComplete,objectiveValue,adjacent,findMoves,swapGame,specialArea,mini
 import {levelDefinition} from './campaign.js';
 import {OUTFITS,outfitProgress,shipProgress,questsCompleted,chapterFor} from './journey.js';
 import {questPresentation} from './quest-presentation.js';
+import {firstVoyageProgress} from './first-voyage.js';
 
 export function runStats(game){
   return {directLong:0,directFive:0,deliberateWords:0,powerCombos:0,forged:0,movesUsed:0,...game.stats};
@@ -66,6 +67,8 @@ export function lessonFor(game){return goalComplete(game)?'Quest complete. Extra
 export function powerDescription(game){const p=powerThresholds(game);return `${p.line} letters: line rune · ${p.blast}: blast rune · ${gridFor(game).rows>=p.fury?`${p.fury}+: instant fury.`:'Five words from your swaps: fury.'} Your swaps forge powers; cascades earn points.`;}
 export function nextReward(profile){
   if(profile.campaignComplete)return {name:'Saga complete',image:'./assets/longship-5.svg',caption:'200 quests conquered · replay for stars'};
+  const voyage=firstVoyageProgress(profile);
+  if(voyage.next)return {name:voyage.next,image:`./assets/first-voyage-${voyage.stage+1}.svg`,caption:`Win quest ${voyage.stage+1} · build your longship`,current:voyage.stage,target:5};
   const options=OUTFITS.map(outfit=>({outfit,...outfitProgress(profile,outfit)})).filter(item=>!item.unlocked).sort((a,b)=>a.remaining-b.remaining);
   if(options.length){const item=options[0];return {...item,name:item.outfit.name,image:item.outfit.image,caption:item.regional?`Sail ${item.remaining} more stop${item.remaining===1?'':'s'}`:`${item.remaining} more quest win${item.remaining===1?'':'s'}`};}
   const ship=shipProgress(profile);return {name:ship.next?.name||'Your next voyage',image:`./assets/longship-${Math.min(10,ship.stage+1)}.svg`,caption:`${ship.questsRemaining} quests to the next chapter`};

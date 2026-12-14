@@ -1,0 +1,28 @@
+/* The opening voyage has one goal, three word ideas and one earned power. */
+.voyage-focus{display:grid;gap:4px;margin:6px 0;padding:9px 12px;border:1px solid #b9d7b5;border-radius:12px;background:linear-gradient(120deg,#173f57ee,#103448ee);min-height:75px;box-sizing:border-box}
+.voyage-focus[hidden],.voyage-reward[hidden]{display:none}
+.voyage-focus>small{font:700 9px system-ui;letter-spacing:1px;color:#b6dfd7}
+.voyage-word-line{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.voyage-word-line>span{font:700 9px system-ui;color:#c0e2e1;white-space:nowrap}
+.voyage-word-line>b{font:400 20px/1.15 var(--title);color:#ffe5a0;letter-spacing:1px}
+.voyage-focus>span{font:600 10px/1.3 system-ui;color:#c7f5e3}
+body[data-first-voyage=true] #board-counts,body[data-first-voyage=true] .score-summary,body[data-first-voyage=true] .quest-zone,body[data-first-voyage=true] .mobile-fury{display:none}
+body[data-first-voyage=true] .quest-focus>small{color:#b6dfd7}
+.voyage-reward{padding:10px 12px;margin:10px 0;border:1px solid #b8aa69;border-radius:16px;background:radial-gradient(ellipse at center,#28636f,#13354e 75%);text-align:center}
+.voyage-reward>strong{display:block;color:#ffe4a0;font:400 21px var(--title)}
+.voyage-ship-change{display:flex;align-items:center;justify-content:center;height:124px;gap:8px}
+.voyage-ship-change img{width:44%;height:124px;object-fit:contain}
+.voyage-ship-change>span{color:#ffe083;font-size:23px}
+.voyage-ship-change img:last-child{filter:drop-shadow(0 0 9px #59e9bb70);animation:part-arrival .5s ease-out}
+.voyage-reward-parts{display:flex;justify-content:center;gap:8px;margin:3px 0 8px}
+.voyage-reward-parts i{display:grid;place-items:center;width:23px;height:23px;border:1px solid #739598;border-radius:50%;font:700 12px system-ui;color:#a0bdbf;font-style:normal}
+.voyage-reward-parts .earned{background:#ffc35d;border-color:#ffea9e;color:#3c3220;box-shadow:0 0 7px #ffc35d55}
+.voyage-reward>span,.voyage-reward>small{display:block;font:600 11px/1.5 system-ui;color:#d8efea}
+.voyage-reward>small{color:#ffdc88;margin-top:4px}
+body[data-first-voyage=true] #result-stars{font-size:25px;margin:0}
+body[data-first-voyage=true] #result-dialog h2{font-size:30px;margin:5px 0}
+body[data-first-voyage=true] #result-score{font-size:27px}
+@keyframes part-arrival{from{transform:translateY(8px) scale(.9);opacity:.4}to{transform:none;opacity:1}}
+@media(max-width:670px){.voyage-focus{min-height:68px;padding:7px 10px}.voyage-word-line>b{font-size:18px}.voyage-focus>small{font-size:8px}.voyage-focus>span{font-size:9px}.voyage-reward{padding:8px}.voyage-ship-change,.voyage-ship-change img{height:105px}}
+@media(max-width:340px){.voyage-word-line>b{font-size:16px;letter-spacing:.5px}.voyage-focus>span{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.voyage-ship-change img:last-child{animation:none}}

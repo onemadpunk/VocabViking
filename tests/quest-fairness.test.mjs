@@ -7,10 +7,10 @@ import {proofStart,playProofAction,stateFingerprint,verifyRoute} from '../campai
 
 test('every version of the first treasure quest offers a familiar swap that actually lowers the chest',()=>{
   for(const layout of ['classic','compact'])for(const mode of ['gentle','family','challenge']){
-    const g=newGame(4,mode,layout);assert.ok(questMoves(g).some(m=>treasureImpact(g,m).rowsDropped>0),`${layout}/${mode}`);
+    const g=newGame(10,mode,layout);assert.ok(questMoves(g).some(m=>treasureImpact(g,m).rowsDropped>0),`${layout}/${mode}`);
   }
 });
-function stranded(){const g=newGame(4);g.board.fill('Q');Object.assign(g.board,{0:'W',1:'O',2:'R',3:'X',10:'D',37:'#'});g.specials={};g.score=430;g.moves=9;return g;}
+function stranded(){const g=newGame(10);g.board.fill('Q');Object.assign(g.board,{0:'W',1:'O',2:'R',3:'X',10:'D',37:'#'});g.specials={};g.score=430;g.moves=9;return g;}
 test('a word elsewhere cannot disguise a stranded chest; free recovery preserves earned progress',()=>{
   const g=stranded(),before=structuredClone(g);assert.ok(familiarMoves(g).length>0);assert.equal(questMoves(g).length,0);assert.equal(needsVikingVibes(g),true);
   const repaired=ensureFamiliarBoard(g,seededRandom(8));assert.ok(questMoves(repaired).some(m=>treasureImpact(repaired,m).rowsDropped>0));
@@ -25,7 +25,7 @@ test('recovery targets the required long word rather than another irrelevant sho
   assert.ok(move.matches.some(m=>m.word.length>=6));const result=applyClear(swapGame(repaired,move.a,move.b),move.matches,1,seededRandom(3),{deliberate:true,anchors:[move.b,move.a]});assert.equal(result.game.progress.long,1);
 });
 test('campaign refills remain identical after serialization and malformed random states are rejected',()=>{
-  const a=newGame(4),b=JSON.parse(JSON.stringify(a)),ma=bestMove(a),mb=bestMove(b);
+  const a=newGame(10),b=JSON.parse(JSON.stringify(a)),ma=bestMove(a),mb=bestMove(b);
   const x=applyClear(swapGame(a,ma.a,ma.b),ma.matches,1,runRandom(a),{deliberate:true,anchors:[ma.b,ma.a]}).game;
   const y=applyClear(swapGame(b,mb.a,mb.b),mb.matches,1,runRandom(b),{deliberate:true,anchors:[mb.b,mb.a]}).game;assert.deepEqual(JSON.parse(JSON.stringify(x)),y);
   const loaded=JSON.parse(JSON.stringify(x));assert.equal(runRandom(x)(),runRandom(loaded)());loaded.campaignRandom.rngState=-1;assert.equal(validSave(loaded),false);

@@ -36,6 +36,7 @@ export function validateAdventure(data){
     checkRecords(p.completed||{},Number.MAX_SAFE_INTEGER,'scores');
     checkRecords(p.stars||{},3,'stars');
     if(p.reward!==undefined&&!natural(p.reward))reject('The saved reward count is invalid.');
+    if(p.firstHammerStarted!==undefined&&typeof p.firstHammerStarted!=='boolean')reject('The saved first hammer reward is invalid.');
     if(p.campaignComplete!==undefined&&typeof p.campaignComplete!=='boolean'||p.outfit!==undefined&&(typeof p.outfit!=='string'||!/^[a-z-]{1,40}$/.test(p.outfit)))reject('The saved campaign rewards are invalid.');
     if(p.shipStyle!==undefined&&(!object(p.shipStyle)||p.shipStyle.sail!==undefined&&!['heritage','crimson','starlight'].includes(p.shipStyle.sail)||p.shipStyle.shields!==undefined&&!['oak','coral','aurora'].includes(p.shipStyle.shields)))reject('The saved ship style is invalid.');
     if(p.run!==undefined)checkRun(p.run,mode);

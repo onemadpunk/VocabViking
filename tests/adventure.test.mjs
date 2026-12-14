@@ -21,7 +21,7 @@ test('one-star wins progress, extra stars require score and deliberate skill',()
 });
 
 test('victory celebrates the finished goal, including a wordless power win and every part of a mixed quest',()=>{
-  const game=newGame(6,'family','compact');assert.equal(victorySummary(game),'');
+  const game=newGame(20,'family','compact');assert.equal(victorySummary(game),'');
   game.stats.powerCombos=1;assert.equal(victorySummary(game),'1 power combo unleashed.');assert.equal(game.found.length,0);
   game.objectives=[{kind:'relics',goal:1}];game.progress.relics=1;assert.equal(victorySummary(game),'1 treasure chest delivered.');
   game.objectives=[{kind:'ice',goal:1},{kind:'runes',goal:1}];game.progress.ice=1;assert.equal(victorySummary(game),'');
@@ -118,8 +118,8 @@ test('every finale has a theme and other campaign or expedition levels do not',(
 });
 
 test('reward previews and loss advice point to actual remaining progress',()=>{
-  const profile={unlocked:2,completed:{1:500}};assert.equal(nextReward(profile).name,'Stormguard');assert.equal(nextReward(profile).remaining,2);
-  const game=newGame(4);assert.match(lossAdvice(game),/beneath/);game.objectives=[{kind:'ice',goal:5}];game.progress.ice=4;assert.match(lossAdvice(game),/^1 ice layer left/);
+  const profile={unlocked:2,completed:{1:500}};assert.equal(nextReward(profile).name,'Mast');assert.equal(nextReward(profile).current,1);
+  const game=newGame(10);assert.match(lossAdvice(game),/beneath/);game.objectives=[{kind:'ice',goal:5}];game.progress.ice=4;assert.match(lossAdvice(game),/^1 ice layer left/);
 });
 
 test('reviewed word forms are accepted and unfamiliar words have original definitions',()=>{

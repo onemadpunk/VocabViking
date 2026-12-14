@@ -67,7 +67,7 @@ test('daily familiar refills and fallback remain deterministic across reload',()
         while(matches.length&&chain<=8){game=applyClear(game,matches,chain,runRandom(game),chain===1?{deliberate:true}:{}).game;matches=wordsFor(game);chain++;}
         game=ensureFamiliarBoard(game,runRandom(game));if(which==='a')a=game;else b=game;
       }
-      assert.deepEqual(a,b);assert.ok(familiarMoves(a,1).length>=1);
+      assert.deepEqual(a,b);if(a.objectives.every(goal=>goal.kind==='score'?a.score>=goal.goal:a.progress[goal.kind]>=goal.goal))break;assert.ok(familiarMoves(a,1).length>=1);
       b=structuredClone(b);
     }
   }

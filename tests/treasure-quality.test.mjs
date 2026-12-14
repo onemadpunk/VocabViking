@@ -13,13 +13,13 @@ test('contextual filling keeps ordinary doubles but prevents triples and square 
   for(let i=4;i<36;i++)board[i]=variedLetter(board,i,()=>0);
   assert.deepEqual(letterClumps(board),[]);assert.ok(new Set(board).size>5);
   for(let seed=0;seed<100;seed++){
-    const g=newGame(4,'family',seed%2?'compact':'classic'),cleared=g.board.map((_,i)=>i).filter(i=>i%3===0),result=collapse(g.board,cleared,seededRandom(seed));
+    const g=newGame(10,'family',seed%2?'compact':'classic'),cleared=g.board.map((_,i)=>i).filter(i=>i%3===0),result=collapse(g.board,cleared,seededRandom(seed));
     const fresh=new Set(result.drops.filter(d=>d.isNew).map(d=>d.to));
     assert.ok(letterClumps(result.board).every(group=>group.every(i=>!fresh.has(i))));
     for(const drop of result.drops.filter(d=>!d.isNew))assert.equal(result.board[drop.to],g.board[drop.from]);
   }
 });
-function screenshot(){const g=newGame(4,'family','classic');g.board=['ROGBVTT','BDATYUF','RVAUAAA','AAQOGAO','LEPRDVM','EM#GPLN','YELAADJ','SAESNTE'].join('').split('');g.score=1040;g.moves=15;g.charge=3;g.stats.movesUsed=3;return g;}
+function screenshot(){const g=newGame(10,'family','classic');g.board=['ROGBVTT','BDATYUF','RVAUAAA','AAQOGAO','LEPRDVM','EM#GPLN','YELAADJ','SAESNTE'].join('').split('');g.score=1040;g.moves=15;g.charge=3;g.stats.movesUsed=3;return g;}
 test('the reported chest board has a visible two-cell route and a hint that really lowers it',()=>{
   const g=screenshot(),original=structuredClone(g);
   assert.deepEqual(treasureGuide(g),[{index:37,column:2,rowsLeft:2,route:[44,51],landing:51}]);
@@ -36,7 +36,7 @@ test('SEAS clears below the reported chest and the next treasure hint can delive
   g=applyClear(swapGame(g,next.a,next.b),next.matches,1,seededRandom(12),{deliberate:true,anchors:[next.b,next.a]}).game;assert.equal(g.progress.relics,1);assert.deepEqual(treasureGuide(g),[]);
 });
 test('compact treasure routes use six columns and detect new clumps without rejecting existing ones',()=>{
-  const g=newGame(4,'family','compact');assert.deepEqual(treasureGuide(g)[0].route,[26,32]);
+  const g=newGame(10,'family','compact');assert.deepEqual(treasureGuide(g)[0].route,[26,32]);
   const board=Array(36).fill(null);board[0]=board[1]=board[2]='A';assert.equal(createsNewClumps(board,[...board]),false);
   const changed=[...board];changed[6]=changed[7]='A';assert.equal(createsNewClumps(board,changed),true);
 });

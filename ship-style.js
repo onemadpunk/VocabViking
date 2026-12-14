@@ -1,5 +1,6 @@
 import {shipProgress} from './journey.js';
 import {expeditionProgress} from './expedition.js';
+import {firstVoyageProgress} from './first-voyage.js';
 export const SAILS=[{id:'heritage',name:'Heritage sail',stage:0},{id:'crimson',name:'Crimson sail',stage:2},{id:'starlight',name:'Starlight sail',days:5}];
 export const SHIELDS=[{id:'oak',name:'Oak shields',stage:0},{id:'coral',name:'Coral shields',stage:4},{id:'aurora',name:'Aurora shields',days:12}];
 export function styleUnlocked(profile,style){return style.days?expeditionProgress(profile).completed>=style.days:shipProgress(profile).stage>=style.stage;}
@@ -13,5 +14,6 @@ export function equipShipStyle(profile,part,id){
 }
 export function shipImage(profile,stage=shipProgress(profile).stage){
   const look=equippedShipStyle(profile);
+  const voyage=firstVoyageProgress(profile);if(stage===0&&voyage.stage<5&&look.sail==='heritage'&&look.shields==='oak')return voyage.image;
   return `./assets/longship-${stage}-${look.sail}-${look.shields}.svg`;
 }

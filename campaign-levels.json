@@ -1,11 +1,11 @@
 [
   {
     "id": 1,
-    "title": "Your First Words",
+    "title": "Build the Hull",
     "kind": "words",
     "objective": {
       "kind": "words",
-      "goal": 2
+      "goal": 3
     },
     "chapter": 1,
     "slot": 1,
@@ -15,10 +15,11 @@
     "maxWordLength": 6,
     "finale": false,
     "recovery": true,
+    "firstVoyage": true,
     "words": [
-      "WORD",
-      "HOME",
-      "SAIL"
+      "BOAT",
+      "FIRE",
+      "SHIP"
     ],
     "gentleWords": [
       "CAT",
@@ -26,24 +27,144 @@
       "SUN"
     ],
     "orientation": "across",
-    "guide": "Swap the two glowing stones. Spell a word across or down. Stone colours do not need to match."
+    "guide": "Swap two touching letters to make a word across or down. One word fills your first hammer; tap Smash, then a stone."
   },
   {
     "id": 2,
-    "title": "Break the Ice",
+    "title": "Raise the Mast",
+    "kind": "words",
+    "objective": {
+      "kind": "words",
+      "goal": 3
+    },
+    "chapter": 1,
+    "slot": 2,
+    "pattern": "islands",
+    "seed": 350280,
+    "moves": 13,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false,
+    "firstVoyage": true,
+    "words": [
+      "HOME",
+      "SAIL",
+      "WIND"
+    ],
+    "gentleWords": [
+      "DOG",
+      "SAIL",
+      "SEA"
+    ],
+    "orientation": "across",
+    "guide": "Keep making words. Your unused hammer charge sails with you to the next quest."
+  },
+  {
+    "id": 3,
+    "title": "Catch the Wind",
+    "kind": "words",
+    "objective": {
+      "kind": "words",
+      "goal": 4
+    },
+    "chapter": 1,
+    "slot": 3,
+    "pattern": "islands",
+    "seed": 358199,
+    "moves": 14,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false,
+    "firstVoyage": true,
+    "words": [
+      "STAR",
+      "MOON",
+      "GOLD"
+    ],
+    "gentleWords": [
+      "SUN",
+      "STAR",
+      "MAP"
+    ],
+    "orientation": "across",
+    "guide": "Find a word, swap its letters, and watch it shatter. Every word from your swap charges the hammer."
+  },
+  {
+    "id": 4,
+    "title": "Fit the Shields",
+    "kind": "words",
+    "objective": {
+      "kind": "words",
+      "goal": 4
+    },
+    "chapter": 1,
+    "slot": 4,
+    "pattern": "islands",
+    "seed": 366118,
+    "moves": 14,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false,
+    "firstVoyage": true,
+    "words": [
+      "STONE",
+      "WAVE",
+      "LAND"
+    ],
+    "gentleWords": [
+      "ROCK",
+      "CAT",
+      "BIRD"
+    ],
+    "orientation": "across",
+    "guide": "The goal is still words. Longer words can leave a glowing power stone for your next move."
+  },
+  {
+    "id": 5,
+    "title": "Ready to Sail",
+    "kind": "words",
+    "objective": {
+      "kind": "words",
+      "goal": 5
+    },
+    "chapter": 1,
+    "slot": 5,
+    "pattern": "islands",
+    "seed": 374037,
+    "moves": 16,
+    "maxWordLength": 6,
+    "finale": false,
+    "recovery": false,
+    "firstVoyage": true,
+    "words": [
+      "WATER",
+      "CREW",
+      "SHORE"
+    ],
+    "gentleWords": [
+      "BOAT",
+      "SEA",
+      "SUN"
+    ],
+    "orientation": "across",
+    "guide": "Make words to raise your voyage banner. Smash is optional and costs no move; your own word swaps finish this quest."
+  },
+  {
+    "id": 6,
+    "title": "First Frost",
     "kind": "ice",
     "objective": {
       "kind": "ice",
       "goal": 8
     },
     "chapter": 1,
-    "slot": 2,
+    "slot": 6,
     "pattern": "corners",
-    "seed": 350280,
-    "moves": 17,
+    "seed": 381956,
+    "moves": 19,
     "maxWordLength": 6,
     "finale": false,
-    "recovery": false,
+    "recovery": true,
     "words": [
       "COLD",
       "SNOW",
@@ -55,128 +176,7 @@
       "HOT"
     ],
     "orientation": "across",
-    "guide": "Spell on or beside the frosty stones to crack the ice. Aim your next word at an icy patch."
-  },
-  {
-    "id": 3,
-    "title": "The Rune Forge",
-    "kind": "forge",
-    "objective": {
-      "kind": "forge",
-      "goal": 1
-    },
-    "chapter": 1,
-    "slot": 3,
-    "pattern": "cross",
-    "seed": 358199,
-    "moves": 17,
-    "maxWordLength": 6,
-    "finale": false,
-    "recovery": false,
-    "words": [
-      "STONE",
-      "FLAME",
-      "SHORE"
-    ],
-    "gentleWords": [
-      "STAR",
-      "DOG",
-      "MOON"
-    ],
-    "orientation": "down",
-    "guide": "Make a longer word to forge a power rune. Open Tools to choose whether its line clears across or down."
-  },
-  {
-    "id": 4,
-    "title": "Treasure Below",
-    "kind": "relics",
-    "objective": {
-      "kind": "relics",
-      "goal": 1
-    },
-    "chapter": 1,
-    "slot": 4,
-    "pattern": "river",
-    "seed": 366118,
-    "moves": 18,
-    "maxWordLength": 6,
-    "finale": false,
-    "recovery": false,
-    "words": [
-      "BOAT",
-      "GOLD",
-      "LAND"
-    ],
-    "gentleWords": [
-      "SEA",
-      "GOLD",
-      "BOX"
-    ],
-    "orientation": "across",
-    "guide": "Make words below the chest. Gravity pulls it down; bring it to the bottom to collect it."
-  },
-  {
-    "id": 5,
-    "title": "Words of Power",
-    "kind": "long",
-    "objective": {
-      "kind": "long",
-      "goal": 2,
-      "minLength": 5
-    },
-    "chapter": 1,
-    "slot": 5,
-    "pattern": "stairs",
-    "seed": 374037,
-    "moves": 19,
-    "maxWordLength": 6,
-    "finale": false,
-    "recovery": false,
-    "words": [
-      "FROST",
-      "SHIELD",
-      "FLAME"
-    ],
-    "gentleWords": [
-      "ROCK",
-      "BIRD",
-      "SUN"
-    ],
-    "orientation": "across",
-    "guide": "The goal counts longer words you make with your own swaps. Cascades still earn points, but do not finish this lesson for you."
-  },
-  {
-    "id": 6,
-    "title": "Cross of Thunder",
-    "kind": "combos",
-    "objective": {
-      "kind": "combos",
-      "goal": 1
-    },
-    "chapter": 1,
-    "slot": 6,
-    "pattern": "cross",
-    "seed": 381956,
-    "moves": 16,
-    "maxWordLength": 6,
-    "finale": false,
-    "recovery": true,
-    "words": [
-      "RUNE",
-      "STAR",
-      "WAVE"
-    ],
-    "gentleWords": [
-      "CAT",
-      "STAR",
-      "SUN"
-    ],
-    "specials": {
-      "24": "row",
-      "25": "column"
-    },
-    "orientation": "down",
-    "guide": "Two charged stones are side by side. Swap the marked pair to combine them into a cross-shaped blast."
+    "guide": "A new challenge: ice. Make words on or beside frosty stones to crack it. Your hammer can help."
   },
   {
     "id": 7,
@@ -271,32 +271,33 @@
   },
   {
     "id": 10,
-    "title": "The Long Route",
-    "kind": "words",
+    "title": "Treasure Below",
+    "kind": "relics",
     "objective": {
-      "kind": "words",
-      "goal": 5
+      "kind": "relics",
+      "goal": 1
     },
     "chapter": 2,
     "slot": 3,
-    "pattern": "stairs",
+    "pattern": "river",
     "seed": 413632,
-    "moves": 18,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": false,
+    "teachOnly": true,
     "words": [
-      "PATH",
-      "TRAIL",
-      "ROAD"
+      "BOAT",
+      "GOLD",
+      "LAND"
     ],
     "gentleWords": [
-      "MAP",
-      "PATH",
-      "RUN"
+      "SEA",
+      "GOLD",
+      "BOX"
     ],
-    "orientation": "down",
-    "guide": "Look for your next word before swapping. Five deliberate words beat five lucky cascades in this quest."
+    "orientation": "across",
+    "guide": "Make words below the chest. Gravity pulls it down; bring it to the bottom to collect it."
   },
   {
     "id": 11,
@@ -564,36 +565,37 @@
   },
   {
     "id": 20,
-    "title": "Gather the Storm",
-    "kind": "powers",
+    "title": "Cross of Thunder",
+    "kind": "combos",
     "objective": {
-      "kind": "powers",
-      "goal": 3
+      "kind": "combos",
+      "goal": 1
     },
     "chapter": 3,
     "slot": 6,
     "pattern": "cross",
     "seed": 492822,
-    "moves": 23,
+    "moves": 20,
     "maxWordLength": 6,
     "finale": false,
     "recovery": true,
+    "teachOnly": true,
     "words": [
-      "STORM",
-      "SILVER",
-      "THUNDER"
+      "RUNE",
+      "STAR",
+      "WAVE"
     ],
     "gentleWords": [
-      "WIND",
+      "CAT",
       "STAR",
-      "DOG"
+      "SUN"
     ],
     "specials": {
-      "16": "row",
-      "39": "blast"
+      "24": "row",
+      "25": "column"
     },
     "orientation": "down",
-    "guide": "Use the starting powers, then forge another. Build toward the next chapter gate with deliberate word choices."
+    "guide": "Two charged stones are side by side. Swap the marked pair to combine them into a cross-shaped blast."
   },
   {
     "id": 21,

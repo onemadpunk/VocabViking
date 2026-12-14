@@ -139,10 +139,13 @@ export function makeBoard(level=1,rng=Math.random,options={}){
         const spots=weakSpots(word,min),spot=spots[Math.floor(random()*spots.length)];
         const start=target===undefined?Math.floor(random()*((vertical?ROWS:COLS)-word.length+1)):Math.max(0,Math.min(COLS-word.length,target%COLS-Math.floor(random()*word.length)));
         const line=target!==undefined?Math.floor(target/COLS):attempt<10?(grid.id==='classic'?band*3:band*2):Math.floor(random()*(vertical?COLS:ROWS)),indices=[...word].map((_,i)=>vertical?(start+i)*COLS+line:line*COLS+start+i);
-        const a=indices[spot],b=vertical?a+(line===COLS-1?-1:1):a+(line===ROWS-1?-COLS:COLS);
+        const pair=def.firstVoyage?Math.floor(random()*(word.length-1)):spot;
+        const a=indices[pair],b=def.firstVoyage?indices[pair+1]:vertical?a+(line===COLS-1?-1:1):a+(line===ROWS-1?-COLS:COLS);
+        if(def.firstVoyage&&word[pair]===word[pair+1])continue;
         if(indices.some(i=>tokens.has(i))||tokens.has(b)||locked.has(b)||indices.some(i=>locked.has(i)))continue;
         indices.forEach((i,j)=>{board[i]=word[j];locked.add(i);});
-        board[b]=word[spot];locked.add(b);let wrong=randomLetter(random);if(wrong===board[b])wrong=board[b]==='X'?'Z':'X';board[a]=wrong;
+        if(def.firstVoyage){[board[a],board[b]]=[board[b],board[a]];}
+        else{board[b]=word[spot];locked.add(b);let wrong=randomLetter(random);if(wrong===board[b])wrong=board[b]==='X'?'Z':'X';board[a]=wrong;}
         patterns.push({a,b,word});planted=true;
       }
     }
@@ -194,6 +197,7 @@ export function upgradeGame(game,preferredLayout){
 }
 export function objectiveValue(game,goal){return goal.kind==='score'?game.score:goal.kind==='words'?game.stats?.deliberateWords||0:goal.kind==='forge'?game.stats?.forged||0:goal.kind==='powers'?game.specialsTriggered||0:goal.kind==='combos'?game.stats?.powerCombos||0:game.progress?.[goal.kind]||0;}
 function prepareRegion(game,definition){
+  if(definition.teachOnly)return game;
   const rule=regionRuleFor(game.level);if(rule.id==='fjord')return game;
   const {columns,cells}=gridFor(game),moves=familiarMoves(game),candidates=[...new Set(moves.flatMap(m=>m.matches.filter(w=>FAMILIAR_WORDS.has(w.word)).flatMap(w=>w.indices)))];
   const desired=layoutCells(definition,3,gridFor(game)),selected=[];

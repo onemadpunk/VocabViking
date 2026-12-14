@@ -23,7 +23,7 @@ test('all 600 compact campaign configurations have quiet familiar openings, vali
   }
 });
 test('compact adjacency, power combinations and gravity use six columns with no wrapping',()=>{
-  const game=newGame(6,'family','compact');assert.equal(adjacent(5,6,game),false);assert.equal(adjacent(5,11,game),true);assert.equal(adjacent(35,36,game),false);
+  const game=newGame(20,'family','compact');assert.equal(adjacent(5,6,game),false);assert.equal(adjacent(5,11,game),true);assert.equal(adjacent(35,36,game),false);
   const [a,b]=Object.keys(game.specials).map(Number),combo=comboEffect(game,a,b);assert.ok(combo);assert.ok(combo.forced.every(i=>i>=0&&i<36));
   const board=Array.from({length:36},(_,i)=>String(i)),fall=collapse(board,[30],()=>.2);
   assert.equal(fall.board.length,36);assert.equal(fall.board[30],'24');assert.equal(fall.board[24],'18');assert.equal(fall.drops.length,36);

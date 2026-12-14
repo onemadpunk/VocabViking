@@ -41,7 +41,7 @@ test('hint preview names the actual post-swap words and their board locations in
 });
 
 test('a vertical treasure swap is described as below even when LAND reads across the board',()=>{
-  const game=newGame(4,'family','compact'),move=analyzeSwap(game.board,22,28,game.specials,4);
+  const game=newGame(10,'family','compact');game.board='LBOAOYOSJETMYGOLIPEA#ADTKLANWORVTLDT'.split('');const move=analyzeSwap(game.board,22,28,game.specials,4);
   assert.equal(hintDescription(move,game.board).title,'MAKE LAND');
   assert.equal(hintDescription(move,game.board).detail,'Swap D with W below ↓');
   assert.equal(hintDescription(move,game.board).location,'Across row 5 →');
