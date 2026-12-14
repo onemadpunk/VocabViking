@@ -398,11 +398,12 @@ function checkResult(){
   $('#result-score').textContent=game.score.toLocaleString();$('#result-rune').hidden=daily||!reward.earned;
   $('#result-mastery').innerHTML=masteryMarkup();
   const pending=!daily&&won?prepareJourney(profile()).pending:null;$('#next-button').textContent=pending?`NEXT LEVEL ${pending.to} →`:'THE RUNE TRAIL';$('#next-button').classList.toggle('primary-button',won);$('#next-button').classList.toggle('secondary-button',!won);$('#retry-button').classList.toggle('primary-button',!won);$('#retry-button').classList.toggle('secondary-button',won);$('#result-next-preview').textContent=pending?`UP NEXT · ${levelDefinition(pending.to).title}`:'';renderWinReward(won&&!daily,!!reward.earned);
-  $('#retry-button').hidden=won&&stars===3&&!daily;$('#retry-button').textContent=won?'REPLAY FOR A BETTER RESULT':'TRY AGAIN';
+  $('#retry-button').hidden=won&&stars===3&&!daily;$('#retry-button').textContent=won?'REPLAY':'TRY AGAIN';
   $('#daily-result').hidden=!daily||!won;if(daily&&won)$('#daily-share-text').value=expeditionShare(game);
   const outfit=reward.outfits?.[0];$('#outfit-earned').hidden=!outfit;
   if(outfit){$('#result-reward-preview').hidden=true;$('#outfit-earned').dataset.outfit=outfit.id;$('#outfit-earned').innerHTML=`${characterMarkup(outfit.id,`${outfit.name} unlocked`)}<div><small>NEW OUTFIT UNLOCKED</small><b>${outfit.name}</b><span>Earned. Yours to wear.</span></div><button>EQUIP</button>`;}
   dialog('#result-dialog');
+  $(won?'#next-button':'#retry-button').focus({preventScroll:true});
 }
 function renderWinReward(show,firstWin=false){
   const voyage=$('#voyage-reward'),progress=firstVoyageProgress(profile());

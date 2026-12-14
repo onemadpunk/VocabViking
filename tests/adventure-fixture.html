@@ -3,10 +3,12 @@
 <h1>Adventure feature checks</h1><p>Separate localhost QA origin only. These use genuine campaign boards. The previous QA save is kept for restoration.</p>
 <button id="treasure-compact">First treasure lesson · 6×6</button><button id="combo-lesson">First power combo · 6×6</button><button id="crossing">Crossing words · RIVERS + IRON</button><button id="near-outfit">Third quest · outfit reward</button><button id="loss">Last move · loss feedback</button><button id="rivers">RVIERS touch check · 6×6</button><button id="compact">Fresh 6×6 quest</button><button id="crystal">Crystal region · 6×6</button><button id="snow">Snow region · 6×6</button><button id="volcano">Volcano region · 6×6</button><button id="aurora">Aurora region · 6×6</button><button id="lagoon">Lagoon region · 6×6</button><button id="shipyard">Fully equipped longship</button><button id="campaign">Fresh opening quest</button><button id="navigation">Two wins, rune ready</button><button id="screenshot">Reported chest board · 15 moves</button><button id="last-chest">Chest delivery · 13 moves</button><button id="stranded">Stranded chest · familiar words elsewhere</button><button id="proof-report">Show saved quest fingerprint</button><button id="treasure">Real treasure quest</button><button id="chapter">Real chapter finale</button><button id="arrival">Final gate, one ice seal</button><button id="fury">Real board, smash ready</button><button id="cosmetics">Earned ship styles</button><button id="restore">Restore previous QA save</button><p id="status" role="status"></p><a href="../">Open game</a>
 <button id="preview-choice">Two possible WORD swaps</button>
+<button id="result-voyage">First Voyage result · one word left</button><button id="result-outfit">Outfit result · one word left</button><button id="result-standard">Later quest result · one word left</button><button id="result-daily">Daily result · one word left</button>
 <script type="module">
 import {newGame} from '../gameplay.js';
 import {completeQuest} from '../journey.js';
 import {stateFingerprint} from '../campaign-proof.js';
+import {newExpedition,dayKey} from '../expedition.js';
 const key='vocabviking-saga-v2',backup='vocabviking-adventure-backup';
 function load(level,cosmetics=false,pending=false,fury=false,layout='classic'){
   if(!sessionStorage.getItem(backup))sessionStorage.setItem(backup,JSON.stringify({value:localStorage.getItem(key),practice:localStorage.getItem('vocabviking-practice-v1')}));
@@ -24,6 +26,12 @@ document.querySelector('#near-outfit').onclick=()=>load(3,false,false,false,'com
 document.querySelector('#loss').onclick=()=>{load(1,false,false,false,'compact');const s=JSON.parse(localStorage.getItem(key)),g=s.profiles.family.run;g.moves=1;g.stats.movesUsed=1;g.objectives=[{kind:'score',goal:999999}];g.target=999999;localStorage.setItem(key,JSON.stringify(s));};
 document.querySelector('#rivers').onclick=()=>{load(1,false,false,false,'compact');const s=JSON.parse(localStorage.getItem(key)),g=s.profiles.family.run;g.board.splice(0,6,...'RVIERS');localStorage.setItem(key,JSON.stringify(s));};
 document.querySelector('#preview-choice').onclick=()=>{load(1,false,false,false,'compact');const s=JSON.parse(localStorage.getItem(key)),g=s.profiles.family.run;g.board.fill('Q');g.board.splice(0,6,...'WORXDQ');g.board[9]='D';g.specials={};localStorage.setItem(key,JSON.stringify(s));};
+for(const [id,level] of [['result-voyage',1],['result-outfit',3],['result-standard',40],['result-daily',1]])document.querySelector('#'+id).onclick=()=>{
+  load(level,false,false,false,'compact');const data=JSON.parse(localStorage.getItem(key)),p=data.profiles.family;
+  const g=id==='result-daily'?newExpedition(dayKey(),'family','compact'):p.run;
+  g.board.fill('Q');g.board.splice(0,6,...'RVIERS');g.ice.fill(0);g.runes.fill(false);g.specials={};delete g.region;g.objectives=[{kind:'words',goal:1}];
+  if(id==='result-daily')p.expeditions={run:g};localStorage.setItem(key,JSON.stringify(data));
+};
 document.querySelector('#stranded').onclick=()=>{load(10);const s=JSON.parse(localStorage.getItem(key)),g=s.profiles.family.run;g.board.fill('Q');Object.assign(g.board,{0:'W',1:'O',2:'R',3:'X',10:'D',37:'#'});g.specials={};g.score=430;g.moves=9;g.stats.movesUsed=9;localStorage.setItem(key,JSON.stringify(s));};
 document.querySelector('#proof-report').onclick=()=>{const s=JSON.parse(localStorage.getItem(key)),g=s.profiles.family.run;document.querySelector('#status').textContent=JSON.stringify({fingerprint:stateFingerprint(g),level:g.level,status:g.status,score:g.score,moves:g.moves,board:g.board.join('')});};
 document.querySelector('#treasure-compact').onclick=()=>load(10,false,false,false,'compact');
