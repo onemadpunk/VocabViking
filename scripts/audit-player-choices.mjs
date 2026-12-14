@@ -6,7 +6,7 @@ import {letterClumps} from '../letter-quality.js';
 import {playProofAction} from '../campaign-proof.js';
 import {seededRandom} from '../campaign.js';
 const spread=process.argv.includes('--spread'),levels=spread?[1,4,7,14,22,35,49,70,98,126,154,182,200]:Array.from({length:10},(_,i)=>i+1);
-const output=process.argv.find(arg=>arg.startsWith('--output='))?.slice(9)||(spread?'player-choices-v28-spread':'player-choices-v28-early');
+const output=process.argv.find(arg=>arg.startsWith('--output='))?.slice(9)||(spread?'player-choices-v30-spread':'player-choices-v30-early');
 if(!/^[a-zA-Z0-9_-]+$/.test(output))throw Error('Output must be an audit basename');
 const report={description:`Independent choices without reading the recorded route. Two policies on ${spread?'13 early, middle and final quests':'the first ten levels'}, three modes, both board sizes. Local simulation, not a human playtest.`,runs:[],errors:[]};
 for(const layout of ['compact','classic'])for(const mode of ['gentle','family','challenge'])for(const policy of ['familiar-choice','visible-goal']){

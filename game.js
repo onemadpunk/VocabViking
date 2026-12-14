@@ -12,7 +12,7 @@ import { prepareJourney, completeQuest, activateNavigation, runeBalance, chapter
 import {LEVEL_COUNT,levelDefinition} from './campaign.js';
 import {minimumWordLength,wordsFor,analyzeSwap,boardCounts,powerThresholds,needsVikingVibes,gridFor,treasureGuide} from './gameplay.js';
 import {wordWave,raidSummary,revealTiming,revealGroups,matchLocation,hintDescription,directWordFirst} from './word-feedback.js';
-import {runStats,starGoals,earnedStars,recordStars,comboEffect,lossAdvice,victorySummary,nextReward,finaleFor,LESSONS,lessonFor,powerDescription} from './achievements.js';
+import {runStats,starGoals,earnedStars,recordStars,comboEffect,lossAdvice,victorySummary,nextReward,finaleFor,lessonFor,powerDescription} from './achievements.js';
 import {dayKey,newExpedition,completeExpedition,expeditionProgress,expeditionShare} from './expedition.js';
 import {SAILS,SHIELDS,styleUnlocked,equippedShipStyle,equipShipStyle,shipImage} from './ship-style.js';
 import {wordMeaning,wordEntry,loadWordbook} from './wordbook.js';
@@ -69,8 +69,9 @@ function updateHud(){
   const countKey=JSON.stringify([game.board,game.specials,game.mode]);
   if(countKey!==boardCountKey){
     const counts=boardCounts(game);boardCountKey=countKey;
-    $('#board-word-count').textContent=counts.words;$('#word-swap-count').textContent=counts.totalSwaps;$('#combo-swap-count').textContent=counts.comboSwaps;$('#familiar-swap-count').textContent=counts.familiarSwaps;
-    $('#board-counts').setAttribute('aria-label',`${counts.totalSwaps} playable swaps, including ${counts.familiarSwaps} familiar-word swaps, ${counts.comboSwaps} combo swaps, ${counts.words} words currently formed. Tap for explanation.`);
+    $('#board-word-count').textContent=counts.words;$('#word-swap-count').textContent=counts.totalSwaps;$('#power-combo-swap-count').textContent=counts.powerComboSwaps;$('#familiar-swap-count').textContent=counts.familiarSwaps;
+    $('#multi-word-swap-count').textContent=counts.multiWordSwaps;$('#power-pair-detail-count').textContent=counts.powerComboSwaps;
+    $('#board-counts').setAttribute('aria-label',`${counts.totalSwaps} playable swaps, including ${counts.familiarSwaps} familiar-word swaps, ${counts.multiWordSwaps} multi-word swaps and ${counts.powerComboSwaps} charged-rune pairs, ${counts.words} words currently formed. Tap for explanation.`);
   }
   $('#treasure-coach').disabled=busy;
   $('#word-strip').querySelectorAll('button').forEach(button=>button.disabled=busy);$('#board-counts').disabled=busy;$('#board-counts').setAttribute('aria-busy',String(busy));

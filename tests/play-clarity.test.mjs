@@ -36,7 +36,8 @@ test('a healthy setup can charge a useful Smash; insufficient turns and long-wor
 test('new refills change only incoming uncharged letters and migration retains saved progress',()=>{
   const game=newGame(5,'family','compact');game.board.fill('Q');game.board.splice(0,6,...'FROQST');game.specials={30:'row'};game.ice[30]=2;const before=structuredClone(game),drops=Array.from({length:18},(_,to)=>({to,isNew:true}));
   const result=smartRefill(game,drops,()=>.31);assert.deepEqual(game,before);assert.deepEqual(result.board.slice(18),before.board.slice(18));for(const key of ['specials','ice','runes','progress','score','moves'])assert.deepEqual(result[key],before[key]);assert.equal(createsNewClumps(before.board,result.board),false);assert.equal(wordsFor(result).length,0);assert.ok(validSave(result));
-  const old=newGame(4);old.refillVersion=2;old.score=430;old.moves=12;old.stats.movesUsed=2;const migrated=upgradeGame(old);assert.equal(migrated.refillVersion,3);assert.deepEqual(migrated.board,old.board);assert.equal(migrated.score,430);assert.equal(migrated.moves,12);assert.deepEqual(migrated.campaignRandom,old.campaignRandom);
+  const old=newGame(4);old.refillVersion=2;old.score=430;old.moves=12;old.stats.movesUsed=2;const migrated=upgradeGame(old);assert.equal(migrated.refillVersion,4);assert.deepEqual(migrated.board,old.board);assert.equal(migrated.score,430);assert.equal(migrated.moves,12);assert.deepEqual(migrated.campaignRandom,old.campaignRandom);
+  old.refillVersion=3;assert.deepEqual(upgradeGame(old),migrated);
 });
 
 test('recovery can reach the last crystal at the edge of a compact finale',()=>{

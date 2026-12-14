@@ -1,6 +1,7 @@
 import {goalComplete,objectiveValue,adjacent,findMoves,swapGame,specialArea,minimumWordLength,powerForWord,powerThresholds,COLS,CELLS,gridFor} from './gameplay.js';
 import {levelDefinition} from './campaign.js';
 import {OUTFITS,outfitProgress,shipProgress,questsCompleted,chapterFor} from './journey.js';
+import {questPresentation} from './quest-presentation.js';
 
 export function runStats(game){
   return {directLong:0,directFive:0,deliberateWords:0,powerCombos:0,forged:0,movesUsed:0,...game.stats};
@@ -50,8 +51,8 @@ export function forgeOptions(game,index){
 }
 export function lossAdvice(game){
   const remaining=game.objectives.filter(goal=>objectiveValue(game,goal)<goal.goal).map(goal=>({...goal,left:goal.goal-objectiveValue(game,goal)}));
-  const goal=remaining.find(g=>g.kind==='relics')||remaining[0];if(!goal)return 'Quest complete!';
-  return {relics:`${goal.left} treasure chest${goal.left===1?'':'s'} left. Clear words beneath the treasure to drop it; a blast cannot destroy a chest.`,ice:`${goal.left} ice layer${goal.left===1?'':'s'} left. Make words on or beside the ice; line runes can reach distant patches.`,runes:`${goal.left} buried rune${goal.left===1?'':'s'} left. Match the marked letter itself, or hit it with a power rune.`,long:`${goal.left} longer word${goal.left===1?'':'s'} left. Look for ${goal.minLength}-letter words; Rune Sight favours your quest goal.`,score:`${goal.left.toLocaleString()} points short. Longer words and combining charged runes can help on your next attempt.`,words:`${goal.left} words left to make with your swaps. Cascades score, but only your choices count toward this goal.`,forge:`${goal.left} power runes left to forge. Aim for ${powerThresholds(game).line}+ letters with your swaps.`,powers:`${goal.left} power runes left to trigger. Make a word through a charged stone or combine two charged neighbours.`,combos:`${goal.left} power combinations left. Bring two charged stones together and swap them.`,regional:`${goal.left} region marks left. Open the region button above the board for the rule.`}[goal.kind];
+  const goal=remaining.find(g=>g.kind==='relics')||remaining.find(g=>g.kind!=='score')||remaining[0];if(!goal)return 'Quest complete!';
+  return {relics:`${goal.left} treasure chest${goal.left===1?'':'s'} left. Clear words beneath the treasure to drop it; a blast cannot destroy a chest.`,ice:`${goal.left} ice layer${goal.left===1?'':'s'} left. Make words on or beside the ice; line runes can reach distant patches.`,runes:`${goal.left} buried rune${goal.left===1?'':'s'} left. Match the marked letter itself, or hit it with a power rune.`,long:`${goal.left} longer word${goal.left===1?'':'s'} left. Look for ${goal.minLength}-letter words; Rune Sight favours your quest goal.`,score:`${goal.left.toLocaleString()} points short. Longer words and combining charged runes can help on your next attempt.`,words:`${goal.left} words left to make with your swaps. Cascades score, but only your choices count toward this goal.`,forge:`${goal.left} power runes left to forge. Aim for ${powerThresholds(game).line}+ letters with your swaps.`,powers:`${goal.left} power runes left to trigger. Make a word through a charged stone or combine two charged neighbours.`,combos:`${goal.left} power combinations left. Bring two charged stones together and swap them.`,regional:`${goal.left} region marks left. ${questPresentation(game).instruction}.`}[goal.kind];
 }
 export function victorySummary(game){
   if(!goalComplete(game))return '';
@@ -61,7 +62,7 @@ export function victorySummary(game){
     relics:`${value} treasure chest${s} delivered.`,long:`${value} long word${s} made with your swaps.`,words:`${value} word${s} made with your swaps.`,
     forge:`${value} power rune${s} forged.`,powers:`${value} power rune${s} fired.`,combos:`${value} power combo${s} unleashed.`,regional:'Regional challenge conquered.'}[goal.kind]||'Quest conquered.';
 }
-export function lessonFor(game){return `${levelDefinition(game.level).guide||LESSONS[(game.level-1)%LESSONS.length]} ${game.mode==='challenge'?'Viking Legends adds tougher targets and layered ice.':''}`.trim();}
+export function lessonFor(game){return goalComplete(game)?'Quest complete. Extra stars are optional; you can continue your adventure.':questPresentation(game).instruction;}
 export function powerDescription(game){const p=powerThresholds(game);return `${p.line} letters: line rune · ${p.blast}: blast rune · ${gridFor(game).rows>=p.fury?`${p.fury}+: instant fury.`:'Five words from your swaps: fury.'} Your swaps forge powers; cascades earn points.`;}
 export function nextReward(profile){
   if(profile.campaignComplete)return {name:'Saga complete',image:'./assets/longship-5.svg',caption:'200 quests conquered · replay for stars'};
@@ -78,15 +79,3 @@ const FINALES={
   lagoon:{kind:'volcano',name:'THE STEAMING STRAITS',intro:'Wake the water runes to clear a path through the steam.',finish:'THE STRAITS ARE CLEAR!'}
 };
 export function finaleFor(game){return !game.daily&&levelDefinition(game.level).finale?FINALES[chapterFor(game.level).theme]:null;}
-export const LESSONS=[
-  'Spell across or down. Stone colours show letter points; colours never need to match.',
-  'Ice cracks when words hit on or beside it. Aim at an icy patch.',
-  'Longer words forge powers. Open Tools for the word lengths in your mode.',
-  'Clear below treasure to make it fall. Powers do not destroy chests.',
-  'Long-word goals count your own swaps. Cascades still earn points.',
-  'Save a charged stone until another is nearby, then swap them together.',
-  'Complete the chapter goal to summon Skadi’s finishing strike.',
-  'Buried runes need a direct hit on their marked letters. Powers count too.',
-  'Choose the direction of a line rune in Tools before forging it.',
-  'One star continues the adventure. Replay for extra stars when you want a challenge.'
-];

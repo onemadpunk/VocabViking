@@ -20,7 +20,8 @@ test('a single familiar option previews the exact word, letters and direction be
   assert.deepEqual(scoutPreview(game,13),{title:'HOME',detail:'Swap E with O below',benefit:'Tap the glowing neighbour to make it'});
 });
 
-test('the familiar counter and Scout share reviewed everyday words without changing the refill word set',()=>{
+test('the familiar counter, Scout and refills share one reviewed everyday word set',()=>{
+  assert.equal(GUIDE_WORDS,FAMILIAR_WORDS);
   for(const word of ['SAFE','CONE','LEGS','WHOA'])assert.ok(GUIDE_WORDS.has(word));
   assert.equal(GUIDE_WORDS.has('GEED'),false);assert.ok([...GUIDE_WORDS].every(w=>WORDS.has(w)));assert.ok([...FAMILIAR_WORDS].every(w=>GUIDE_WORDS.has(w)));
   const game=newGame(1,'family','compact'),expected=findMoves(game.board,Infinity,game.specials,4).filter(m=>m.matches.some(w=>GUIDE_WORDS.has(w.word))).length;

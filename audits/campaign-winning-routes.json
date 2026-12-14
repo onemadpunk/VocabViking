@@ -5,38 +5,38 @@
     "classic/gentle": {
       "verified": 200,
       "total": 200,
-      "swaps": 710,
-      "vibes": 8
+      "swaps": 722,
+      "vibes": 7
     },
     "classic/family": {
       "verified": 200,
       "total": 200,
-      "swaps": 1196,
-      "vibes": 29
+      "swaps": 1165,
+      "vibes": 26
     },
     "classic/challenge": {
       "verified": 200,
       "total": 200,
-      "swaps": 1306,
-      "vibes": 83
+      "swaps": 1313,
+      "vibes": 75
     },
     "compact/gentle": {
       "verified": 200,
       "total": 200,
-      "swaps": 611,
+      "swaps": 614,
       "vibes": 2
     },
     "compact/family": {
       "verified": 200,
       "total": 200,
-      "swaps": 952,
-      "vibes": 12
+      "swaps": 980,
+      "vibes": 13
     },
     "compact/challenge": {
       "verified": 200,
       "total": 200,
-      "swaps": 1090,
-      "vibes": 49
+      "swaps": 1121,
+      "vibes": 44
     }
   },
   "errors": [],

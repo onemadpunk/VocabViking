@@ -5,7 +5,6 @@ import {COMPACT_BOARDS} from './compact-boards.js';
 import {CAMPAIGN_ROUTES} from './campaign-routes.js';
 export {gridFor} from './board-layout.js';
 import { WORDS,FAMILIAR_WORDS } from './words.js';
-import {GUIDE_WORDS} from './familiar-words.js';
 import {COLS,ROWS,CELLS,MODES,adjacent,swap,findWords,collapse,scoreMatches,letterValue,randomLetter,feedback} from './swap-engine.js';
 import {levelDefinition,layoutCells,seededRandom,CAMPAIGN_VERSION} from './campaign.js';
 import {CAMPAIGN_BOARDS,EXPLORER_BOARDS,CHALLENGE_BOARDS} from './campaign-boards.js';
@@ -44,7 +43,7 @@ export function findMoves(board,limit=Infinity,specials={},min=3){
 }
 export function boardCounts(game){
   const moves=findMoves(game.board,Infinity,game.specials,minimumWordLength(game));
-  return {words:wordsFor(game).length,totalSwaps:moves.length,wordSwaps:moves.filter(m=>m.matches.length).length,comboSwaps:moves.filter(m=>m.combo||m.matches.length>1).length,familiarSwaps:moves.filter(m=>m.matches.some(match=>GUIDE_WORDS.has(match.word))).length};
+  return {words:wordsFor(game).length,totalSwaps:moves.length,wordSwaps:moves.filter(m=>m.matches.length).length,multiWordSwaps:moves.filter(m=>m.matches.length>1).length,powerComboSwaps:moves.filter(m=>m.combo).length,familiarSwaps:moves.filter(m=>m.matches.some(match=>FAMILIAR_WORDS.has(match.word))).length};
 }
 export function findMove(board,min=3,specials={}){return findMoves(board,1,specials,min)[0]||null;}
 export function treasureGuide(game){
@@ -58,8 +57,9 @@ export function treasureImpact(game,move){
   return {rowsDropped:before.reduce((n,chest)=>{const next=after.find(c=>c.column===chest.column);return n+(next?Math.max(0,(next.index-chest.index)/columns):chest.rowsLeft);},0),landed:result.collected};
 }
 export function moveAdvancesQuest(game,move){
+  const powerAt=index=>game.specials[index===move.a?move.b:index===move.b?move.a:index];
   const cells=new Set(move.matches.flatMap(m=>m.indices));if(move.combo){cells.add(move.a);cells.add(move.b);}
-  const queue=[...cells];for(let at=0;at<queue.length;at++){const type=game.specials[queue[at]];if(type)for(const i of specialArea(queue[at],type,game))if(!cells.has(i)){cells.add(i);queue.push(i);}}
+  const queue=[...cells];for(let at=0;at<queue.length;at++){const type=powerAt(queue[at]);if(type)for(const i of specialArea(queue[at],type,game))if(!cells.has(i)){cells.add(i);queue.push(i);}}
   const hit=new Set([...cells].flatMap(i=>[i,...neighbours(i,game)])),forges=move.matches.some(m=>['line','blast'].includes(powerForWord(game,m.word.length)));
   return game.objectives.some(goal=>{
     if(objectiveValue(game,goal)>=goal.goal)return false;
@@ -67,7 +67,7 @@ export function moveAdvancesQuest(game,move){
     if(goal.kind==='words')return !!move.matches.length;
     if(goal.kind==='long')return move.matches.some(m=>m.word.length>=goal.minLength);
     if(goal.kind==='forge')return forges;
-    if(goal.kind==='powers')return [...cells].some(i=>game.specials[i])||forges;
+    if(goal.kind==='powers')return [...cells].some(i=>powerAt(i))||forges;
     if(goal.kind==='combos')return move.combo||forges;
     if(goal.kind==='ice')return [...hit].some(i=>game.ice[i]>0);
     if(goal.kind==='runes')return [...cells].some(i=>game.runes[i])||[...hit].some(i=>game.runes[i]&&game.ice[i]>0);
@@ -81,12 +81,20 @@ const questMoveCache=new WeakMap();
 export function questMoves(game){
   const key=JSON.stringify([game.board,game.specials,game.objectives,game.progress,game.ice,game.runes,game.region,game.score,game.stats,game.mode]);
   const cached=questMoveCache.get(game);if(cached?.key===key)return cached.moves;
-  const moves=familiarMoves(game).filter(move=>moveAdvancesQuest(game,move));questMoveCache.set(game,{key,moves});return moves;
+  const moves=findMoves(game.board,Infinity,game.specials,minimumWordLength(game)).filter(move=>(move.combo||move.matches.some(match=>FAMILIAR_WORDS.has(match.word)))&&moveAdvancesQuest(game,move));questMoveCache.set(game,{key,moves});return moves;
 }
-function smashHelpsQuest(game){return game.objectives.some(goal=>objectiveValue(game,goal)<goal.goal&&(['score','ice','runes','relics','powers'].includes(goal.kind)||goal.kind==='regional'&&game.region?.kind!=='volcano'));}
+function smashHelpsQuest(game){return game.objectives.some(goal=>{
+  if(objectiveValue(game,goal)>=goal.goal)return false;
+  if(goal.kind==='score')return true;
+  if(goal.kind==='powers')return Object.keys(game.specials).length>0;
+  if(goal.kind==='ice')return game.ice.some(layers=>layers>0);
+  if(goal.kind==='runes')return game.runes.some(Boolean);
+  if(goal.kind==='relics')return game.board.includes('#');
+  return goal.kind==='regional'&&game.region?.kind!=='volcano'&&game.region?.marks.some(Boolean);
+});}
 function directQuestProgress(game){return questMoves(game).length>0||((game.charge>=5||game.smashes>0)&&smashHelpsQuest(game));}
 export function smashSetup(game){
-  if(game.refillVersion!==3||game.charge>=5||!smashHelpsQuest(game))return null;
+  if(![3,4].includes(game.refillVersion)||game.charge>=5||!smashHelpsQuest(game))return null;
   const wordsLeft=5-game.charge;
   // Keep a generous reserve for using the power and finishing the remaining goal.
   if(game.moves<=wordsLeft+8)return null;
@@ -169,7 +177,7 @@ export function newGame(level=1,mode='family',layout='classic'){
   const bank=grid.id==='compact'?COMPACT_BOARDS[mode]:mode==='gentle'?EXPLORER_BOARDS:mode==='challenge'?CHALLENGE_BOARDS:CAMPAIGN_BOARDS;
   const board=bank[def.id-1]?.split('')||makeBoard(def.id,seededRandom(def.seed),{relics,minWordLength:minimumWordLength(mode),mode,layout:grid.id});
   const specials=Object.fromEntries(Object.entries(def.specials||{}).map(([cell,type])=>[grid.id==='compact'?Math.round(Math.floor(Number(cell)/7)*5/7)*6+Math.min(5,Number(cell)%7):cell,type]));
-  const game={layout:grid.id,refillVersion:3,version:3,campaignVersion:CAMPAIGN_VERSION,level:def.id,mode,board,score:0,target,moves:def.moves+(mode==='gentle'?6:mode==='challenge'?-3:0),charge:0,hints:mode==='gentle'?5:3,shuffles:2,smashes:0,found:[],bestCascade:0,status:'playing',objectives:goals,progress:{ice:0,runes:0,relics:0,long:0},ice,runes,specials,specialsTriggered:0,forgeDirection:'row',stats:{directLong:0,directFive:0,deliberateWords:0,powerCombos:0,forged:0,movesUsed:0}};
+  const game={layout:grid.id,refillVersion:4,version:3,campaignVersion:CAMPAIGN_VERSION,level:def.id,mode,board,score:0,target,moves:def.moves+(mode==='gentle'?6:mode==='challenge'?-3:0),charge:0,hints:mode==='gentle'?5:3,shuffles:2,smashes:0,found:[],bestCascade:0,status:'playing',objectives:goals,progress:{ice:0,runes:0,relics:0,long:0},ice,runes,specials,specialsTriggered:0,forgeDirection:'row',stats:{directLong:0,directFive:0,deliberateWords:0,powerCombos:0,forged:0,movesUsed:0}};
   const seed=CAMPAIGN_ROUTES[`${grid.id}/${mode}/${def.id}`]?.seed??((def.seed^mode.length*7123^(grid.id==='compact'?0xC06:0))>>>0);
   game.campaignRandom={seed,rngState:seed};
   const prepared=prepareRegion(game,def);return directQuestProgress(prepared)?prepared:refreshBoard(prepared,seededRandom(def.seed^0xFA17));
@@ -180,7 +188,7 @@ export function upgradeGame(game,preferredLayout){
     const fresh=newGame(game.level,game.mode,preferredLayout||gridFor(game));
     return {...fresh,hints:Math.min(game.hints,fresh.hints),shuffles:Math.min(game.shuffles,fresh.shuffles),smashes:game.smashes,charge:game.charge,forgeDirection:game.forgeDirection||fresh.forgeDirection};
   }
-  if(game.status==='playing'&&game.refillVersion!==3)game={...game,refillVersion:3};
+  if(game.status==='playing'&&game.refillVersion!==4)game={...game,refillVersion:4};
   if(game.status==='playing'&&needsVikingVibes(game))return refreshBoard(game,seededRandom((game.daily?.rngState??levelDefinition(game.level).seed)^game.score^game.moves));
   return game;
 }
@@ -329,8 +337,8 @@ function legacySmartRefill(game,drops,rng=Math.random,{finishCascade=false}={}){
 }
 export function smartRefill(game,drops,rng=Math.random,options={}){
   const supplied=legacySmartRefill(game,drops,rng,options);
-  if(game.refillVersion===3)return planIncomingLetters(supplied,drops);
-  // Active older quests retain their recorded refill sequence until restarted.
+  if([3,4].includes(game.refillVersion))return planIncomingLetters(supplied,drops);
+  // Raw legacy snapshots retain the older repair algorithm; loaded saves upgrade.
   if(game.refillVersion!==2||game.moves<=0||goalComplete(supplied)||wordsFor(supplied).length||canMakeQuestProgress(supplied))return supplied;
   return repairIncomingQuestMove(supplied,drops);
 }
@@ -415,7 +423,7 @@ function repairIncomingQuestMove(game,drops){
 export function refreshBoard(game,rng=Math.random){
   const relics=game.board.map((l,i)=>l==='#'?i:-1).filter(i=>i>=0);
   for(let attempt=0;attempt<24;attempt++){
-    let board;try{board=makeBoard(game.level,rng,{relics,minWordLength:minimumWordLength(game),mode:game.mode,layout:gridFor(game).id,flexibleFocus:game.refillVersion===3,...questFocus(game)});}catch{continue;}
+    let board;try{board=makeBoard(game.level,rng,{relics,minWordLength:minimumWordLength(game),mode:game.mode,layout:gridFor(game).id,flexibleFocus:[3,4].includes(game.refillVersion),...questFocus(game)});}catch{continue;}
     const next={...game,board};
     if(directQuestProgress(next))return next;
   }
@@ -452,7 +460,7 @@ export function validSave(g){
   const {cells:CELLS}=gridFor(g);
   const base=g&&[2,3].includes(g.version)&&!!MODES[g.mode]&&Number.isInteger(g.level)&&g.level>0&&g.level<10000&&Array.isArray(g.board)&&[36,56].includes(g.board.length)&&g.board.every(l=>typeof l==='string'&&/^[A-Z#]$/.test(l))&&['score','target','moves','charge','hints','shuffles','smashes','bestCascade'].every(k=>Number.isFinite(g[k])&&g[k]>=0)&&Array.isArray(g.found)&&g.found.every(w=>typeof w==='string'&&/^[A-Z]+$/.test(w))&&['playing','won','lost'].includes(g.status);
   if(!base||g.version===2)return !!base;
-  if(g.refillVersion!==undefined&&![1,2,3].includes(g.refillVersion))return false;
+  if(g.refillVersion!==undefined&&![1,2,3,4].includes(g.refillVersion))return false;
   if(g.daily&&(!/^\d{4}-\d{2}-\d{2}$/.test(g.daily.date)||!Number.isFinite(Date.parse(g.daily.date))||new Date(g.daily.date).toISOString().slice(0,10)!==g.daily.date||!Number.isInteger(g.daily.rngState)||g.daily.rngState<0||g.daily.rngState>4294967295||typeof g.daily.title!=='string'||!/^[A-Z ]{1,40}$/.test(g.daily.title)))return false;
   if(g.campaignRandom&&!['seed','rngState'].every(k=>Number.isSafeInteger(g.campaignRandom[k])&&g.campaignRandom[k]>=0&&g.campaignRandom[k]<=4294967295))return false;
   if(g.region&&(!['crystal','snow','volcano','aurora','lagoon'].includes(g.region.kind)||!Array.isArray(g.region.marks)||g.region.marks.length!==CELLS||!g.region.marks.every(x=>typeof x==='boolean')||!Number.isSafeInteger(g.region.total)||g.region.total<1||g.region.total>CELLS||!Number.isSafeInteger(g.progress?.regional)||g.progress.regional<0||![4,5].includes(g.region.longLength)))return false;

@@ -213,3 +213,9 @@ Incoming uncharged letters use a bounded, indexed familiar-word planner that pre
 Version 28's proposed replacement letters could make the opening board look already solved: EORD appeared as WORD before the exchange. The stones now retain their actual, full-size letters throughout previews. Arrows mark the pair to exchange, the outline marks the proposed word path, and the separate hint says “AFTER SWAP · WORD”. Only a committed legal exchange changes the letters. Quest rules, scores, refills and campaign routes are unchanged.
 
 Browser verification at 360×740 confirmed that W ↔ T was rejected with all letters unchanged, score 0 and all 12 moves intact. W ↔ E then visibly formed WORD, highlighted it before clearing and spent exactly one move. The normal cascade resolved to score 620 and one required word remaining. The opening showed no replacement-letter overlays, and there were no console errors. The isolated QA save was restored afterward; no real adventure was played for this check.
+
+### Consistent recovery and guidance (Version 30)
+
+Recovery checks actual usable powers: Smash needs an existing charged rune to help a rune-triggering goal, a wordless charged pair counts as a valid way forward, and charged letters are evaluated where they land after swapping. One reviewed 1,162-word familiar set now serves generation, recovery, hints, Scout and counters. The accepted lexicon and exclusions are unchanged.
+
+Quest help follows the remaining objective, including the real word length for lava vents. The board shows available Power Pairs, with multi-word swaps explained and counted separately in board details. Active saves retain progress while adopting refill version 4. See `audits/recovery-guidance-v30.md` for regressions, browser observations, campaign proof and remaining design work.
