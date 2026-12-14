@@ -161,19 +161,20 @@ function paintSelection(){
   drawWordPreview(preview);
   const choices=$('#swap-choices');choices.hidden=busy||options.length<2;
   choices.innerHTML=choices.hidden?'':options.map(option=>`<button data-preview-neighbour="${option.index}" aria-pressed="${preview?.b===option.index}">${escapeText(option.combo?'POWER':option.words.join(' + '))} ${option.arrow}</button>`).join('');
-  if(preview)showMovePreview(`PREVIEW · ${preview.title}`,`Swap ${game.board[preview.a]} ${swapDirection(preview.a,preview.b,game).arrow} ${game.board[preview.b]} · tap the neighbour or swipe to play`,preview.benefit);
+  if(preview)showMovePreview(`AFTER SWAP · ${preview.title}`,`Swap ${game.board[preview.a]} ${swapDirection(preview.a,preview.b,game).arrow} ${game.board[preview.b]} · tap the neighbour or swipe to play`,preview.benefit);
 }
 function drawWordPreview(preview){
   const layer=$('#word-paths');layer.replaceChildren();
-  document.querySelectorAll('#board .preview-letter').forEach(el=>el.remove());
-  document.querySelectorAll('#board [data-cell]').forEach(tile=>{tile.classList.remove('preview-changed','preview-power-target');delete tile.dataset.previewTo;});
+  document.querySelectorAll('#board [data-cell]').forEach(tile=>{tile.classList.remove('preview-swap','preview-power-target');delete tile.dataset.previewArrow;});
   if(!preview)return;
   const origin=layer.getBoundingClientRect();
   for(const path of preview.paths){
     const first=document.querySelector(`[data-cell="${path.indices[0]}"]`).getBoundingClientRect(),last=document.querySelector(`[data-cell="${path.indices.at(-1)}"]`).getBoundingClientRect(),outline=document.createElement('i');
     outline.className='word-path';outline.dataset.direction=path.direction;outline.style.cssText=`left:${first.left-origin.left-3}px;top:${first.top-origin.top-3}px;width:${last.right-first.left+6}px;height:${last.bottom-first.top+6}px`;layer.append(outline);
   }
-  for(const {index,to} of preview.replacements){const tile=document.querySelector(`[data-cell="${index}"]`),letter=document.createElement('span');tile.classList.add('preview-changed');tile.dataset.previewTo=to;letter.className='preview-letter';letter.textContent=to;letter.setAttribute('aria-hidden','true');tile.append(letter);tile.setAttribute('aria-label',tile.getAttribute('aria-label')+`; preview ${to} after swap`);}
+  // Keep the real letters visible until an exchange is committed. Drawing the
+  // future letters here makes an unsolved board look like a completed word.
+  for(const [index,other] of [[preview.a,preview.b],[preview.b,preview.a]]){const tile=document.querySelector(`[data-cell="${index}"]`),direction=swapDirection(index,other,game);tile.classList.add('preview-swap');tile.dataset.previewArrow=direction.arrow;tile.setAttribute('aria-label',tile.getAttribute('aria-label')+`; proposed swap with ${game.board[other]} ${direction.word}`);}
   for(const index of preview.powerCells)document.querySelector(`[data-cell="${index}"]`)?.classList.add('preview-power-target');
 }
 $('#swap-choices').addEventListener('click',event=>{const choice=event.target.closest('[data-preview-neighbour]');if(!choice||busy||selected===null)return;previewNeighbour=Number(choice.dataset.previewNeighbour);paintSelection();});
